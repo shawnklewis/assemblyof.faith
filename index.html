@@ -405,6 +405,7 @@ footer .wrap { flex-wrap: wrap; }
         <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago" aria-label="Get directions on Google Maps for Five Rivers">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
+        <p><a href="#visitor-contact" data-enquire-location="Five Rivers">Ask about Five Rivers</a></p>
         <div class="location-utilities">
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
         <div class="location-share" hidden><button class="text-button" type="button" data-share-location="five-rivers" aria-label="Share location for Five Rivers">Share location</button><span role="status"></span></div>
@@ -419,7 +420,7 @@ footer .wrap { flex-wrap: wrap; }
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="brazil" aria-label="Copy the Brazil address">Copy address</button><span role="status"></span></div>
         <div class="location-share" hidden><button class="text-button" type="button" data-share-location="brazil" aria-label="Share location for Brazil">Share location</button><span role="status"></span></div>
         </div>
-        <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Brazil%20location">Ask about gatherings in Brazil</a>.</p>
+        <p>Planning a visit? <a href="#visitor-contact" data-enquire-location="Brazil">Ask about gatherings in Brazil</a>.</p>
       </article>
       <article class="details" id="arena" tabindex="-1" aria-labelledby="arena-title">
         <p class="kicker details-label">Freeport, Trinidad</p>
@@ -430,7 +431,7 @@ footer .wrap { flex-wrap: wrap; }
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="arena" aria-label="Copy the Arena address">Copy address</button><span role="status"></span></div>
         <div class="location-share" hidden><button class="text-button" type="button" data-share-location="arena" aria-label="Share location for Arena">Share location</button><span role="status"></span></div>
         </div>
-        <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Arena%20location">Ask about gatherings in Arena</a>.</p>
+        <p>Planning a visit? <a href="#visitor-contact" data-enquire-location="Arena">Ask about gatherings in Arena</a>.</p>
       </article>
     </div>
   </section>
@@ -617,6 +618,9 @@ if (navigator.share || navigator.clipboard?.writeText) {
 }
 const enquiry = document.querySelector('[data-visit-enquiry]');
 enquiry.hidden = false;
+for (const link of document.querySelectorAll('[data-enquire-location]')) {
+  link.addEventListener('click', () => { enquiry.elements.namedItem('location').value = link.dataset.enquireLocation; });
+}
 enquiry.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(enquiry);
