@@ -785,6 +785,14 @@ footer .share-tools [role="status"] { color: #c3d8f3; }
   footer { color: #171717 !important; background: #fff !important; border-top: 1px solid #b5b5b5; }
   .footer-times, .footer-reach { color: #171717; }
 }
+
+/* Jump targets clear the sticky header */
+:root { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+section[id], #visitor-contact, .details, #five-rivers-schedule, #featured-sermon, #stories-title, [id] {
+  scroll-margin-block-start: calc(var(--header-h, 0px) + 1.25rem);
+}
+.hero[id], #top { scroll-margin-block-start: 0; }
 </style>
 </head>
 <body>
@@ -963,6 +971,7 @@ footer .share-tools [role="status"] { color: #c3d8f3; }
         <details><summary>Can I keep the address handy without mobile data?</summary><p>Use <a href="/location-addresses.txt" download>Download location addresses</a> before leaving home, or print the <a href="/#visit">visit guide for your location</a>.</p></details>
       </div>
     </div>
+  </section>
   <section class="milestones" aria-labelledby="milestones-title">
     <picture class="milestones-photo">
       <img src="assets/people/congregation-seated.webp" srcset="assets/people/congregation-seated-small.webp 600w, assets/people/congregation-seated.webp 1200w" sizes="100vw" width="1200" height="900" loading="lazy" decoding="async" alt="">
@@ -1086,6 +1095,7 @@ footer .share-tools [role="status"] { color: #c3d8f3; }
       </div>
       <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#stories-title">see the baptism stories</a></p>
     </div>
+  </section>
   <section class="section visit-contact" id="visitor-contact" tabindex="-1" aria-labelledby="contact-title">
     <picture class="contact-photo">
       <img src="assets/people/gathering-wide.webp" srcset="assets/people/gathering-wide-small.webp 800w, assets/people/gathering-wide.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" alt="">
