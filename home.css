@@ -1094,3 +1094,47 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .visit-tools > p > a:only-child,
 .hero-credit a,
 .watch-archive a { display: inline-flex; align-items: center; min-height: 24px; }
+
+/* Contact details per location, as tabs on the dark contact band */
+.contact-locations { margin-block: 1.1rem .4rem; }
+.loc-lead { margin: 0 0 .5rem; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #c6e3ff; }
+.loc-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.loc-tab {
+  display: grid; gap: .1rem; flex: 1 1 8rem; min-height: 2.75rem;
+  padding: .5rem .85rem; text-align: start; cursor: pointer;
+  color: inherit; font: inherit; background: #ffffff14;
+  border: 1px solid #ffffff38; border-radius: .45rem;
+}
+.loc-tab strong { font-size: 1rem; }
+.loc-tab span { font-size: .8rem; color: #cfe3fb; }
+.loc-tab:hover { background: #ffffff24; border-color: #ffffff6b; }
+.loc-tab[aria-selected="true"] { color: #10294f; background: #c6e3ff; border-color: #c6e3ff; }
+.loc-tab[aria-selected="true"] span { color: #2b4e7e; }
+.loc-tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.loc-panels { margin-block-start: .85rem; }
+.loc-panel { min-width: 0; }
+.loc-address { font-style: normal; font-size: 1.02rem; line-height: 1.45; }
+.loc-when { margin: .45rem 0 .7rem; color: #dbe8fb; }
+.loc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+.loc-actions .button { margin-block-start: 0; }
+.loc-actions .text-button { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.loc-note { margin: .55rem 0 0; font-size: .85rem; color: #b9cfea; }
+
+/* With scripting the panels share one cell, so the band keeps its height */
+.js .loc-panels { display: grid; }
+.js .loc-panel { grid-area: 1 / 1; }
+.js .loc-panel[aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
+.js .loc-panel[data-enter] { animation: loc-slide .3s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes loc-slide { from { opacity: 0; transform: translateX(var(--from, 1.25rem)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .loc-panel[data-enter] { animation: none; } }
+@media (max-width: 30rem) { .loc-tab { flex-basis: 100%; } }
+@media (forced-colors: active) {
+  .loc-tab { border: 1px solid ButtonText; }
+  .loc-tab[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+@media print {
+  .loc-tabs, .loc-lead, .loc-note { display: none !important; }
+  .js .loc-panels { display: block; }
+  .js .loc-panel, .js .loc-panel[aria-hidden="true"] { visibility: visible; opacity: 1; animation: none; }
+  .loc-panel + .loc-panel { margin-block-start: .5rem; }
+}

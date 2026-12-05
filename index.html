@@ -670,9 +670,48 @@
         <p class="kicker">Get in touch</p>
         <h2 id="contact-title">Tell us you’re coming</h2>
         <p>You don’t have to — you’re welcome to walk in unannounced. But send a note and someone will be watching for you, and can answer anything you’d rather know first.</p>
+        <div class="contact-locations" data-location-tabs>
+          <p class="loc-lead" id="loc-lead">Pick the location you are coming to:</p>
+          <div class="loc-tabs" role="tablist" aria-labelledby="loc-lead">
+        <button class="loc-tab" type="button" role="tab" id="loc-tab-five-rivers" aria-controls="loc-panel-five-rivers" aria-selected="true" tabindex="0" data-location="Five Rivers"><strong>Five Rivers</strong><span>Arouca</span></button>
+        <button class="loc-tab" type="button" role="tab" id="loc-tab-brazil" aria-controls="loc-panel-brazil" aria-selected="false" tabindex="-1" data-location="Brazil"><strong>Brazil</strong><span>Talparo Main Road</span></button>
+        <button class="loc-tab" type="button" role="tab" id="loc-tab-arena" aria-controls="loc-panel-arena" aria-selected="false" tabindex="-1" data-location="Arena"><strong>Arena</strong><span>Freeport</span></button>
+          </div>
+          <div class="loc-panels">
+        <div class="loc-panel" role="tabpanel" id="loc-panel-five-rivers" aria-labelledby="loc-tab-five-rivers" tabindex="0">
+          <address class="loc-address">Corner of Range Road and Eastern Main Road<br>Five Rivers Junction, Arouca</address>
+          <p class="loc-when">Sunday <time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time> · Wednesday <time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></p>
+          <div class="loc-actions">
+            <a class="button loc-call" href="tel:+18687032484">Call (868)&nbsp;703-2484</a>
+            <a class="text-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Show the route in Google&nbsp;Maps</a>
+            <a class="text-button" href="#visitor-contact" data-enquire-location="Five Rivers" data-focus-enquiry>Ask about Five Rivers</a>
+          </div>
+          <p class="loc-note">The church office number, for all three locations.</p>
+        </div>
+        <div class="loc-panel" role="tabpanel" id="loc-panel-brazil" aria-labelledby="loc-tab-brazil" aria-hidden="true" tabindex="0">
+          <address class="loc-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
+          <p class="loc-when">Gathering times are not published here — ask and we will tell you when to come.</p>
+          <div class="loc-actions">
+            <a class="button loc-call" href="tel:+18687032484">Call (868)&nbsp;703-2484</a>
+            <a class="text-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451">Show the route in Waze</a>
+            <a class="text-button" href="#visitor-contact" data-enquire-location="Brazil" data-focus-enquiry>Ask about Brazil</a>
+          </div>
+          <p class="loc-note">The church office number, for all three locations.</p>
+        </div>
+        <div class="loc-panel" role="tabpanel" id="loc-panel-arena" aria-labelledby="loc-tab-arena" aria-hidden="true" tabindex="0">
+          <address class="loc-address">283 Arena Road<br>Freeport, Trinidad and Tobago</address>
+          <p class="loc-when">Gathering times are not published here — ask and we will tell you when to come.</p>
+          <div class="loc-actions">
+            <a class="button loc-call" href="tel:+18687032484">Call (868)&nbsp;703-2484</a>
+            <a class="text-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0">Show the route in Google&nbsp;Maps</a>
+            <a class="text-button" href="#visitor-contact" data-enquire-location="Arena" data-focus-enquiry>Ask about Arena</a>
+          </div>
+          <p class="loc-note">The church office number, for all three locations.</p>
+        </div>
+          </div>
+        </div>
         <div class="contact-actions">
           <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
-          <a class="text-button contact-phone" href="tel:+18687032484">Call (868) 703-2484</a>
           <button class="text-button" type="button" hidden data-copy-email>Copy email address</button>
           <a class="text-button contact-phone" href="https://www.facebook.com/messages/t/faithassemblyintl/">Message us on Facebook</a>
           <a class="text-button contact-phone" href="/faith-assembly.vcf" download>Save church contact</a>
@@ -915,6 +954,61 @@ const topicKey = enquiryParams.get('topic');
 if (Object.hasOwn(enquiryTopics, topicKey)) enquiry.elements.namedItem('topic').value = enquiryTopics[topicKey];
 for (const link of document.querySelectorAll('[data-enquire-location]')) {
   link.addEventListener('click', () => { enquiry.elements.namedItem('location').value = link.dataset.enquireLocation; });
+}
+
+// Contact details per location. Without scripting every panel is simply on
+// the page; with it they become tabs and the chosen one slides in.
+const locationTabs = document.querySelector('[data-location-tabs]');
+if (locationTabs) {
+  const tabs = [...locationTabs.querySelectorAll('[role="tab"]')];
+  const panelFor = tab => document.getElementById(tab.getAttribute('aria-controls'));
+  let chosen = Math.max(0, tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true'));
+
+  const select = (next, { focus = true } = {}) => {
+    if (next === chosen) return;
+    const from = next > chosen ? '1.25rem' : '-1.25rem';
+    tabs.forEach((tab, index) => {
+      const panel = panelFor(tab);
+      const on = index === next;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panel.removeAttribute('data-enter');
+      if (on) {
+        panel.removeAttribute('aria-hidden');
+        panel.style.setProperty('--from', from);
+        void panel.offsetWidth;            // let the animation restart
+        panel.setAttribute('data-enter', '');
+      } else {
+        panel.setAttribute('aria-hidden', 'true');
+      }
+    });
+    chosen = next;
+    if (focus) tabs[next].focus();
+    // keep the enquiry form pointed at the same place
+    const name = tabs[next].dataset.location;
+    if (name) enquiry.elements.namedItem('location').value = name;
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index, { focus: false }));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1, Home: -Infinity, End: Infinity }[event.key];
+      if (step === undefined) return;
+      event.preventDefault();
+      const next = step === -Infinity ? 0
+        : step === Infinity ? tabs.length - 1
+        : (index + step + tabs.length) % tabs.length;
+      select(next);
+    });
+  });
+
+  // Arriving from a location link or ?location= opens that tab
+  const wanted = { 'five-rivers': 0, brazil: 1, arena: 2 }[enquiryParams.get('location')];
+  if (wanted !== undefined) select(wanted, { focus: false });
+  for (const link of document.querySelectorAll('[data-enquire-location]')) {
+    const index = tabs.findIndex(tab => tab.dataset.location === link.dataset.enquireLocation);
+    if (index >= 0) link.addEventListener('click', () => select(index, { focus: false }));
+  }
 }
 enquiry.addEventListener('submit', event => {
   event.preventDefault();
