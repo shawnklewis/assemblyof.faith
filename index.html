@@ -395,6 +395,7 @@ footer .wrap { flex-wrap: wrap; }
 .map-options summary:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
 .map-options .secondary-map { margin-inline-start: 1.1rem; }
 @media print { .map-options { display: none; } }
+@media print { .contact-actions a[download] { display: none; } }
 </style>
 </head>
 <body>
@@ -581,6 +582,7 @@ footer .wrap { flex-wrap: wrap; }
         <a class="text-button contact-phone" href="tel:+18687032484">Call (868) 703-2484</a>
         <button class="text-button" type="button" hidden data-copy-email>Copy email address</button>
         <a class="text-button contact-phone" href="https://www.facebook.com/messages/t/faithassemblyintl/">Message us on Facebook</a>
+        <a class="text-button contact-phone" href="/faith-assembly.vcf" download>Save church contact</a>
         <span role="status" data-email-status></span>
       </div>
     </div>
