@@ -330,6 +330,8 @@ footer .wrap { flex-wrap: wrap; }
 .details .next-service { margin: .6rem 0 0; font-weight: 700; color: var(--ink); }
 @media print { .details .next-service { display: none; } }
 @media print { [data-calendar-service] { display: none; } }
+.print-website { display: none; }
+@media print { .visit-intro .print-website { display: block !important; margin: 0 0 .1rem; color: inherit; font-size: .78rem; } }
 </style>
 </head>
 <body>
@@ -371,7 +373,8 @@ footer .wrap { flex-wrap: wrap; }
     <div class="wrap">
       <div class="visit-intro">
         <p class="kicker">Our locations</p>
-        <h2 id="visit-title">Find a place to fellowship</h2>
+        <p class="print-website">Faith Assembly International · assemblyof.faith</p>
+      <h2 id="visit-title">Find a place to fellowship</h2>
         <p>Find directions to Five Rivers, Brazil, and Arena below. For other locations or current gathering times, get in touch with the church.</p>
         <nav class="location-jumps" aria-label="Jump to a location">
           <a href="#five-rivers">Five Rivers</a>
