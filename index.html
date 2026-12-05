@@ -607,7 +607,7 @@ if (navigator.clipboard?.writeText) {
   }
 }
 const scheduleNote = document.querySelector('[data-next-service]');
-function findNextRegularService() {
+function findNextRegularService(includeCurrent = false) {
   const now = new Date();
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Port_of_Spain', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -624,15 +624,20 @@ function findNextRegularService() {
     const date = new Date(clock);
     date.setUTCDate(date.getUTCDate() + (time.weekday - date.getUTCDay() + 7) % 7);
     date.setUTCHours(time.hour, time.minute, 0, 0);
-    if (date < clock) date.setUTCDate(date.getUTCDate() + 7);
-    return { date, duration: time.duration };
+    const thisWeekEnd = date.getTime() + time.duration * 60000;
+    const current = includeCurrent && date <= clock && clock.getTime() < thisWeekEnd;
+    if (date < clock && !current) date.setUTCDate(date.getUTCDate() + 7);
+    return { date, duration: time.duration, current };
   }).sort((a, b) => a.date - b.date)[0];
 }
 const serviceDay = new Intl.DateTimeFormat('en-TT', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const serviceTime = new Intl.DateTimeFormat('en-TT', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' });
 function refreshSchedule() {
-  const { date } = findNextRegularService();
-  scheduleNote.textContent = 'Next regular service: ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
+  const { date, duration, current } = findNextRegularService(true);
+  const end = new Date(date.getTime() + duration * 60000);
+  scheduleNote.textContent = current
+    ? 'Regular service scheduled now, until ' + serviceTime.format(end)
+    : 'Next regular service: ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
   scheduleNote.hidden = false;
 }
 refreshSchedule();
