@@ -408,6 +408,8 @@ footer .wrap { flex-wrap: wrap; }
 .calendar-picker select { min-height: 2.75rem; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .3rem; padding-inline: .35rem; font: inherit; }
 .calendar-picker select:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
 @media print { .calendar-picker:not([hidden]) { display: none; } }
+.offline-addresses { display: inline-flex; align-items: center; margin-inline-end: 1rem; }
+@media print { .offline-addresses { display: none; } }
 </style>
 </head>
 <body>
@@ -458,6 +460,7 @@ footer .wrap { flex-wrap: wrap; }
           <a href="#brazil"><strong>Brazil</strong><span class="location-town">Talparo Main Road</span></a>
           <a href="#arena"><strong>Arena</strong><span class="location-town">Freeport</span></a>
         </nav>
+        <a class="text-button offline-addresses" href="/location-addresses.txt" download>Download location addresses</a>
         <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
         <p>Planning when to come? <a href="mailto:care@assemblyof.faith?subject=Service%20times">Ask about current service times</a>.</p>
         <p>Have an accessibility question? <a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about access before you come</a>.</p>
