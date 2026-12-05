@@ -327,6 +327,7 @@ footer .wrap { flex-wrap: wrap; }
 }
 .details .next-service { margin: .6rem 0 0; font-weight: 700; color: var(--ink); }
 @media print { .details .next-service { display: none; } }
+@media print { [data-calendar-service] { display: none; } }
 </style>
 </head>
 <body>
@@ -388,6 +389,7 @@ footer .wrap { flex-wrap: wrap; }
           <div><dt>Wednesday</dt><dd>7:00–8:30 p.m.</dd></div>
         </dl>
         <p class="next-service" hidden data-next-service></p>
+        <button class="text-button" type="button" hidden data-calendar-service>Save next service to calendar</button>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago" aria-label="Get directions on Google Maps for Five Rivers">Get directions on Google Maps</a>
@@ -544,6 +546,33 @@ const serviceDay = new Intl.DateTimeFormat('en-TT', { weekday: 'long', month: 's
 const serviceTime = new Intl.DateTimeFormat('en-TT', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' });
 scheduleNote.textContent = 'Next regular service: ' + serviceDay.format(nextRegularService.date) + ' at ' + serviceTime.format(nextRegularService.date);
 scheduleNote.hidden = false;
+const calendarButton = document.querySelector('[data-calendar-service]');
+if ('download' in document.createElement('a') && typeof URL.createObjectURL === 'function') {
+  calendarButton.hidden = false;
+  calendarButton.addEventListener('click', () => {
+    const stamp = value => value.toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const local = value => stamp(value).slice(0, -1);
+    const date = nextRegularService.date;
+    const end = new Date(date.getTime() + nextRegularService.duration * 60000);
+    const lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Faith Assembly International//Visit//EN',
+      'BEGIN:VTIMEZONE', 'TZID:America/Port_of_Spain', 'BEGIN:STANDARD', 'DTSTART:19120101T000000',
+      'TZOFFSETFROM:-0400', 'TZOFFSETTO:-0400', 'TZNAME:AST', 'END:STANDARD', 'END:VTIMEZONE',
+      'BEGIN:VEVENT', 'UID:five-rivers-' + local(date) + '@assemblyof.faith', 'DTSTAMP:' + stamp(new Date()),
+      'DTSTART;TZID=America/Port_of_Spain:' + local(date), 'DTEND;TZID=America/Port_of_Spain:' + local(end),
+      'SUMMARY:Faith Assembly International - Five Rivers service',
+      'LOCATION:Five Rivers Junction\\, Eastern Main Road\\, Arouca',
+      'DESCRIPTION:Regular service. Check the church for schedule changes.',
+      'URL:https://assemblyof.faith/#five-rivers', 'END:VEVENT', 'END:VCALENDAR', ''
+    ];
+    const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'faith-assembly-five-rivers.ics';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
 const printVisit = document.querySelector('[data-print-visit]');
 printVisit.hidden = false;
 printVisit.addEventListener('click', () => window.print());
