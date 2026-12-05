@@ -973,6 +973,36 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 /* Where you are in the page */
 .site-header nav a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: .16em; text-underline-offset: .3em; }
 .site-header nav a.nav-cta[aria-current="true"] { text-decoration: none; box-shadow: 0 0 0 3px #ffffff59; }
+
+/* Bring someone with you */
+.invite { position: relative; isolation: isolate; color: #fff; background: #06142c; padding-block: clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
+.invite-photo { position: absolute; inset: 0; z-index: -2; }
+.invite-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.invite::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(95deg, #06142cf7 0%, #06142ceb 46%, #06142cb3 100%),
+              linear-gradient(to top, #06142cd9 0%, transparent 46%); }
+.invite-wrap { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+.invite-copy > p { max-width: 54ch; color: #dfe9fb; }
+.invite h2 { margin: 0 0 .9rem; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.08; color: #fff; }
+.invite .kicker { color: var(--brand-bright); }
+.invite-words { margin: 1.6rem 0; padding: 1rem 0 1rem 1.1rem; border-left: 3px solid var(--brand-bright); }
+.invite-words p { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.45; color: #fff; }
+.invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: 1.4rem; }
+.invite .button { background: var(--brand-bright); color: #05223a; }
+.invite .button:hover { background: #a6ddfb; color: #05223a; }
+.invite .invite-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #ffffff6b; }
+.invite .invite-ghost:hover { background: #ffffff1f; color: #fff; }
+.invite .text-button { color: #cfe3f8; }
+.invite-status:not(:empty) { flex-basis: 100%; color: var(--brand-bright); font-weight: 700; }
+.invite-note { margin: 1.1rem 0 0; font-size: .92rem; color: #b9c9e3; max-width: 46ch; }
+.invite-card { margin: 0; }
+.invite-card img { width: 100%; height: auto; border-radius: .7rem; box-shadow: 0 1.6rem 3.5rem #00000066; border: 1px solid #ffffff2e; }
+.invite-card figcaption { margin-top: .7rem; font-size: .9rem; color: #b9c9e3; }
+@media (min-width: 60rem) {
+  .invite-wrap { grid-template-columns: 1.15fr .85fr; }
+  .invite-card { transform: rotate(1.6deg); }
+}
+@media print { .invite { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1274,6 +1304,32 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
         <button class="text-button sermon-share" type="button" hidden data-copy-sermon>Copy link to these messages</button><small role="status" data-sermon-feedback></small>
       </div>
       <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#stories-title">see the baptism stories</a></p>
+    </div>
+  </section>
+  <section class="invite" id="invite" aria-labelledby="invite-title">
+    <picture class="invite-photo">
+      <img src="assets/people/joy-celebration.webp" srcset="assets/people/joy-celebration-small.webp 800w, assets/people/joy-celebration.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="wrap invite-wrap">
+      <div class="invite-copy">
+        <p class="kicker">Bring someone</p>
+        <h2 id="invite-title">Nobody should have to walk in alone</h2>
+        <p>Almost everyone who comes for the first time comes because somebody they trusted asked them. If there is a person you have been meaning to invite, this is the easy part: send them the time, the place, and a few faces they will recognise when they get there.</p>
+        <blockquote class="invite-words">
+          <p data-invite-words>Come with me to Faith Assembly International this Sunday — Five Rivers, Arouca, 8:30 to 10:30 in the morning. I’ll meet you outside.</p>
+        </blockquote>
+        <div class="invite-actions">
+          <button class="button" type="button" hidden data-invite-share>Share the invitation</button>
+          <a class="button invite-ghost" href="https://wa.me/?text=" data-invite-whatsapp>Send it on WhatsApp</a>
+          <button class="text-button" type="button" hidden data-invite-copy>Copy the words</button>
+          <span class="invite-status" role="status" data-invite-status></span>
+        </div>
+        <p class="invite-note">Nothing is sent from this page. Your own phone opens with the message ready, and you choose who gets it.</p>
+      </div>
+      <figure class="invite-card">
+        <img src="assets/share/home.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="The link preview they will see: a photograph of the congregation worshipping, with the words Faith Assembly International.">
+        <figcaption>This is what lands in their messages.</figcaption>
+      </figure>
     </div>
   </section>
   <section class="section visit-contact" id="visitor-contact" tabindex="-1" aria-labelledby="contact-title">
@@ -1713,6 +1769,38 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
     }
   }, { threshold: [0, 0.12, 0.3, 0.6, 1] });
   for (const { section } of sections) spy.observe(section);
+}
+
+// Bring someone with you: hand the invitation to the phone that will send it
+{
+  const url = 'https://assemblyof.faith/';
+  const words = document.querySelector('[data-invite-words]');
+  const message = words ? words.textContent.trim() : 'Come with me to Faith Assembly International this Sunday.';
+  const full = message + ' ' + url;
+  const status = document.querySelector('[data-invite-status]');
+  const say = text => {
+    if (!status) return;
+    status.textContent = text;
+    setTimeout(() => { if (status.textContent === text) status.textContent = ''; }, 5000);
+  };
+  const whatsapp = document.querySelector('[data-invite-whatsapp]');
+  if (whatsapp) whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent(full);
+  const share = document.querySelector('[data-invite-share]');
+  if (share && navigator.share) {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      try { await navigator.share({ title: 'Faith Assembly International', text: message, url }); }
+      catch (err) { if (err && err.name !== 'AbortError') say('That didn’t open — try WhatsApp, or copy the words.'); }
+    });
+  }
+  const copy = document.querySelector('[data-invite-copy]');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(full); say('Copied. Paste it anywhere you like.'); }
+      catch { say('Couldn’t copy — select the words above instead.'); }
+    });
+  }
 }
 </script>
 </body>
