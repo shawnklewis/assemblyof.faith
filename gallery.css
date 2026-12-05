@@ -6,3 +6,9 @@
 .gallery figcaption > strong { display: block; }
 .gallery figcaption > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 .gallery > figure a:focus-visible { outline-offset: -4px; }
+.lightbox { color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: .6rem; max-inline-size: min(58rem, 94vw); padding: .75rem; }
+.lightbox::backdrop { background: #071224e8; }
+.lightbox img { display: block; max-inline-size: 100%; max-block-size: 73vh; width: auto; height: auto; margin-inline: auto; }
+.lightbox h2 { margin: .65rem 0 .25rem; }
+.lightbox form { display: flex; justify-content: flex-end; }
+.lightbox button { min-height: 2.75rem; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: .3rem; padding-inline: .65rem; font: inherit; cursor: pointer; }
