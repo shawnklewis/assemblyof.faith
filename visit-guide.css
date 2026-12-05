@@ -85,16 +85,18 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 
 /* Where this is: the island, with this location marked */
 .guide-map { display: block; width: 100%; height: auto; margin-block: 1rem; overflow: visible; }
-.guide-island { fill: #e3ecf8; stroke: #9cbbdd; stroke-width: 2.5; stroke-linejoin: round; }
-.guide-town-dot { fill: #8ea4c2; }
-.guide-town { fill: #6c819e; font-size: 23px; font-weight: 600; }
+.guide-island { fill: #e3ecf8; fill: color-mix(in srgb, var(--brand) 13%, var(--card));
+  stroke: #9cbbdd; stroke: color-mix(in srgb, var(--brand) 42%, var(--card));
+  stroke-width: 2.5; stroke-linejoin: round; }
+.guide-town-dot { fill: #8ea4c2; fill: color-mix(in srgb, var(--ink) 42%, var(--card)); }
+.guide-town { fill: #6c819e; fill: color-mix(in srgb, var(--ink) 58%, var(--card)); font-size: 23px; font-weight: 600; }
 .guide-halo { fill: var(--brand, #018fd7); opacity: .14; }
-.guide-dot { fill: #7f9bbd; stroke: #fff; stroke-width: 3; }
-.guide-pin-label { fill: #4a5b73; font-size: 28px; font-weight: 700; }
-.guide-pin.is-here .guide-dot { fill: var(--brand-ink, #0a6190); stroke-width: 4; }
+.guide-dot { fill: #7f9bbd; fill: color-mix(in srgb, var(--ink) 46%, var(--card)); stroke: var(--card); stroke-width: 3; }
+.guide-pin-label { fill: #4a5b73; fill: color-mix(in srgb, var(--ink) 72%, var(--card)); font-size: 28px; font-weight: 700; }
+.guide-pin.is-here .guide-dot { fill: var(--brand); stroke: var(--card); stroke-width: 4; }
 .guide-pin.is-here .guide-halo { opacity: .26; }
-.guide-pin.is-here .guide-pin-label { fill: #10294f; font-size: 34px; font-weight: 800; }
-.guide-pin-sub { fill: #4a5b73; font-size: 23px; font-weight: 600; }
+.guide-pin.is-here .guide-pin-label { fill: #10294f; fill: var(--ink); font-size: 34px; font-weight: 800; }
+.guide-pin-sub { fill: #4a5b73; fill: color-mix(in srgb, var(--ink) 68%, var(--card)); font-size: 23px; font-weight: 600; }
 .guide-faces { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 1.1rem 0 0; padding: 0; }
 .guide-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
 @media print { .guide-faces { display: none; } .guide-map-card { break-inside: avoid; } }
@@ -105,4 +107,20 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .guide-pin-sub, .guide-town { font-size: 30px; }
   .guide-faces { grid-template-columns: repeat(2, 1fr); }
   .es-faces { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Light on dark, dark on light: let the brand colour carry the weight */
+@media print {
+  .guide-island { fill: #f2f2f2; stroke: #999; }
+  .guide-town, .guide-pin-label, .guide-pin-sub { fill: #171717; }
+  .guide-dot { fill: #999; stroke: #fff; }
+  .guide-pin.is-here .guide-dot { fill: #171717; }
+  .guide-halo { display: none; }
+}
+@media (forced-colors: active) {
+  .guide-island { fill: Canvas; stroke: CanvasText; }
+  .guide-town, .guide-pin-label, .guide-pin-sub { fill: CanvasText; }
+  .guide-dot { fill: CanvasText; stroke: Canvas; }
+  .guide-pin.is-here .guide-dot { fill: Highlight; }
+  .guide-halo { display: none; }
 }

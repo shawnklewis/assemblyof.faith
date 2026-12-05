@@ -881,7 +881,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .household-intro p:last-child { margin-bottom: 0; max-width: 56ch; }
 .household-wall {
   list-style: none; margin: clamp(1.5rem, 4vw, 2.4rem) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line, #d7dee9);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--paper, #f4f7ff);
 }
 .household-wall li { margin: 0; overflow: hidden; }
 .household-wall img {
@@ -974,4 +974,16 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
   .invite-words { margin-block: 1.2rem; }
   .invite-actions { gap: .7rem .9rem; }
   .invite-actions .button { flex: 1 1 auto; text-align: center; }
+}
+
+/* The island on the homepage keeps its night colours in every theme,
+   but high contrast mode needs its own answer. */
+@media (forced-colors: active) {
+  .atlas-island { fill: Canvas; stroke: CanvasText; }
+  .atlas-town, .atlas-label, .atlas-sub { fill: CanvasText; }
+  .atlas-dot { fill: Highlight; stroke: Canvas; }
+  .atlas-town-dot { fill: CanvasText; }
+  .atlas-halo { display: none; }
+  .livenow-pip { outline: 2px solid CanvasText; }
+  .household-wall img { filter: none; }
 }
