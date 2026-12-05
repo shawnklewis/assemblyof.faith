@@ -274,6 +274,9 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 .footer-social { gap: .2rem .85rem; }
 footer .wrap { flex-wrap: wrap; }
 @media print { .visit-contact a { text-decoration: none; } }
+.first-visit { background: var(--card); border-block-start: 1px solid var(--line); }
+.first-visit ol { display: grid; gap: .65rem; margin: 1.1rem 0 0; padding-inline-start: 1.5rem; }
+@media print { .first-visit { display: none; } }
 </style>
 </head>
 <body>
@@ -353,6 +356,16 @@ footer .wrap { flex-wrap: wrap; }
         <a class="button map-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0" aria-label="Get directions on Google Maps for Arena">Get directions on Google Maps</a>
         <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Arena%20location">Ask about gatherings in Arena</a>.</p>
       </div>
+    </div>
+  </section>
+  <section class="section first-visit" id="first-visit" aria-labelledby="first-visit-title">
+    <div class="wrap">
+      <h2 id="first-visit-title">Planning your first visit?</h2>
+      <ol>
+        <li><a href="#visit">Choose a location</a> and open its directions in your maps app.</li>
+        <li>Check the <a href="#five-rivers">Five Rivers schedule</a> or <a href="#visitor-contact">ask about gathering times</a> at Brazil or Arena.</li>
+        <li><a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about accessibility</a> if you’d like to check arrangements before coming.</li>
+      </ol>
     </div>
   </section>
   <section class="section story" id="story" aria-labelledby="story-title">
