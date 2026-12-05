@@ -390,6 +390,11 @@ footer .wrap { flex-wrap: wrap; }
 @media print { .site-header .wrap { width: 100%; } }
 .location-guide { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 700; }
 @media print { .location-guide { display: none; } }
+.map-options { margin-block: .35rem .7rem; }
+.map-options summary { cursor: pointer; min-height: 2.75rem; padding-block: .6rem; font-weight: 700; }
+.map-options summary:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+.map-options .secondary-map { margin-inline-start: 1.1rem; }
+@media print { .map-options { display: none; } }
 </style>
 </head>
 <body>
@@ -459,8 +464,10 @@ footer .wrap { flex-wrap: wrap; }
         <small class="calendar-date" id="calendar-date" data-calendar-date hidden></small>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source schedule-announcements">Schedule announcements: <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> · <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a></p>
-        <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
-        <a class="secondary-map" href="https://maps.apple.com/directions?destination=10.63973%2C-61.34957" aria-label="Get directions in Apple Maps for Five Rivers">Get directions in Apple Maps</a>
+        <details class="map-options"><summary>More map options</summary>
+          <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
+          <a class="secondary-map" href="https://maps.apple.com/directions?destination=10.63973%2C-61.34957" aria-label="Get directions in Apple Maps for Five Rivers">Get directions in Apple Maps</a>
+        </details>
         <p><a href="#visitor-contact" data-enquire-location="Five Rivers">Ask about Five Rivers</a></p>
         <div class="location-utilities">
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
@@ -485,7 +492,9 @@ footer .wrap { flex-wrap: wrap; }
         <a class="location-guide" href="/visit/arena.html">Arena visit guide</a>
         <address class="street-address">283 Arena Road<br>Freeport, Trinidad and Tobago</address>
         <a class="button map-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0" aria-label="Get directions on Google Maps for Arena">Get directions on Google Maps</a>
-        <a class="secondary-map" href="https://maps.apple.com/directions?destination=10.4577612%2C-61.3806561" aria-label="Get directions in Apple Maps for Arena">Get directions in Apple Maps</a>
+        <details class="map-options"><summary>More map options</summary>
+          <a class="secondary-map" href="https://maps.apple.com/directions?destination=10.4577612%2C-61.3806561" aria-label="Get directions in Apple Maps for Arena">Get directions in Apple Maps</a>
+        </details>
         <div class="location-utilities">
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="arena" aria-label="Copy the Arena address">Copy address</button><span role="status"></span></div>
         <div class="location-share" hidden><button class="text-button" type="button" data-share-location="arena" aria-label="Share location for Arena">Share location</button><span role="status"></span></div>
