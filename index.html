@@ -1594,21 +1594,28 @@ if (navToggle) {
   matchMedia('(min-width: 43.01rem)').addEventListener('change', () => setNav(false));
 }
 if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-  const targets = document.querySelectorAll('.step, .life-card, .story-card, .message, .milestones li, .values li, .details');
-  for (const node of targets) node.setAttribute('data-reveal', '');
-  const reveal = new IntersectionObserver((entries, observer) => {
+  const show = node => { node.setAttribute('data-shown', ''); };
+  const candidates = Array.from(document.querySelectorAll('.step, .life-card, .story-card, .message, .milestones li, .values li, .details'));
+  // Only ever hide what is already below the fold, so nothing on screen can flash empty.
+  const hidden = candidates.filter(node => node.getBoundingClientRect().top > window.innerHeight * 0.9);
+  for (const node of hidden) node.setAttribute('data-reveal', '');
+  const watcher = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.setAttribute('data-shown', '');
+      show(entry.target);
       observer.unobserve(entry.target);
     }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  for (const node of targets) reveal.observe(node);
-  window.addEventListener('load', () => {
-    for (const node of targets) {
-      if (node.getBoundingClientRect().top < window.innerHeight) node.setAttribute('data-shown', '');
+  }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
+  for (const node of hidden) watcher.observe(node);
+  // Failsafes: never leave anything invisible because of timing or a missed callback.
+  const sweep = () => {
+    for (const node of hidden) {
+      if (node.getBoundingClientRect().top < window.innerHeight * 1.15) show(node);
     }
-  });
+  };
+  addEventListener('scroll', sweep, { passive: true });
+  addEventListener('load', sweep);
+  setTimeout(() => { for (const node of hidden) show(node); watcher.disconnect(); }, 4000);
 }
 </script>
 </body>
