@@ -1070,6 +1070,26 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 @media (min-width: 64rem) { .household-wall { grid-template-columns: repeat(6, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .household-wall img { transition: none; } .household-wall li:hover img { transform: none; } }
 @media print { .household { display: none !important; } }
+
+/* Happening right now */
+.livenow { background: #b3261e; color: #fff; }
+.livenow-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.4rem; padding-block: .8rem; }
+.livenow-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; margin: 0; }
+.livenow-text strong { font-size: 1.05rem; }
+.livenow-text span:not(.livenow-pip) { color: #ffdedb; }
+.livenow-pip { width: .62rem; height: .62rem; border-radius: 50%; background: #fff; align-self: center; box-shadow: 0 0 0 0 #ffffffb3; animation: livepulse 2.2s ease-out infinite; }
+@keyframes livepulse { 70% { box-shadow: 0 0 0 .55rem #ffffff00; } 100% { box-shadow: 0 0 0 0 #ffffff00; } }
+.livenow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
+.livenow .button { background: #fff; color: #8c1d18; padding: .55rem .95rem; }
+.livenow .button:hover { background: #ffe9e7; color: #8c1d18; }
+.livenow-go { color: #fff; font-weight: 700; text-underline-offset: .24em; }
+.livenow-soon { background: #0a6190; }
+.livenow-soon .button { color: #06456b; }
+.livenow-soon .button:hover { background: #e3f3ff; color: #06456b; }
+.livenow-soon .livenow-text span:not(.livenow-pip) { color: #cfe8f9; }
+@media (prefers-reduced-motion: reduce) { .livenow-pip { animation: none; } }
+@media (forced-colors: active) { .livenow { border-block-end: 2px solid; } }
+@media print { .livenow { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1087,6 +1107,15 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <a class="nav-cta" href="#visitor-contact">Plan your visit</a>
     </nav>
   </div>
+<aside class="livenow" hidden data-live-now aria-live="polite">
+  <div class="wrap livenow-inner">
+    <p class="livenow-text"><span class="livenow-pip" aria-hidden="true"></span><strong data-live-headline>Service is happening now</strong><span data-live-detail>Five Rivers, Arouca</span></p>
+    <span class="livenow-actions">
+    <a class="button livenow-watch" href="https://www.youtube.com/@faithassemblyinternationaltt/live">Watch the stream</a>
+    <a class="livenow-go" href="#five-rivers">Get directions</a>
+    </span>
+  </div>
+</aside>
 </header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="welcome">
@@ -1573,14 +1602,16 @@ if (navigator.clipboard?.writeText) {
 const calendarDay = document.querySelector('[data-calendar-day]');
 const selectedWeekday = () => calendarDay.value === 'all' ? null : Number(calendarDay.value);
 const scheduleNote = document.querySelector('[data-next-service]');
-function findNextRegularService(includeCurrent = false, weekday = null) {
-  const now = new Date();
+function trinidadClock() {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Port_of_Spain', year: 'numeric', month: 'numeric', day: 'numeric',
     hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
-  }).formatToParts(now);
+  }).formatToParts(new Date());
   const civil = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
-  const clock = new Date(Date.UTC(civil.year, civil.month - 1, civil.day, civil.hour, civil.minute));
+  return new Date(Date.UTC(civil.year, civil.month - 1, civil.day, civil.hour, civil.minute));
+}
+function findNextRegularService(includeCurrent = false, weekday = null) {
+  const clock = trinidadClock();
   const times = Array.from(document.querySelectorAll('.service-schedule [data-weekday]'), row => {
     const [[hour, minute], [endHour, endMinute]] = Array.from(row.querySelectorAll('time'), item => item.dateTime.split(':').map(Number));
     const duration = (endHour - hour) * 60 + endMinute - minute;
@@ -1607,6 +1638,29 @@ function refreshSchedule() {
     ? 'Regular service scheduled now, until ' + serviceTime.format(end)
     : 'Next regular service: ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
   scheduleNote.hidden = false;
+  refreshLiveBand({ date, end, current });
+}
+
+// A band at the top of the page when the room is actually full
+const liveBand = document.querySelector('[data-live-now]');
+function refreshLiveBand({ date, end, current }) {
+  if (!liveBand) return;
+  const headline = liveBand.querySelector('[data-live-headline]');
+  const detail = liveBand.querySelector('[data-live-detail]');
+  const minutesAway = Math.round((date.getTime() - trinidadClock().getTime()) / 60000);
+  if (current) {
+    liveBand.classList.remove('livenow-soon');
+    headline.textContent = 'We are in service right now';
+    detail.textContent = 'Five Rivers, Arouca · until ' + serviceTime.format(end);
+    liveBand.hidden = false;
+  } else if (minutesAway > 0 && minutesAway <= 90) {
+    liveBand.classList.add('livenow-soon');
+    headline.textContent = minutesAway <= 1 ? 'Starting any minute' : 'Starting in ' + minutesAway + ' minutes';
+    detail.textContent = 'Five Rivers, Arouca · ' + serviceTime.format(date);
+    liveBand.hidden = false;
+  } else {
+    liveBand.hidden = true;
+  }
 }
 refreshSchedule();
 window.addEventListener('pageshow', refreshSchedule);
