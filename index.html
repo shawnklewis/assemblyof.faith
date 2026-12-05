@@ -277,6 +277,7 @@ footer .wrap { flex-wrap: wrap; }
 .first-visit { background: var(--card); border-block-start: 1px solid var(--line); }
 .first-visit ol { display: grid; gap: .65rem; margin: 1.1rem 0 0; padding-inline-start: 1.5rem; }
 @media print { .first-visit { display: none; } }
+@media print { .print-visit { display: none !important; } }
 </style>
 </head>
 <body>
@@ -324,6 +325,7 @@ footer .wrap { flex-wrap: wrap; }
           <a href="#brazil">Brazil</a>
           <a href="#arena">Arena</a>
         </nav>
+        <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
         <p>Planning when to come? <a href="mailto:care@assemblyof.faith?subject=Service%20times">Ask about current service times</a>.</p>
         <p>Have an accessibility question? <a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about access before you come</a>.</p>
       </div>
@@ -438,6 +440,9 @@ if (navigator.clipboard?.writeText) {
     });
   }
 }
+const printVisit = document.querySelector('[data-print-visit]');
+printVisit.hidden = false;
+printVisit.addEventListener('click', () => window.print());
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
