@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12356d">
+<meta name="theme-color" content="#06142c">
 <link rel="icon" href="assets/faith-assembly-logo.jpg" type="image/jpeg">
 <title>Faith Assembly International | Fellowship with Us</title>
 <meta name="description" content="Fellowship at Five Rivers, Brazil, or Arena with Faith Assembly International. Find directions, Five Rivers service times, and help planning your visit.">
@@ -837,6 +837,51 @@ section[id], #visitor-contact, .details, #five-rivers-schedule, #featured-sermon
   scroll-margin-block-start: calc(var(--header-h, 0px) + 1.25rem);
 }
 .hero[id], #top { scroll-margin-block-start: 0; }
+
+/* The church's own blue */
+:root {
+  --brand: #018fd7;
+  --brand-ink: #0a6190;
+  --brand-bright: #6ecbfa;
+}
+.button { background: var(--brand-ink); color: #fff; }
+.button:hover { background: #0b537a; color: #fff; }
+.button:active { background: #09425f; }
+.section .kicker, .step-number, .footer-col h2 { color: var(--brand-ink); }
+.details { border-top-color: var(--brand); }
+.milestones li { border-block-start-color: var(--brand); }
+.story-timeline { border-inline-start-color: var(--brand); }
+.values li { border: 0; }
+a:focus-visible { outline-color: var(--brand-ink); }
+.gallery-cta .button, .guide-hero + main .primary { background: var(--brand-ink); color: #fff; }
+/* On the dark bands the bright logo blue reads best */
+.hero .button, .visit-contact .button, .service-bar .button, .nav-cta {
+  background: var(--brand-bright); color: #06142c !important;
+}
+.hero .button:hover, .visit-contact .button:hover, .service-bar .button:hover, .nav-cta:hover { background: #9adcfd; color: #06142c; }
+.hero .kicker, .milestones a, .guide-hero .eyebrow { color: var(--brand-bright); }
+.footer-col h2 { color: var(--brand-bright); }
+.hero a:focus-visible, .visit-contact a:focus-visible, .visit-contact button:focus-visible,
+.milestones a:focus-visible, footer a:focus-visible, footer button:focus-visible, footer select:focus-visible,
+.service-bar a:focus-visible, .site-header a:focus-visible, .faces-note a:focus-visible {
+  outline-color: var(--brand-bright);
+}
+:root[data-appearance="dark"] .section .kicker, :root[data-appearance="dark"] .step-number { color: var(--brand-bright); }
+:root[data-appearance="dark"] a:focus-visible { outline-color: var(--brand-bright); }
+@media (prefers-color-scheme: dark) {
+  .section .kicker, .step-number { color: var(--brand-bright); }
+  a:focus-visible { outline-color: var(--brand-bright); }
+  .button { background: var(--brand-bright); color: #06142c; }
+  .button:hover { background: #9adcfd; color: #06142c; }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance="light"] .section .kicker, :root[data-appearance="light"] .step-number { color: var(--brand-ink); }
+  :root[data-appearance="light"] .button { background: var(--brand-ink); color: #fff; }
+}
+@media print {
+  .button, .nav-cta, .hero .button { background: none !important; color: #171717 !important; }
+  .section .kicker, .step-number { color: #171717 !important; }
+}
 </style>
 </head>
 <body>

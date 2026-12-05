@@ -29,3 +29,5 @@
 .gallery-group p { margin: 0; color: var(--muted); }
 .gallery-cta { margin-block: 2rem 3rem; }
 .gallery-cta .button { display: inline-block; background: #12356d; color: #f4f7ff; border-radius: .35rem; padding: .72rem 1.15rem; font-weight: 800; text-decoration: none; }
+.gallery-cta .button { background: #0a6190; }
+.gallery-jumps a:hover { border-color: #018fd7; }
