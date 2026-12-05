@@ -1003,6 +1003,40 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
   .invite-card { transform: rotate(1.6deg); }
 }
 @media print { .invite { display: none !important; } }
+
+/* Three places on one island */
+.atlas { background: #06142c; color: #e8f0fd; padding-block: clamp(3rem, 7vw, 5rem); }
+.atlas-wrap { display: grid; gap: clamp(1.8rem, 5vw, 3.5rem); align-items: center; }
+.atlas .kicker { color: var(--brand-bright); }
+.atlas h2 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 4.2vw, 2.8rem); line-height: 1.1; color: #fff; }
+.atlas-copy > p { max-width: 50ch; color: #dfe9fb; }
+.atlas-list { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.atlas-list a {
+  display: grid; gap: .15rem; padding: .85rem 1rem; border-radius: .5rem; text-decoration: none;
+  color: #fff; background: #ffffff0f; box-shadow: inset 0 0 0 1px #ffffff1f; transition: background .18s ease;
+}
+.atlas-list strong { font-size: 1.1rem; }
+.atlas-list span { font-size: .92rem; color: #bed1ea; }
+.atlas-list a:hover, .atlas-list a:focus-visible { background: #ffffff21; }
+.atlas-list a:focus-visible { outline: 3px solid var(--brand-bright); outline-offset: 2px; }
+.atlas-note { margin: 1.2rem 0 0; font-size: .92rem; color: #a9bcd9; max-width: 44ch; }
+.atlas-figure { margin: 0; }
+.atlas-map { width: 100%; height: auto; overflow: visible; }
+.atlas-island { fill: #0f2c55; stroke: #2f6ca8; stroke-width: 2.5; stroke-linejoin: round; }
+.atlas-town-dot { fill: #6d8bb5; }
+.atlas-town { fill: #7f98bb; font-size: 23px; font-weight: 600; letter-spacing: .02em; }
+.atlas-pin { cursor: pointer; }
+.atlas-halo { fill: var(--brand-bright); opacity: .16; transition: opacity .2s ease, r .2s ease; }
+.atlas-dot { fill: var(--brand-bright); stroke: #06142c; stroke-width: 4; }
+.atlas-label { fill: #fff; font-size: 34px; font-weight: 800; }
+.atlas-sub { fill: #bed1ea; font-size: 23px; font-weight: 600; }
+.atlas-pin:hover .atlas-halo, .atlas-pin[data-atlas-active] .atlas-halo { opacity: .4; }
+.atlas-pin:hover .atlas-dot, .atlas-pin[data-atlas-active] .atlas-dot { fill: #fff; }
+.atlas-pin:focus-visible { outline: 3px solid var(--brand-bright); outline-offset: 4px; border-radius: .3rem; }
+.atlas-list a[data-atlas-active] { background: #ffffff2b; box-shadow: inset 0 0 0 1px var(--brand-bright); }
+@media (min-width: 62rem) { .atlas-wrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+@media (prefers-reduced-motion: reduce) { .atlas-halo, .atlas-list a { transition: none; } }
+@media print { .atlas { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1050,6 +1084,54 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <li><img src="assets/people/congregation-seated.webp" srcset="assets/people/congregation-seated-small.webp 600w, assets/people/congregation-seated.webp 1200w" sizes="(max-width: 43rem) 46vw, 17vw" width="1200" height="900" loading="lazy" decoding="async" alt="Members of the congregation seated together during a service"></li>
     </ul>
     <p class="faces-note">Faces from Five Rivers. <a href="/photos.html">See more in the gallery</a>.</p>
+  </section>
+  <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+    <div class="wrap atlas-wrap">
+      <div class="atlas-copy">
+        <p class="kicker">One family, three places</p>
+        <h2 id="atlas-title">We are nearer than you think</h2>
+        <p>Faith Assembly International is not one building. We gather in three places across Trinidad — north, centre and south of the Caroni plain — and the welcome is the same at each one.</p>
+        <ol class="atlas-list">
+          <li><a href="#five-rivers" data-atlas-link="five-rivers"><strong>Five Rivers</strong><span>Arouca, in the north. Sunday 8:30–10:30&nbsp;a.m.</span></a></li>
+          <li><a href="#brazil" data-atlas-link="brazil"><strong>Brazil</strong><span>Talparo Main Road, in the centre of the island.</span></a></li>
+          <li><a href="#arena" data-atlas-link="arena"><strong>Arena</strong><span>Freeport, south of Chaguanas.</span></a></li>
+        </ol>
+        <p class="atlas-note">The map is here to orient you, not to navigate by. Each location below carries exact directions for Google&nbsp;Maps, Waze and Apple&nbsp;Maps.</p>
+      </div>
+      <figure class="atlas-figure">
+      <svg class="atlas-map" viewBox="0 0 1000 796" role="img" aria-labelledby="atlas-svg-title atlas-svg-desc" focusable="false">
+        <title id="atlas-svg-title">A schematic map of Trinidad</title>
+        <desc id="atlas-svg-desc">The island of Trinidad with Five Rivers in the north near Arouca, Brazil in the centre on the Talparo Main Road, and Arena to the south near Freeport.</desc>
+        <path class="atlas-island" d="M26 762.7 L36.9 770.2 L56.8 769.4 L141.6 729.4 L165.7 740.7 L191.7 731.3 L245.3 729.9 L271.5 738 L285.8 754.3 L307.8 758.3 L359.4 742.1 L428 748.1 L508.7 739.1 L533.1 746.3 L627.7 730.1 L686.3 742.6 L712.8 736.7 L739.6 740.7 L801.2 710.9 L832.1 704 L841.9 688.4 L870.2 668.5 L887.2 669.4 L886.4 683.4 L898.2 683.9 L886.1 615.2 L891.4 536.3 L903.4 504.9 L917 505.1 L921.6 494.8 L902.3 498.6 L888.3 484.7 L854.5 387.4 L849.8 338.1 L853 330.9 L877.9 324.6 L878.6 317.1 L854.5 174.1 L865.4 156.5 L891.2 155.4 L896.6 141.9 L903.7 142.8 L907.4 126.6 L938.1 98.9 L947.4 63.4 L970.4 52.6 L967.3 42.9 L974 34.4 L947.2 26 L937 35.4 L896.2 34.4 L883.2 26 L853.2 28.3 L844.4 39.5 L757.8 46.2 L713.4 68.7 L681.3 72.3 L610.2 70.1 L551.5 55 L544.3 72.9 L526.5 77.9 L523.6 85.8 L505.7 80.3 L493.4 92.6 L491.5 105.7 L479.3 103 L479.3 88.9 L465.2 101.2 L461.1 90.6 L448.3 88 L452.1 99.4 L441.3 110 L416.4 102.1 L411.2 109.7 L382.1 116.7 L322.1 115.5 L291.7 142.2 L268.4 148 L269.7 159.3 L275.6 157.4 L272.3 176.3 L302.9 176.4 L304 191.5 L320.3 183.7 L312.4 175.6 L330 167.5 L335.2 175 L369.7 184.6 L379.4 180.8 L390.6 188.8 L391 200 L428.8 213.8 L423.2 229.5 L436.4 238 L460.5 305.7 L449 332.3 L452.3 360.5 L426 420 L432.4 423.5 L423.9 422.3 L435.6 438.1 L431.1 440.8 L431.1 442.4 L439.3 454.5 L432.4 456.6 L442.3 457 L432.2 459.3 L457.5 476.1 L463.2 501.5 L456.3 510 L463.3 514.2 L455.3 521.2 L466.2 532.7 L444.8 569.7 L398.4 595.3 L370.1 597.4 L307.4 578.4 L298 585.8 L299.6 612.1 L277 629.4 L244 636.6 L242.3 656 L123.5 685.5 L115.9 711.5 L93.1 722.8 L46.3 729.4 L26 762.7 Z"/>
+        <circle class="atlas-town-dot" cx="424" cy="201.7" r="5"/>
+        <text class="atlas-town" x="410" y="206.7" text-anchor="end">Port of Spain</text>
+        <circle class="atlas-town-dot" cx="627.8" cy="218.2" r="5"/>
+        <text class="atlas-town" x="641.8" y="206.2" text-anchor="start">Arima</text>
+        <circle class="atlas-town-dot" cx="518.6" cy="330.3" r="5"/>
+        <text class="atlas-town" x="504.6" y="335.3" text-anchor="end">Chaguanas</text>
+        <circle class="atlas-town-dot" cx="455.2" cy="550.7" r="5"/>
+        <text class="atlas-town" x="441.2" y="555.7" text-anchor="end">San Fernando</text>
+        <g class="atlas-pin" data-atlas-pin="five-rivers">
+          <circle class="atlas-halo" cx="565.3" cy="215.8" r="34"/>
+          <circle class="atlas-dot" cx="565.3" cy="215.8" r="13"/>
+          <text class="atlas-label" x="565.3" y="171.8" text-anchor="middle">Five Rivers</text>
+          <text class="atlas-sub" x="565.3" y="197.8" text-anchor="middle">Arouca</text>
+        </g>
+        <g class="atlas-pin" data-atlas-pin="brazil">
+          <circle class="atlas-halo" cx="634.4" cy="288.4" r="34"/>
+          <circle class="atlas-dot" cx="634.4" cy="288.4" r="13"/>
+          <text class="atlas-label" x="660.4" y="292.4" text-anchor="start">Brazil</text>
+          <text class="atlas-sub" x="660.4" y="318.4" text-anchor="start">Talparo Main Road</text>
+        </g>
+        <g class="atlas-pin" data-atlas-pin="arena">
+          <circle class="atlas-halo" cx="536.5" cy="385.1" r="34"/>
+          <circle class="atlas-dot" cx="536.5" cy="385.1" r="13"/>
+          <text class="atlas-label" x="536.5" y="434.1" text-anchor="middle">Arena</text>
+          <text class="atlas-sub" x="536.5" y="460.1" text-anchor="middle">Freeport</text>
+        </g>
+      </svg>
+      </figure>
+    </div>
   </section>
   <section class="section visit" id="visit" tabindex="-1" aria-labelledby="visit-title">
     <div class="wrap">
@@ -1800,6 +1882,41 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
       try { await navigator.clipboard.writeText(full); say('Copied. Paste it anywhere you like.'); }
       catch { say('Couldn’t copy — select the words above instead.'); }
     });
+  }
+}
+
+// The island map and the location list point at each other
+{
+  const pins = [...document.querySelectorAll('[data-atlas-pin]')];
+  const links = [...document.querySelectorAll('[data-atlas-link]')];
+  if (pins.length) {
+    const mark = (key, on) => {
+      for (const pin of pins) pin.toggleAttribute('data-atlas-active', on && pin.dataset.atlasPin === key);
+      for (const link of links) link.toggleAttribute('data-atlas-active', on && link.dataset.atlasLink === key);
+    };
+    for (const pin of pins) {
+      const key = pin.dataset.atlasPin;
+      const name = pin.querySelector('.atlas-label');
+      pin.setAttribute('role', 'link');
+      pin.setAttribute('tabindex', '0');
+      pin.setAttribute('aria-label', 'Go to ' + (name ? name.textContent : key) + ' on this page');
+      const go = () => { location.hash = '#' + key; };
+      pin.addEventListener('click', go);
+      pin.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); }
+      });
+      pin.addEventListener('pointerenter', () => mark(key, true));
+      pin.addEventListener('pointerleave', () => mark(key, false));
+      pin.addEventListener('focus', () => mark(key, true));
+      pin.addEventListener('blur', () => mark(key, false));
+    }
+    for (const link of links) {
+      const key = link.dataset.atlasLink;
+      link.addEventListener('pointerenter', () => mark(key, true));
+      link.addEventListener('pointerleave', () => mark(key, false));
+      link.addEventListener('focus', () => mark(key, true));
+      link.addEventListener('blur', () => mark(key, false));
+    }
   }
 }
 </script>
