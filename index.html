@@ -544,6 +544,21 @@ footer .wrap { flex-wrap: wrap; }
 }
 @media (max-width: 43rem) { .message-grid { grid-template-columns: minmax(0, 1fr); } }
 @media print { .watch { display: none !important; } }
+
+/* First visit steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 2rem 0 0; padding: 0; }
+.step { display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; }
+.step img { display: block; width: 100%; height: 13rem; object-fit: cover; object-position: 50% 30%; }
+.step > div { padding: 1.1rem 1.2rem 1.35rem; }
+.step h3 { font-size: 1.45rem; line-height: 1.2; margin-block: .15rem .45rem; }
+.step p { margin: 0 0 .6rem; }
+.step-number { color: #245893; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+.step-do a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+.step-do { margin-bottom: 0; }
+:root[data-appearance="dark"] .step-number { color: #b7daff; }
+@media (prefers-color-scheme: dark) { .step-number { color: #b7daff; } }
+@media (max-width: 52rem) { .steps { grid-template-columns: minmax(0, 1fr); } .step img { height: 11rem; } }
+@media print { .steps img { display: none; } .steps { grid-template-columns: 1fr; gap: .3rem; } .step { border: 0; } }
 </style>
 </head>
 <body>
@@ -678,22 +693,48 @@ footer .wrap { flex-wrap: wrap; }
   </section>
   <section class="section first-visit" id="first-visit" tabindex="-1" aria-labelledby="first-visit-title">
     <div class="wrap">
-      <h2 id="first-visit-title">Planning your first visit?</h2>
-      <ol>
-        <li>Choose the location you plan to visit and open its directions.
-          <ul class="first-visit-destinations"><li><a href="#five-rivers">Five Rivers</a></li><li><a href="#brazil">Brazil</a></li><li><a href="#arena">Arena</a></li></ul>
+      <p class="kicker">Your first visit</p>
+      <h2 id="first-visit-title">Here’s exactly how it goes</h2>
+      <p>No forms, no sign-up, nothing to bring. If it helps to know what you’re walking into, this is it.</p>
+      <ol class="steps">
+        <li class="step">
+          <img src="assets/people/welcome-walk.webp" srcset="assets/people/welcome-walk-small.webp 450w, assets/people/welcome-walk.webp 900w" sizes="(max-width: 52rem) 92vw, 20rem" width="900" height="1125" loading="lazy" decoding="async" alt="A member of the congregation walking in smiling">
+          <div>
+            <p class="step-number">Step one</p>
+            <h3>Pick a location and set off</h3>
+            <p>Five Rivers in Arouca meets Sunday morning and Wednesday evening. Brazil and Arena gather too — <a href="/?topic=service-times#visitor-contact">ask us for their times</a>.</p>
+            <p class="step-do"><a href="#visit">Open the directions</a></p>
+          </div>
         </li>
-        <li>Check the <a href="#five-rivers">Five Rivers schedule</a> or <a href="#visitor-contact">ask about gathering times</a> at Brazil or Arena.</li>
-        <li><a href="/?topic=accessibility#visitor-contact">Ask about accessibility</a> if you’d like to check arrangements before coming. You can also <a href="/?topic=parking#visitor-contact">ask about parking and drop-off</a>.</li>
+        <li class="step">
+          <img src="assets/people/welcome-embrace.webp" srcset="assets/people/welcome-embrace-small.webp 450w, assets/people/welcome-embrace.webp 900w" sizes="(max-width: 52rem) 92vw, 20rem" width="900" height="1125" loading="lazy" decoding="async" alt="Two members of the church embracing and laughing">
+          <div>
+            <p class="step-number">Step two</p>
+            <h3>Come as you are</h3>
+            <p>People turn up in everything from shirt-and-tie to jeans. Arrive a few minutes early if you’d rather settle in quietly, or slip in late — nobody minds.</p>
+            <p class="step-do"><a href="/photos.html">See what a Sunday looks like</a></p>
+          </div>
+        </li>
+        <li class="step">
+          <img src="assets/people/conversation.webp" srcset="assets/people/conversation-small.webp 450w, assets/people/conversation.webp 900w" sizes="(max-width: 52rem) 92vw, 20rem" width="900" height="1125" loading="lazy" decoding="async" alt="Three women talking together after a service">
+          <div>
+            <p class="step-number">Step three</p>
+            <h3>Stay as long as you like</h3>
+            <p>Sunday at Five Rivers runs about two hours, from 8:30 to 10:30 a.m. People stay and talk afterwards; you’re very welcome to, and just as welcome to head home.</p>
+            <p class="step-do"><a href="/?topic=planning-a-visit#visitor-contact">Tell us you’re coming</a></p>
+          </div>
+        </li>
       </ol>
       <div class="visit-faq" aria-labelledby="visit-faq-title">
-        <h3 id="visit-faq-title">Common questions</h3>
-        <details><summary>Which location should I choose?</summary><p>Open the directions for <a href="#five-rivers">Five Rivers in Arouca</a>, <a href="#brazil">Brazil on Talparo Main Road</a>, or <a href="#arena">Arena in Freeport</a> and see which trip works for you.</p></details>
-        <details><summary>Where can I check for schedule changes?</summary><p>The church posts announcements on <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> and <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a>. <a href="#visitor-contact">Contact us</a> for the gathering you plan to attend.</p></details>
+        <h3 id="visit-faq-title">Still wondering?</h3>
+        <details><summary>Which location should I choose?</summary><p>Whichever is the easier trip. Open the directions for <a href="#five-rivers">Five Rivers in Arouca</a>, <a href="#brazil">Brazil on Talparo Main Road</a>, or <a href="#arena">Arena in Freeport</a> and see which one suits you.</p></details>
+        <details><summary>How long does a service last?</summary><p>The Sunday morning service at Five Rivers is scheduled 8:30 to 10:30 a.m., and the Wednesday evening service 7:00 to 8:30 p.m. <a href="#five-rivers-schedule">Add it to your calendar</a> if that helps.</p></details>
+        <details><summary>Can I bring my children?</summary><p>Yes — families come together, babies included. If you’d like to know what’s on for your children’s ages before you arrive, <a href="/?topic=planning-a-visit#visitor-contact">send us a note</a> and someone will answer.</p></details>
+        <details><summary>Where do I park, and is the building accessible?</summary><p>Tell us which location you’re coming to and we’ll explain the arrangements: <a href="/?topic=parking#visitor-contact">ask about parking and drop-off</a> or <a href="/?topic=accessibility#visitor-contact">ask about access</a>.</p></details>
+        <details><summary>Where can I check for schedule changes?</summary><p>The church posts announcements on <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> and <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a>. You can also <a href="#visitor-contact">contact us</a> about the gathering you plan to attend.</p></details>
         <details><summary>Can I keep the address handy without mobile data?</summary><p>Use <a href="/location-addresses.txt" download>Download location addresses</a> before leaving home, or print the <a href="/#visit">visit guide for your location</a>.</p></details>
       </div>
     </div>
-  </section>
   <section class="section story" id="story" aria-labelledby="story-title">
     <div class="wrap">
       <p class="kicker">Our story</p>
@@ -964,7 +1005,7 @@ const enquiryParams = new URLSearchParams(window.location.search);
 const enquiryLocations = { 'five-rivers': 'Five Rivers', brazil: 'Brazil', arena: 'Arena' };
 const locationKey = enquiryParams.get('location');
 if (Object.hasOwn(enquiryLocations, locationKey)) enquiry.elements.namedItem('location').value = enquiryLocations[locationKey];
-const enquiryTopics = { 'service-times': 'Service times', accessibility: 'Accessibility', parking: 'Parking and drop-off' };
+const enquiryTopics = { 'service-times': 'Service times', accessibility: 'Accessibility', parking: 'Parking and drop-off', 'planning-a-visit': 'Planning a visit' };
 const topicKey = enquiryParams.get('topic');
 if (Object.hasOwn(enquiryTopics, topicKey)) enquiry.elements.namedItem('topic').value = enquiryTopics[topicKey];
 for (const link of document.querySelectorAll('[data-enquire-location]')) {
