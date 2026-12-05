@@ -297,6 +297,10 @@ footer .wrap { flex-wrap: wrap; }
   .hero p:not(.kicker) { max-width: 54ch; }
   .fellowship-mosaic { aspect-ratio: 2 / 1; }
 }
+.location-utilities { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin-block-start: .55rem; }
+.location-utilities > div { margin: 0; }
+.location-utilities > div:has([role="status"]:not(:empty)) { flex-basis: 100%; }
+@media print { .location-utilities { display: none; } }
 </style>
 </head>
 <body>
@@ -359,27 +363,33 @@ footer .wrap { flex-wrap: wrap; }
         </dl>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
-        <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
-        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="five-rivers" aria-label="Share location for Five Rivers">Share location</button><span role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago" aria-label="Get directions on Google Maps for Five Rivers">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
+        <div class="location-utilities">
+        <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
+        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="five-rivers" aria-label="Share location for Five Rivers">Share location</button><span role="status"></span></div>
+        </div>
       </article>
       <article class="details" id="brazil" tabindex="-1" aria-labelledby="brazil-title">
         <p class="kicker details-label">Brazil, Trinidad</p>
         <h3 id="brazil-title">Brazil</h3>
         <address class="street-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
+        <a class="button map-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451" aria-label="Get directions in Waze for Brazil">Get directions in Waze</a>
+        <div class="location-utilities">
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="brazil" aria-label="Copy the Brazil address">Copy address</button><span role="status"></span></div>
         <div class="location-share" hidden><button class="text-button" type="button" data-share-location="brazil" aria-label="Share location for Brazil">Share location</button><span role="status"></span></div>
-        <a class="button map-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451" aria-label="Get directions in Waze for Brazil">Get directions in Waze</a>
+        </div>
         <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Brazil%20location">Ask about gatherings in Brazil</a>.</p>
       </article>
       <article class="details" id="arena" tabindex="-1" aria-labelledby="arena-title">
         <p class="kicker details-label">Freeport, Trinidad</p>
         <h3 id="arena-title">Arena</h3>
         <address class="street-address">283 Arena Road<br>Freeport, Trinidad and Tobago</address>
+        <a class="button map-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0" aria-label="Get directions on Google Maps for Arena">Get directions on Google Maps</a>
+        <div class="location-utilities">
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="arena" aria-label="Copy the Arena address">Copy address</button><span role="status"></span></div>
         <div class="location-share" hidden><button class="text-button" type="button" data-share-location="arena" aria-label="Share location for Arena">Share location</button><span role="status"></span></div>
-        <a class="button map-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0" aria-label="Get directions on Google Maps for Arena">Get directions on Google Maps</a>
+        </div>
         <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Arena%20location">Ask about gatherings in Arena</a>.</p>
       </article>
     </div>
