@@ -492,6 +492,26 @@ footer .wrap { flex-wrap: wrap; }
 .service-bar a:focus-visible { outline-color: #c6e3ff; }
 @media (prefers-reduced-motion: reduce) { .service-bar { transition: none; } }
 @media print { .service-bar { display: none !important; } }
+
+/* Locations: one featured card, the rest compact */
+@media screen and (min-width: 68rem) {
+  .visit .wrap { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; }
+  .details-featured { grid-row: span 2; }
+}
+.details-featured { border-top-width: 6px; box-shadow: 0 18px 44px #12356d1f; }
+.details-featured h3 { font-size: 2.1rem; }
+.details-featured .service-schedule { font-size: 1.05rem; }
+.visit-tools, .card-tools { margin-block: .9rem 0; }
+.visit-tools > summary, .card-tools > summary {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  cursor: pointer; font-weight: 700; font-size: .92rem;
+}
+.visit-tools > summary:focus-visible, .card-tools > summary:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+.visit-tools[open], .card-tools[open] { padding-bottom: .4rem; }
+.visit-tools > :not(summary) { margin-inline-start: 1.15rem; }
+.card-tools .location-utilities { margin-inline-start: 1.15rem; }
+.card-tools { border-top: 1px solid var(--line); margin-top: 1.1rem; }
+@media print { .visit-tools, .card-tools { display: none !important; } }
 </style>
 </head>
 <body>
@@ -550,13 +570,16 @@ footer .wrap { flex-wrap: wrap; }
           <a href="#brazil"><strong>Brazil</strong><span class="location-town">Talparo Main Road</span></a>
           <a href="#arena"><strong>Arena</strong><span class="location-town">Freeport</span></a>
         </nav>
-        <label class="map-preference" hidden>Preferred maps app<select data-map-preference><option value="default">Any available app</option><option value="google">Google Maps</option><option value="waze">Waze</option><option value="apple">Apple Maps</option></select></label>
-        <a class="text-button offline-addresses" href="/location-addresses.txt" download>Download location addresses</a>
-        <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
-        <p>Planning when to come? <a href="/?topic=service-times#visitor-contact">Ask about current service times</a>.</p>
-        <p>Have an accessibility question? <a href="/?topic=accessibility#visitor-contact">Ask about access before you come</a>.</p>
+        <details class="visit-tools">
+          <summary>Travel tools and questions</summary>
+          <label class="map-preference" hidden>Preferred maps app<select data-map-preference><option value="default">Any available app</option><option value="google">Google Maps</option><option value="waze">Waze</option><option value="apple">Apple Maps</option></select></label>
+          <a class="text-button offline-addresses" href="/location-addresses.txt" download>Download location addresses</a>
+          <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
+          <p>Planning when to come? <a href="/?topic=service-times#visitor-contact">Ask about current service times</a>.</p>
+          <p>Have an accessibility question? <a href="/?topic=accessibility#visitor-contact">Ask about access before you come</a>.</p>
+        </details>
       </div>
-      <article class="details" id="five-rivers" tabindex="-1" aria-labelledby="five-rivers-title">
+      <article class="details details-featured" id="five-rivers" tabindex="-1" aria-labelledby="five-rivers-title">
         <p class="kicker details-label">Arouca, Trinidad</p>
         <h3 id="five-rivers-title">Five Rivers</h3>
         <a class="location-guide" href="/visit/five-rivers.html">Five Rivers visit guide</a>
@@ -578,10 +601,13 @@ footer .wrap { flex-wrap: wrap; }
           <a class="secondary-map" href="https://maps.apple.com/directions?destination=10.63973%2C-61.34957" aria-label="Get directions in Apple Maps for Five Rivers">Get directions in Apple Maps</a>
         </details>
         <p><a href="#visitor-contact" data-enquire-location="Five Rivers">Ask about Five Rivers</a></p>
-        <div class="location-utilities">
-        <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
-        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="five-rivers" aria-label="Share location for Five Rivers">Share location</button><span role="status"></span></div>
-        </div>
+        <details class="card-tools">
+          <summary>Copy or share this address</summary>
+          <div class="location-utilities">
+          <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
+          <div class="location-share" hidden><button class="text-button" type="button" data-share-location="five-rivers" aria-label="Share location for Five Rivers">Share location</button><span role="status"></span></div>
+          </div>
+        </details>
       </article>
       <article class="details" id="brazil" tabindex="-1" aria-labelledby="brazil-title">
         <p class="kicker details-label">Brazil, Trinidad</p>
@@ -589,10 +615,13 @@ footer .wrap { flex-wrap: wrap; }
         <a class="location-guide" href="/visit/brazil.html">Brazil visit guide</a>
         <address class="street-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
         <a class="button map-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451" aria-label="Get directions in Waze for Brazil">Get directions in Waze</a>
-        <div class="location-utilities">
-        <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="brazil" aria-label="Copy the Brazil address">Copy address</button><span role="status"></span></div>
-        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="brazil" aria-label="Share location for Brazil">Share location</button><span role="status"></span></div>
-        </div>
+        <details class="card-tools">
+          <summary>Copy or share this address</summary>
+          <div class="location-utilities">
+          <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="brazil" aria-label="Copy the Brazil address">Copy address</button><span role="status"></span></div>
+          <div class="location-share" hidden><button class="text-button" type="button" data-share-location="brazil" aria-label="Share location for Brazil">Share location</button><span role="status"></span></div>
+          </div>
+        </details>
         <p><a href="/?location=brazil&amp;topic=service-times#visitor-contact">Gathering times at Brazil</a></p>
       </article>
       <article class="details" id="arena" tabindex="-1" aria-labelledby="arena-title">
@@ -604,10 +633,13 @@ footer .wrap { flex-wrap: wrap; }
         <details class="map-options"><summary>More map options</summary>
           <a class="secondary-map" href="https://maps.apple.com/directions?destination=10.4577612%2C-61.3806561" aria-label="Get directions in Apple Maps for Arena">Get directions in Apple Maps</a>
         </details>
-        <div class="location-utilities">
-        <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="arena" aria-label="Copy the Arena address">Copy address</button><span role="status"></span></div>
-        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="arena" aria-label="Share location for Arena">Share location</button><span role="status"></span></div>
-        </div>
+        <details class="card-tools">
+          <summary>Copy or share this address</summary>
+          <div class="location-utilities">
+          <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="arena" aria-label="Copy the Arena address">Copy address</button><span role="status"></span></div>
+          <div class="location-share" hidden><button class="text-button" type="button" data-share-location="arena" aria-label="Share location for Arena">Share location</button><span role="status"></span></div>
+          </div>
+        </details>
         <p><a href="/?location=arena&amp;topic=service-times#visitor-contact">Gathering times at Arena</a></p>
       </article>
     </div>
