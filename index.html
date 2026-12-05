@@ -463,7 +463,7 @@ footer .wrap { flex-wrap: wrap; }
         <a class="text-button offline-addresses" href="/location-addresses.txt" download>Download location addresses</a>
         <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
         <p>Planning when to come? <a href="/?topic=service-times#visitor-contact">Ask about current service times</a>.</p>
-        <p>Have an accessibility question? <a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about access before you come</a>.</p>
+        <p>Have an accessibility question? <a href="/?topic=accessibility#visitor-contact">Ask about access before you come</a>.</p>
       </div>
       <article class="details" id="five-rivers" tabindex="-1" aria-labelledby="five-rivers-title">
         <p class="kicker details-label">Arouca, Trinidad</p>
@@ -529,7 +529,7 @@ footer .wrap { flex-wrap: wrap; }
           <ul class="first-visit-destinations"><li><a href="#five-rivers">Five Rivers</a></li><li><a href="#brazil">Brazil</a></li><li><a href="#arena">Arena</a></li></ul>
         </li>
         <li>Check the <a href="#five-rivers">Five Rivers schedule</a> or <a href="#visitor-contact">ask about gathering times</a> at Brazil or Arena.</li>
-        <li><a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about accessibility</a> if you’d like to check arrangements before coming. You can also <a href="mailto:care@assemblyof.faith?subject=Parking%20and%20drop-off">ask about parking and drop-off</a>.</li>
+        <li><a href="/?topic=accessibility#visitor-contact">Ask about accessibility</a> if you’d like to check arrangements before coming. You can also <a href="/?topic=parking#visitor-contact">ask about parking and drop-off</a>.</li>
       </ol>
       <div class="visit-faq" aria-labelledby="visit-faq-title">
         <h3 id="visit-faq-title">Common questions</h3>
@@ -755,7 +755,9 @@ const enquiryParams = new URLSearchParams(window.location.search);
 const enquiryLocations = { 'five-rivers': 'Five Rivers', brazil: 'Brazil', arena: 'Arena' };
 const locationKey = enquiryParams.get('location');
 if (Object.hasOwn(enquiryLocations, locationKey)) enquiry.elements.namedItem('location').value = enquiryLocations[locationKey];
-if (enquiryParams.get('topic') === 'service-times') enquiry.elements.namedItem('topic').value = 'Service times';
+const enquiryTopics = { 'service-times': 'Service times', accessibility: 'Accessibility', parking: 'Parking and drop-off' };
+const topicKey = enquiryParams.get('topic');
+if (Object.hasOwn(enquiryTopics, topicKey)) enquiry.elements.namedItem('topic').value = enquiryTopics[topicKey];
 for (const link of document.querySelectorAll('[data-enquire-location]')) {
   link.addEventListener('click', () => { enquiry.elements.namedItem('location').value = link.dataset.enquireLocation; });
 }
