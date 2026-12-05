@@ -586,6 +586,40 @@ footer .wrap { flex-wrap: wrap; }
 @media (max-width: 62rem) { .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .life-grid { grid-template-columns: minmax(0, 1fr); } }
 @media print { .ministries { display: none; } }
+
+/* Contact band */
+.visit-contact { position: relative; isolation: isolate; color: #f4f7ff; background: #06142c; }
+.contact-photo { position: absolute; inset: 0; z-index: -2; display: block; }
+.contact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.visit-contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, #06142cfa 0%, #06142ced 46%, #06142cbf 100%); }
+.contact-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 2rem 3.5rem; }
+.visit-contact .kicker { color: #c6e3ff; }
+.visit-contact p { color: #e3eefc; }
+.contact-intro > p:not(.kicker) { max-width: 44ch; font-size: 1.08rem; }
+.visit-contact .contact-actions { margin-block-start: 1.4rem; gap: .5rem 1.1rem; }
+.visit-contact .text-button, .visit-contact a { color: #f4f7ff; }
+.visit-contact a:focus-visible, .visit-contact button:focus-visible { outline-color: #c6e3ff; }
+.visit-contact .button { color: #10294f; }
+.enquiry.enquiry, .visit-contact .enquiry:not([hidden]) {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: .8rem 1rem;
+  margin: 0; padding: 1.35rem 1.4rem 1.5rem;
+  background: #ffffff14; border: 1px solid #ffffff38; border-radius: .7rem;
+  backdrop-filter: blur(6px);
+}
+.enquiry-title { grid-column: 1 / -1; margin: 0 !important; font: 1.4rem/1.2 Georgia, serif; color: #fff !important; }
+.visit-contact .enquiry label { color: #f4f7ff; font-size: .9rem; }
+.visit-contact .enquiry select { background: #0d2banything; }
+.visit-contact .enquiry select { background: #112a4e; color: #f4f7ff; border-color: #ffffff4d; }
+.visit-contact .enquiry button[type="submit"] { grid-column: 1 / -1; justify-self: start; }
+.visit-contact #enquiry-hint { grid-column: 1 / -1; color: #c3d8f3 !important; }
+@media (max-width: 62rem) { .contact-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 34rem) { .visit-contact .enquiry:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
+@media (forced-colors: active) { .contact-photo, .visit-contact::after { display: none; } }
+@media print {
+  .visit-contact { color: #171717; background: #fff; }
+  .contact-photo, .visit-contact::after { display: none !important; }
+  .contact-wrap { display: block; }
+}
 </style>
 </head>
 <body>
@@ -862,23 +896,30 @@ footer .wrap { flex-wrap: wrap; }
       <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#baptism-title">see the baptism stories</a></p>
     </div>
   <section class="section visit-contact" id="visitor-contact" tabindex="-1" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">Get in touch</h2>
-      <p>Ask about a service, directions, or visiting any of our locations.</p>
+    <picture class="contact-photo">
+      <img src="assets/people/gathering-wide.webp" srcset="assets/people/gathering-wide-small.webp 800w, assets/people/gathering-wide.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="wrap contact-wrap">
+      <div class="contact-intro">
+        <p class="kicker">Get in touch</p>
+        <h2 id="contact-title">Tell us you’re coming</h2>
+        <p>You don’t have to — you’re welcome to walk in unannounced. But send a note and someone will be watching for you, and can answer anything you’d rather know first.</p>
+        <div class="contact-actions">
+          <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
+          <a class="text-button contact-phone" href="tel:+18687032484">Call (868) 703-2484</a>
+          <button class="text-button" type="button" hidden data-copy-email>Copy email address</button>
+          <a class="text-button contact-phone" href="https://www.facebook.com/messages/t/faithassemblyintl/">Message us on Facebook</a>
+          <a class="text-button contact-phone" href="/faith-assembly.vcf" download>Save church contact</a>
+          <span role="status" data-email-status></span>
+        </div>
+      </div>
       <form class="enquiry" hidden data-visit-enquiry aria-describedby="enquiry-hint">
+        <p class="enquiry-title">Ask us anything first</p>
         <label>Location<select name="location"><option>Any location</option><option>Five Rivers</option><option>Brazil</option><option>Arena</option></select></label>
         <label>Topic<select name="topic"><option>Planning a visit</option><option>Service times</option><option>Accessibility</option><option>Parking and drop-off</option><option>Visiting with a group</option></select></label>
         <button class="button" type="submit">Open email draft</button>
-        <p id="enquiry-hint">Your email app opens with the location and topic filled in.</p>
+        <p id="enquiry-hint">Your email app opens with the location and topic filled in — nothing is sent until you send it.</p>
       </form>
-      <div class="contact-actions">
-        <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
-        <a class="text-button contact-phone" href="tel:+18687032484">Call (868) 703-2484</a>
-        <button class="text-button" type="button" hidden data-copy-email>Copy email address</button>
-        <a class="text-button contact-phone" href="https://www.facebook.com/messages/t/faithassemblyintl/">Message us on Facebook</a>
-        <a class="text-button contact-phone" href="/faith-assembly.vcf" download>Save church contact</a>
-        <span role="status" data-email-status></span>
-      </div>
     </div>
   </section>
 </main>
