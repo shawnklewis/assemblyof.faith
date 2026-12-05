@@ -376,6 +376,8 @@ footer .wrap { flex-wrap: wrap; }
   header nav { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .75rem; }
   header nav a { border-block-end: 1px solid var(--line); }
 }
+#five-rivers-schedule { scroll-margin-block-start: 1.5rem; }
+#five-rivers-schedule:target { outline: 2px solid currentColor; outline-offset: .3rem; }
 </style>
 </head>
 <body>
@@ -400,6 +402,7 @@ footer .wrap { flex-wrap: wrap; }
         <p>We’re one church family across several locations. Whether you’re visiting for the first time or looking for a church to call home, there’s a place for you here.</p>
         <div class="hero-actions">
           <a class="button" href="#visit">Find a location</a>
+          <a class="hero-directions" href="#five-rivers-schedule">Five Rivers service times</a>
           <a class="hero-directions" href="#visitor-contact">Get in touch</a>
         </div>
       </div>
@@ -433,7 +436,7 @@ footer .wrap { flex-wrap: wrap; }
         <p class="kicker details-label">Arouca, Trinidad</p>
         <h3 id="five-rivers-title">Five Rivers</h3>
         <address class="street-address">Corner of Range Road and Eastern Main Road<br>Five Rivers Junction, Arouca, Trinidad and Tobago</address>
-        <dl class="service-schedule" aria-label="Regular service times at Five Rivers">
+        <dl id="five-rivers-schedule" tabindex="-1" class="service-schedule" aria-label="Regular service times at Five Rivers">
           <div data-weekday="0"><dt>Sunday</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
           <div data-weekday="3"><dt>Wednesday</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
         </dl>
