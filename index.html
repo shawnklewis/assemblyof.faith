@@ -335,6 +335,9 @@ footer .wrap { flex-wrap: wrap; }
 .enquiry :is(select, button):focus-visible { outline: 3px solid currentColor; outline-offset: .2rem; }
 @media (forced-colors: active) { .enquiry :is(select, button):focus-visible { outline-color: Highlight; } }
 .enquiry #enquiry-hint { flex-basis: 100%; margin: 0; font-size: .9rem; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+.contact-actions [role="status"] { flex-basis: 100%; }
+@media print { .contact-actions button { display: none; } }
 </style>
 </head>
 <body>
@@ -494,7 +497,11 @@ footer .wrap { flex-wrap: wrap; }
         <button class="button" type="submit">Open email draft</button>
         <p id="enquiry-hint">Your email app opens with the location and topic filled in.</p>
       </form>
-      <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
+      <div class="contact-actions">
+        <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
+        <button class="text-button" type="button" hidden data-copy-email>Copy email address</button>
+        <span role="status" data-email-status></span>
+      </div>
     </div>
   </section>
 </main>
@@ -616,6 +623,21 @@ enquiry.addEventListener('submit', event => {
   const subject = data.get('topic') + ' · ' + data.get('location');
   window.location.href = 'mailto:care@assemblyof.faith?subject=' + encodeURIComponent(subject);
 });
+const copyEmail = document.querySelector('[data-copy-email]');
+if (navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    const notice = document.querySelector('[data-email-status]');
+    notice.textContent = '';
+    try {
+      const email = copyEmail.previousElementSibling.getAttribute('href').slice('mailto:'.length);
+      await navigator.clipboard.writeText(email);
+      notice.textContent = 'Email address copied.';
+    } catch {
+      notice.textContent = 'Select care@assemblyof.faith to copy it.';
+    }
+  });
+}
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
