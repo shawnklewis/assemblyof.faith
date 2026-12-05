@@ -396,6 +396,9 @@ footer .wrap { flex-wrap: wrap; }
 .map-options .secondary-map { margin-inline-start: 1.1rem; }
 @media print { .map-options { display: none; } }
 @media print { .contact-actions a[download] { display: none; } }
+.watch-controls { margin-block: .6rem; }
+.watch-controls button { min-height: 2.75rem; border: 0; cursor: pointer; font-family: inherit; }
+#sermon-player iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-top: .7rem; background: var(--ink); }
 </style>
 </head>
 <body>
@@ -561,6 +564,10 @@ footer .wrap { flex-wrap: wrap; }
       <article class="featured-sermon" aria-labelledby="sermon-title">
         <h3 id="sermon-title">Ephesians Series: Part 7</h3>
         <p>Pastor Paul Bachew</p>
+        <div class="watch-controls" hidden data-watch-controls>
+          <button class="button" type="button" data-watch-toggle aria-controls="sermon-player" aria-expanded="false">Play sermon here</button>
+          <div id="sermon-player" data-watch-player hidden></div>
+        </div>
         <a href="https://www.youtube.com/watch?v=hZYSexuMqKY">Watch this message on YouTube</a>
       </article>
       <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived Faith Assembly sermon</a></p>
@@ -761,6 +768,25 @@ appearanceControl.addEventListener('change', () => {
   if (appearance === 'system') delete document.documentElement.dataset.appearance;
   else document.documentElement.dataset.appearance = appearance;
   try { localStorage.setItem('faith-assembly-appearance', appearance); } catch {}
+});
+const watchToggle = document.querySelector('[data-watch-toggle]');
+const sermonPlayer = document.querySelector('[data-watch-player]');
+watchToggle.parentElement.hidden = false;
+watchToggle.addEventListener('click', () => {
+  const opening = sermonPlayer.hidden;
+  if (opening) {
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/hZYSexuMqKY?autoplay=1';
+    frame.title = 'Ephesians Series: Part 7 with Pastor Paul Bachew';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    sermonPlayer.append(frame);
+  } else {
+    sermonPlayer.replaceChildren();
+  }
+  sermonPlayer.hidden = !opening;
+  watchToggle.setAttribute('aria-expanded', String(opening));
+  watchToggle.textContent = opening ? 'Close sermon player' : 'Play sermon here';
 });
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
