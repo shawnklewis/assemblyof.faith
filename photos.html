@@ -27,10 +27,19 @@
   <script defer src="/gallery.js"></script>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="/"><img src="/assets/faith-assembly-logo.jpg" width="42" height="42" alt="" style="background-color:#19323f">Faith Assembly International</a></div></header>
+  <header><div class="wrap"><a class="brand" href="/"><img src="/assets/faith-assembly-logo.jpg" width="42" height="42" alt="" style="background-color:#19323f">Faith Assembly International</a><a class="lang-switch" href="/es/visita.html" lang="es" hreflang="es">Español</a></div></header>
+  <section class="shots-hero">
+    <picture class="shots-hero-photo">
+      <img src="/assets/people/hero-crowd.webp" srcset="/assets/people/hero-crowd-small.webp 900w, /assets/people/hero-crowd.webp 1800w" sizes="100vw" width="1800" height="1013" fetchpriority="high" decoding="async" alt="A packed hall at a Faith Assembly gathering">
+    </picture>
+    <div class="wrap">
+      <p class="eyebrow">Five Rivers · Brazil · Arena</p>
+      <h1>Church life in photos</h1>
+      <p>Twenty-eight photographs, all of them from the church’s own Facebook page. This is what a Sunday actually looks like.</p>
+    </div>
+  </section>
   <main class="wrap">
-    <h1>Church life in photos</h1>
-    <p class="gallery-intro">Photographs from Faith Assembly International’s Facebook page. Tap any photo to see it larger.</p>
+    <p class="gallery-intro">Tap any photo to see it larger, then use the arrows or your keyboard to move through the set.</p>
     <nav class="gallery-jumps" aria-label="Jump to a set of photos"><a href="#sunday">Sunday together</a><a href="#families">Families</a><a href="#serving">Out in the community</a></nav>
     <section class="gallery-group" id="sunday" aria-labelledby="sunday-title">
       <h2 id="sunday-title">Sunday together</h2>
@@ -163,14 +172,16 @@
       </figure>
     </div>
     <dialog class="lightbox" id="gallery-lightbox" aria-labelledby="lightbox-title">
-      <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
+      <form method="dialog"><button type="submit" autofocus aria-label="Close this photo">Close photo</button></form>
       <h2 id="lightbox-title">Photo</h2>
       <img alt="" width="1440" height="958">
+      <p class="lightbox-caption" data-photo-caption></p>
       <div class="lightbox-steps" aria-label="Browse photos">
-        <button type="button" data-photo-back>Previous photo</button>
+        <button type="button" data-photo-back aria-label="Show the previous photo">Previous photo</button>
         <span data-photo-count role="status"></span>
-        <button type="button" data-photo-next>Next photo</button>
+        <button type="button" data-photo-next aria-label="Show the next photo">Next photo</button>
       </div>
+      <p class="lightbox-hint">Swipe, or use the left and right arrow keys. Press Escape to close.</p>
     </dialog>
     <p class="gallery-cta"><a class="button" href="/#visit">Find a place to fellowship</a></p>
   </main>
