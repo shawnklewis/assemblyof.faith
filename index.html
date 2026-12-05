@@ -7,6 +7,7 @@
 <link rel="icon" href="assets/faith-assembly-logo.jpg" type="image/jpeg">
 <title>Faith Assembly International | Fellowship with Us</title>
 <meta name="description" content="Fellowship at Five Rivers, Brazil, or Arena with Faith Assembly International. Find directions, Five Rivers service times, and help planning your visit.">
+<link rel="preload" as="image" href="assets/people/congregation-flags.webp" imagesrcset="assets/people/congregation-flags-small.webp 900w, assets/people/congregation-flags.webp 1800w" imagesizes="100vw" fetchpriority="high">
 <link rel="canonical" href="https://assemblyof.faith/">
 <link rel="alternate" hreflang="en" href="https://assemblyof.faith/">
 <link rel="alternate" hreflang="es" href="https://assemblyof.faith/es/visita.html">
@@ -136,23 +137,6 @@ h3 { font-size: 1.65rem; }
 .button { display: inline-block; background: #c6e3ff; color: #10294f; border-radius: .35rem; padding: .72rem 1.15rem; font-weight: 800; text-decoration: none; }
 .button:hover { background: #e0efff; text-decoration: underline; }
 .button:active { background: #a7d2ff; }
-.fellowship-media { min-width: 0; margin: 0; }
-.fellowship-media a { font-weight: 700; }
-.fellowship-mosaic {
-  display: grid;
-  grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: .4rem;
-  aspect-ratio: 17 / 10;
-}
-.fellowship-mosaic img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: .5rem; }
-.fellowship-mosaic .fellowship-greeting { grid-row: span 2; }
-.fellowship-mosaic img.fellowship-stage { object-position: 50% 37%; }
-.fellowship-media figcaption { margin-top: .85rem; color: var(--ice); font-size: .9rem; }
-@media (max-width: 43rem) {
-  .fellowship-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 2fr 1fr; aspect-ratio: 1; }
-  .fellowship-mosaic .fellowship-greeting { grid-row: auto; grid-column: 1 / -1; }
-}
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem 3rem; }
 .visit-intro { grid-column: 1 / -1; }
@@ -165,22 +149,6 @@ h3 { font-size: 1.65rem; }
 .section p { color: var(--muted); max-width: 58ch; }
 .section .kicker { color: #245893; }
 .story { background: #e6eefc; }
-.story-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  max-width: 52rem;
-  margin-block-start: 2rem;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-}
-.story-feature img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.story-feature div { padding: clamp(1rem, 4vw, 1.75rem); }
-.story-feature p { margin: .5rem 0; }
-.story-feature a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; }
-@media (max-width: 43rem) { .story-feature { grid-template-columns: minmax(0, 1fr); } }
 .values { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 2rem 0 0; gap: 1rem; }
 .values li { border-block-start: 2px solid #7298ce; padding: .9rem; background: var(--card); border-radius: 0 0 .45rem .45rem; font: 1.3rem/1.25 Georgia, serif; }
 footer { border-top: 1px solid var(--line); }
@@ -289,7 +257,6 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 footer .wrap { flex-wrap: wrap; }
 @media print { .visit-contact a { text-decoration: none; } }
 .first-visit { background: var(--card); border-block-start: 1px solid var(--line); }
-.first-visit ol { display: grid; gap: .65rem; margin: 1.1rem 0 0; padding-inline-start: 1.5rem; }
 @media print { .first-visit { display: none; } }
 @media print { .print-visit { display: none !important; } }
 .visit-faq { max-width: 46rem; margin-block-start: 2rem; }
@@ -301,9 +268,6 @@ footer .wrap { flex-wrap: wrap; }
 .location-share { margin-block: -.55rem .7rem; }
 .location-share [role="status"] { display: block; font-size: .9rem; }
 @media print { .location-share { display: none; } }
-.fellowship-tile { display: block; min-height: 0; min-width: 0; border-radius: .5rem; }
-.fellowship-tile:hover { outline: 2px solid var(--ice); outline-offset: -2px; }
-.fellowship-tile:focus-visible { position: relative; z-index: 1; }
 /* Tablet hero layout */
 @media (min-width: 43.01rem) and (max-width: 55rem) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -371,9 +335,6 @@ footer .wrap { flex-wrap: wrap; }
   :root[data-appearance] .section .kicker { color: #171717; }
 }
 .story .story-mission { margin-block: 1.75rem .8rem; color: var(--ink); font: 1.5rem/1.35 Georgia, serif; }
-.featured-sermon { max-width: 36rem; margin-top: 1.2rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-inline-start: .25rem solid #3679cf; border-radius: .4rem; }
-.featured-sermon p { margin: .2rem 0 .5rem; }
-.featured-sermon a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
 /* Small phone main navigation */
 @media (max-width: 24rem) {
   header nav { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .75rem; }
@@ -381,11 +342,8 @@ footer .wrap { flex-wrap: wrap; }
 }
 #five-rivers-schedule { scroll-margin-block-start: 1.5rem; }
 #five-rivers-schedule:target { outline: 2px solid currentColor; outline-offset: .3rem; }
-.location-jumps a { flex-direction: column; align-items: flex-start; justify-content: center; min-width: 8.5rem; padding-block: .5rem; text-decoration: none; }
 .location-jumps strong { text-decoration: underline; text-underline-offset: .2em; }
 .location-jumps .location-town { color: var(--muted); font-size: .82rem; font-weight: 500; }
-.first-visit-destinations { display: flex; flex-wrap: wrap; column-gap: 1.2rem; row-gap: .25rem; list-style: none; padding: .22rem 0 0; }
-.first-visit-destinations a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; }
 .calendar-date:not([hidden]) { display: block; margin-block: -.2rem .4rem; color: var(--muted); }
 @media print { .calendar-date { display: none !important; } }
 .schedule-announcements a { display: inline-flex; min-height: 2rem; align-items: center; font-weight: 650; }
@@ -399,9 +357,6 @@ footer .wrap { flex-wrap: wrap; }
 .map-options .secondary-map { margin-inline-start: 1.1rem; }
 @media print { .map-options { display: none; } }
 @media print { .contact-actions a[download] { display: none; } }
-.watch-controls { margin-block: .6rem; }
-.watch-controls button { min-height: 2.75rem; border: 0; cursor: pointer; font-family: inherit; }
-#sermon-player iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-top: .7rem; background: var(--ink); }
 .sermon-share { margin-inline-start: .8rem; }
 [data-sermon-feedback] { display: block; }
 #featured-sermon { scroll-margin-block-start: 1.5rem; }
@@ -814,8 +769,8 @@ section[id], #visitor-contact, .details, #five-rivers-schedule, #featured-sermon
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="welcome">
     <picture class="hero-photo">
-      <source media="(max-width: 43rem)" srcset="assets/people/congregation-flags-small.webp" width="900" height="506">
-      <img src="assets/people/congregation-flags.webp" width="1800" height="1012" fetchpriority="high" alt="The Faith Assembly International congregation gathered for worship beneath the flags of the nations">
+      <source media="(max-width: 43rem)" srcset="assets/people/congregation-flags-small.webp 900w" sizes="100vw" width="900" height="506">
+      <img src="assets/people/congregation-flags.webp" srcset="assets/people/congregation-flags-small.webp 900w, assets/people/congregation-flags.webp 1800w" sizes="100vw" width="1800" height="1012" fetchpriority="high" decoding="async" alt="The Faith Assembly International congregation gathered for worship beneath the flags of the nations">
     </picture>
     <div class="wrap">
       <p class="kicker">Five Rivers · Brazil · Arena · Trinidad</p>
