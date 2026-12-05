@@ -378,6 +378,9 @@ footer .wrap { flex-wrap: wrap; }
 }
 #five-rivers-schedule { scroll-margin-block-start: 1.5rem; }
 #five-rivers-schedule:target { outline: 2px solid currentColor; outline-offset: .3rem; }
+.location-jumps a { flex-direction: column; align-items: flex-start; justify-content: center; min-width: 8.5rem; padding-block: .5rem; text-decoration: none; }
+.location-jumps strong { text-decoration: underline; text-underline-offset: .2em; }
+.location-jumps .location-town { color: var(--muted); font-size: .82rem; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -424,9 +427,9 @@ footer .wrap { flex-wrap: wrap; }
       <h2 id="visit-title">Find a place to fellowship</h2>
         <p>Find directions to Five Rivers, Brazil, and Arena below. For other locations or current gathering times, get in touch with the church.</p>
         <nav class="location-jumps" aria-label="Jump to a location">
-          <a href="#five-rivers">Five Rivers</a>
-          <a href="#brazil">Brazil</a>
-          <a href="#arena">Arena</a>
+          <a href="#five-rivers"><strong>Five Rivers</strong><span class="location-town">Arouca</span></a>
+          <a href="#brazil"><strong>Brazil</strong><span class="location-town">Talparo Main Road</span></a>
+          <a href="#arena"><strong>Arena</strong><span class="location-town">Freeport</span></a>
         </nav>
         <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
         <p>Planning when to come? <a href="mailto:care@assemblyof.faith?subject=Service%20times">Ask about current service times</a>.</p>
