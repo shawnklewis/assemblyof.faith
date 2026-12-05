@@ -140,6 +140,12 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 .details h3 { line-height: 1.2; }
 :root { --card: #fffdf8; }
 .details { background: var(--card); border-radius: .65rem; box-shadow: 0 12px 28px #19342d0e; }
+@media (forced-colors: active) {
+  .button, .mark { border: 1px solid ButtonText; }
+  .window { display: none; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero a:focus-visible { outline-color: Highlight; }
+}
 </style>
 </head>
 <body>
