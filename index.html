@@ -713,6 +713,11 @@ if (navigator.share || navigator.clipboard?.writeText) {
 }
 const enquiry = document.querySelector('[data-visit-enquiry]');
 enquiry.hidden = false;
+const enquiryParams = new URLSearchParams(window.location.search);
+const enquiryLocations = { 'five-rivers': 'Five Rivers', brazil: 'Brazil', arena: 'Arena' };
+const locationKey = enquiryParams.get('location');
+if (Object.hasOwn(enquiryLocations, locationKey)) enquiry.elements.namedItem('location').value = enquiryLocations[locationKey];
+if (enquiryParams.get('topic') === 'service-times') enquiry.elements.namedItem('topic').value = 'Service times';
 for (const link of document.querySelectorAll('[data-enquire-location]')) {
   link.addEventListener('click', () => { enquiry.elements.namedItem('location').value = link.dataset.enquireLocation; });
 }
