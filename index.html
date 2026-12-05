@@ -399,6 +399,9 @@ footer .wrap { flex-wrap: wrap; }
 .watch-controls { margin-block: .6rem; }
 .watch-controls button { min-height: 2.75rem; border: 0; cursor: pointer; font-family: inherit; }
 #sermon-player iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-top: .7rem; background: var(--ink); }
+.sermon-share { margin-inline-start: .8rem; }
+[data-sermon-feedback] { display: block; }
+#featured-sermon { scroll-margin-block-start: 1.5rem; }
 </style>
 </head>
 <body>
@@ -561,7 +564,7 @@ footer .wrap { flex-wrap: wrap; }
     <div class="wrap">
       <h2 id="watch-title">Watch Faith Assembly online</h2>
       <p>Find recent messages on the church’s official YouTube channel.</p>
-      <article class="featured-sermon" aria-labelledby="sermon-title">
+      <article class="featured-sermon" id="featured-sermon" tabindex="-1" aria-labelledby="sermon-title">
         <h3 id="sermon-title">Ephesians Series: Part 7</h3>
         <p>Pastor Paul Bachew</p>
         <div class="watch-controls" hidden data-watch-controls>
@@ -569,6 +572,7 @@ footer .wrap { flex-wrap: wrap; }
           <div id="sermon-player" data-watch-player hidden></div>
         </div>
         <a href="https://www.youtube.com/watch?v=hZYSexuMqKY">Watch this message on YouTube</a>
+        <button class="text-button sermon-share" type="button" hidden data-copy-sermon>Copy sermon link</button><small role="status" data-sermon-feedback></small>
       </article>
       <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived Faith Assembly sermon</a></p>
       <a href="https://www.youtube.com/@faithassemblyinternationaltt" class="button">Browse messages on YouTube</a>
@@ -788,6 +792,19 @@ watchToggle.addEventListener('click', () => {
   watchToggle.setAttribute('aria-expanded', String(opening));
   watchToggle.textContent = opening ? 'Close sermon player' : 'Play sermon here';
 });
+const copySermon = document.querySelector('[data-copy-sermon]');
+if (navigator.clipboard?.writeText) {
+  copySermon.hidden = false;
+  copySermon.addEventListener('click', async () => {
+    const feedback = document.querySelector('[data-sermon-feedback]');
+    try {
+      await navigator.clipboard.writeText(new URL('#featured-sermon', document.querySelector('link[rel="canonical"]').href).href);
+      feedback.textContent = 'Sermon link copied.';
+    } catch {
+      feedback.textContent = 'Use the YouTube link to share this sermon.';
+    }
+  });
+}
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
