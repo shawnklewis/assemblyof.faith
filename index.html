@@ -301,6 +301,11 @@ footer .wrap { flex-wrap: wrap; }
 .location-utilities > div { margin: 0; }
 .location-utilities > div:has([role="status"]:not(:empty)) { flex-basis: 100%; }
 @media print { .location-utilities { display: none; } }
+.enquiry:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem 1rem; margin-block: 1rem .65rem; }
+.enquiry label { display: grid; gap: .25rem; font-weight: 700; }
+.enquiry select { min-height: 2.75rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .35rem; padding-inline: .45rem; }
+.enquiry button { min-height: 2.75rem; border: 0; cursor: pointer; }
+@media print { .enquiry:not([hidden]) { display: none; } }
 </style>
 </head>
 <body>
@@ -440,6 +445,11 @@ footer .wrap { flex-wrap: wrap; }
     <div class="wrap">
       <h2 id="contact-title">Get in touch</h2>
       <p>Ask about a service, directions, or visiting any of our locations.</p>
+      <form class="enquiry" hidden data-visit-enquiry>
+        <label>Location<select name="location"><option>Any location</option><option>Five Rivers</option><option>Brazil</option><option>Arena</option></select></label>
+        <label>Topic<select name="topic"><option>Planning a visit</option><option>Service times</option><option>Accessibility</option><option>Parking and drop-off</option></select></label>
+        <button class="button" type="submit">Open email draft</button>
+      </form>
       <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
     </div>
   </section>
@@ -504,6 +514,14 @@ if (navigator.share || navigator.clipboard?.writeText) {
     });
   }
 }
+const enquiry = document.querySelector('[data-visit-enquiry]');
+enquiry.hidden = false;
+enquiry.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(enquiry);
+  const subject = data.get('topic') + ' · ' + data.get('location');
+  window.location.href = 'mailto:care@assemblyof.faith?subject=' + encodeURIComponent(subject);
+});
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
