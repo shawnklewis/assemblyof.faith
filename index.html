@@ -325,6 +325,8 @@ footer .wrap { flex-wrap: wrap; }
   .visit-contact p { display: none; }
   .visit-contact .button { background: none; color: inherit; padding: 0; }
 }
+.details .next-service { margin: .6rem 0 0; font-weight: 700; color: var(--ink); }
+@media print { .details .next-service { display: none; } }
 </style>
 </head>
 <body>
@@ -385,6 +387,7 @@ footer .wrap { flex-wrap: wrap; }
           <div><dt>Sunday</dt><dd>8:30–10:30 a.m.</dd></div>
           <div><dt>Wednesday</dt><dd>7:00–8:30 p.m.</dd></div>
         </dl>
+        <p class="next-service" hidden data-next-service></p>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago" aria-label="Get directions on Google Maps for Five Rivers">Get directions on Google Maps</a>
@@ -519,6 +522,28 @@ if (navigator.clipboard?.writeText) {
     });
   }
 }
+const scheduleNote = document.querySelector('[data-next-service]');
+const nextRegularService = (() => {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Port_of_Spain', year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+  }).formatToParts(now);
+  const civil = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  const clock = new Date(Date.UTC(civil.year, civil.month - 1, civil.day, civil.hour, civil.minute));
+  const times = [{ weekday: 0, hour: 8, minute: 30, duration: 120 }, { weekday: 3, hour: 19, minute: 0, duration: 90 }];
+  return times.map(time => {
+    const date = new Date(clock);
+    date.setUTCDate(date.getUTCDate() + (time.weekday - date.getUTCDay() + 7) % 7);
+    date.setUTCHours(time.hour, time.minute, 0, 0);
+    if (date < clock) date.setUTCDate(date.getUTCDate() + 7);
+    return { date, duration: time.duration };
+  }).sort((a, b) => a.date - b.date)[0];
+})();
+const serviceDay = new Intl.DateTimeFormat('en-TT', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const serviceTime = new Intl.DateTimeFormat('en-TT', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' });
+scheduleNote.textContent = 'Next regular service: ' + serviceDay.format(nextRegularService.date) + ' at ' + serviceTime.format(nextRegularService.date);
+scheduleNote.hidden = false;
 const printVisit = document.querySelector('[data-print-visit]');
 printVisit.hidden = false;
 printVisit.addEventListener('click', () => window.print());
