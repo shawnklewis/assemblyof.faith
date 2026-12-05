@@ -278,6 +278,11 @@ footer .wrap { flex-wrap: wrap; }
 .first-visit ol { display: grid; gap: .65rem; margin: 1.1rem 0 0; padding-inline-start: 1.5rem; }
 @media print { .first-visit { display: none; } }
 @media print { .print-visit { display: none !important; } }
+.visit-faq { max-width: 46rem; margin-block-start: 2rem; }
+.visit-faq details { border-block-end: 1px solid var(--line); }
+.visit-faq summary { cursor: pointer; min-height: 2.75rem; padding-block: .55rem; font-weight: 700; }
+.visit-faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+.visit-faq details > p { margin: 0 0 1rem 1.15rem; }
 </style>
 </head>
 <body>
@@ -369,6 +374,11 @@ footer .wrap { flex-wrap: wrap; }
         <li>Check the <a href="#five-rivers">Five Rivers schedule</a> or <a href="#visitor-contact">ask about gathering times</a> at Brazil or Arena.</li>
         <li><a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about accessibility</a> if you’d like to check arrangements before coming. You can also <a href="mailto:care@assemblyof.faith?subject=Parking%20and%20drop-off">ask about parking and drop-off</a>.</li>
       </ol>
+      <div class="visit-faq" aria-labelledby="visit-faq-title">
+        <h3 id="visit-faq-title">Common questions</h3>
+        <details><summary>Which location should I choose?</summary><p>Open the directions for <a href="#five-rivers">Five Rivers in Arouca</a>, <a href="#brazil">Brazil on Talparo Main Road</a>, or <a href="#arena">Arena in Freeport</a> and see which trip works for you.</p></details>
+        <details><summary>Where can I check for schedule changes?</summary><p>The church posts announcements on <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> and <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a>. <a href="#visitor-contact">Contact us</a> for the gathering you plan to attend.</p></details>
+      </div>
     </div>
   </section>
   <section class="section story" id="story" aria-labelledby="story-title">
