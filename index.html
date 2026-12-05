@@ -559,6 +559,20 @@ footer .wrap { flex-wrap: wrap; }
 @media (prefers-color-scheme: dark) { .step-number { color: #b7daff; } }
 @media (max-width: 52rem) { .steps { grid-template-columns: minmax(0, 1fr); } .step img { height: 11rem; } }
 @media print { .steps img { display: none; } .steps { grid-template-columns: 1fr; gap: .3rem; } .step { border: 0; } }
+
+/* Value tiles */
+.values { gap: .75rem; margin-block-start: 1.1rem; }
+.values li {
+  position: relative; isolation: isolate; display: flex; align-items: flex-end;
+  padding: 0; border: 0; border-radius: .6rem; overflow: hidden;
+  aspect-ratio: 3 / 4; background: #06142c; font: inherit;
+}
+.values img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.values li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #06142ceb 6%, #06142c70 44%, #06142c26 100%); }
+.values span { padding: .85rem .95rem; color: #fff; font: 1.45rem/1.15 Georgia, serif; text-shadow: 0 1px 12px #06142c8c; }
+@media (max-width: 34rem) { .values span { font-size: 1.2rem; } }
+@media (forced-colors: active) { .values li { aspect-ratio: auto; } .values img, .values li::after { display: none; } .values span { color: CanvasText; } }
+@media print { .values li { aspect-ratio: auto; background: none; } .values img, .values li::after { display: none; } .values span { padding: .3rem 0; color: #171717; text-shadow: none; } }
 </style>
 </head>
 <body>
@@ -747,10 +761,10 @@ footer .wrap { flex-wrap: wrap; }
       <p class="story-mission">Love God, love people, and love life.</p>
       <h3 id="values-title">What guides us</h3>
       <ul class="values" aria-labelledby="values-title">
-        <li>Warmth</li>
-        <li>Worship</li>
-        <li>The Word</li>
-        <li>World mission</li>
+        <li><img src="assets/values/warmth.webp" srcset="assets/values/warmth-small.webp 350w, assets/values/warmth.webp 700w" sizes="(max-width: 55rem) 44vw, 15rem" width="700" height="933" loading="lazy" decoding="async" alt="Two members of the church embracing and laughing"><span>Warmth</span></li>
+        <li><img src="assets/values/worship.webp" srcset="assets/values/worship-small.webp 350w, assets/values/worship.webp 700w" sizes="(max-width: 55rem) 44vw, 15rem" width="700" height="933" loading="lazy" decoding="async" alt="Singers on the platform during a service"><span>Worship</span></li>
+        <li><img src="assets/values/word.webp" srcset="assets/values/word-small.webp 350w, assets/values/word.webp 700w" sizes="(max-width: 55rem) 44vw, 15rem" width="700" height="933" loading="lazy" decoding="async" alt="Pastor Paul Bachew preaching"><span>The Word</span></li>
+        <li><img src="assets/values/mission.webp" srcset="assets/values/mission-small.webp 350w, assets/values/mission.webp 700w" sizes="(max-width: 55rem) 44vw, 15rem" width="700" height="933" loading="lazy" decoding="async" alt="Volunteers gathered before going out into the community"><span>World mission</span></li>
       </ul>
       <div class="ministries" aria-labelledby="ministry-title">
         <h3 id="ministry-title">Youth and young adults</h3>
