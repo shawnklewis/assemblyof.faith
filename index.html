@@ -693,7 +693,7 @@ if (navigator.share || navigator.clipboard?.writeText) {
   for (const button of document.querySelectorAll('[data-share-location]')) {
     const location = document.getElementById(button.dataset.shareLocation);
     const title = 'Faith Assembly International · ' + location.querySelector('h3').textContent;
-    const url = new URL('#' + location.id, document.querySelector('link[rel="canonical"]').href).href;
+    const url = new URL('/visit/' + location.id + '.html', document.querySelector('link[rel="canonical"]').href).href;
     const status = button.nextElementSibling;
     button.parentElement.hidden = false;
     button.addEventListener('click', async () => {
