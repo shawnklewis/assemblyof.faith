@@ -192,6 +192,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 .text-button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .address-tools { margin-block: -.55rem .65rem; }
 .address-tools [role="status"] { margin-inline-start: .65rem; font-size: .9rem; }
+.share-tools [role="status"] { display: block; font-size: .85rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -267,6 +268,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
       <a href="#visitor-contact">Contact</a>
       <a href="#top">Back to top</a>
     </nav>
+    <div class="share-tools" hidden><button class="text-button" type="button" id="share-site">Share this website</button><span id="share-status" role="status"></span></div>
   </div>
 </footer>
 <script>
@@ -282,6 +284,29 @@ if (navigator.clipboard?.writeText) {
       feedback.textContent = 'Address copied.';
     } catch {
       feedback.textContent = 'Select the address above to copy it.';
+    }
+  });
+}
+const shareSite = document.getElementById('share-site');
+if (navigator.share || navigator.clipboard?.writeText) {
+  const feedback = document.getElementById('share-status');
+  const url = document.querySelector('link[rel="canonical"]').href;
+  shareSite.parentElement.hidden = false;
+  shareSite.addEventListener('click', async () => {
+    feedback.textContent = '';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Faith Assembly International', url });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      feedback.textContent = 'Website link copied.';
+    } catch {
+      feedback.textContent = 'Copy the website link from your address bar.';
     }
   });
 }
