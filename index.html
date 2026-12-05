@@ -306,6 +306,9 @@ footer .wrap { flex-wrap: wrap; }
 .enquiry select { min-height: 2.75rem; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .35rem; padding-inline: .45rem; }
 .enquiry button { min-height: 2.75rem; border: 0; cursor: pointer; }
 @media print { .enquiry:not([hidden]) { display: none; } }
+.ministries { margin-block-start: 2rem; }
+.ministries ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+.ministries a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -430,6 +433,10 @@ footer .wrap { flex-wrap: wrap; }
         <li>The Word</li>
         <li>World mission</li>
       </ul>
+      <div class="ministries" aria-labelledby="ministry-title">
+        <h3 id="ministry-title">Youth and young adults</h3>
+        <ul><li><a href="https://www.instagram.com/iamfreedomgeneration/">Freedom Generation youth ministry</a></li><li><a href="https://www.instagram.com/fai_youngadultslive/">Faith Assembly young adults</a></li></ul>
+      </div>
       <article class="story-feature" aria-labelledby="baptism-title">
         <img src="assets/faith-assembly-baptisms.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Faith Assembly members and their families pose together at the October baptisms">
         <div>
