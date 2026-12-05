@@ -146,3 +146,16 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .escritura p { font-size: .95rem; }
   .escritura cite { color: #171717; }
 }
+
+/* Nuestra historia, Pide oracion */
+.es-historia { list-style: none; display: grid; gap: .7rem; margin: 1.1rem 0; padding: 0; }
+.es-historia li { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; align-items: baseline; }
+.es-historia strong { font-size: .95rem; font-weight: 800; color: var(--brand-ink, #0a6190); font-variant-numeric: tabular-nums; }
+.es-lema { margin: 1.1rem 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 700; }
+.es-oracion-figura { margin: 1.2rem 0; }
+.es-oracion-figura img { width: 100%; max-width: 26rem; height: auto; border-radius: 10px; display: block; }
+.es-oracion-figura figcaption { margin-top: .5rem; font-size: .88rem; color: var(--muted, #5a6676); max-width: 26rem; }
+@media (prefers-color-scheme: dark) { .es-historia strong { color: var(--brand-bright, #6ecbfa); } }
+:root[data-appearance="dark"] .es-historia strong { color: var(--brand-bright, #6ecbfa); }
+:root[data-appearance="light"] .es-historia strong { color: var(--brand-ink, #0a6190); }
+@media print { .es-oracion-figura { display: none; } }
