@@ -342,6 +342,8 @@ footer .wrap { flex-wrap: wrap; }
 @media (max-width: 30rem) {
   .details .map-button { display: block; width: 100%; text-align: center; }
 }
+.contact-phone { display: inline-flex; align-items: center; }
+@media print { .contact-phone { min-height: 0; } }
 </style>
 </head>
 <body>
@@ -505,6 +507,7 @@ footer .wrap { flex-wrap: wrap; }
       </form>
       <div class="contact-actions">
         <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
+        <a class="text-button contact-phone" href="tel:+18687032484">Call (868) 703-2484</a>
         <button class="text-button" type="button" hidden data-copy-email>Copy email address</button>
         <span role="status" data-email-status></span>
       </div>
@@ -639,7 +642,7 @@ if (navigator.clipboard?.writeText) {
     const notice = document.querySelector('[data-email-status]');
     notice.textContent = '';
     try {
-      const email = copyEmail.previousElementSibling.getAttribute('href').slice('mailto:'.length);
+      const email = copyEmail.parentElement.querySelector('a[href^="mailto:"]').getAttribute('href').slice('mailto:'.length);
       await navigator.clipboard.writeText(email);
       notice.textContent = 'Email address copied.';
     } catch {
