@@ -769,7 +769,15 @@ enquiry.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(enquiry);
   const subject = data.get('topic') + ' · ' + data.get('location');
-  window.location.href = 'mailto:care@assemblyof.faith?subject=' + encodeURIComponent(subject);
+  const draftQuestions = {
+    'Planning a visit': 'Could you share what I should know before visiting?',
+    'Service times': 'Could you confirm the service times for my planned visit?',
+    Accessibility: 'Who can I ask about access arrangements before I visit?',
+    'Parking and drop-off': 'Where should I park or arrange a drop-off?',
+    'Visiting with a group': 'Who should I contact about visiting with a group?'
+  };
+  const draft = 'Hello,\n\n' + (draftQuestions[data.get('topic')] || draftQuestions['Planning a visit']) + '\n\nThank you.';
+  window.location.href = 'mailto:care@assemblyof.faith?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft);
 });
 const copyEmail = document.querySelector('[data-copy-email]');
 if (navigator.clipboard?.writeText) {
