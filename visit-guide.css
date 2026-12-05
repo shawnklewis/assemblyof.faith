@@ -75,10 +75,26 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 
 /* The Spanish page shows the church, it does not only describe it */
 .es-faces { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 1.25rem 0 0; padding: 0; }
-.es-faces img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
+.es-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
 .es-wall { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 1.1rem 0 1rem; padding: 0; }
-.es-wall img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.es-wall img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 @media (min-width: 40rem) { .es-wall { grid-template-columns: repeat(6, 1fr); } }
 .es-invite { margin: 1rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--brand, #018fd7); }
 .es-invite p { margin: 0; font-size: 1.08rem; }
 @media print { .es-faces, .es-wall { display: none; } }
+
+/* Where this is: the island, with this location marked */
+.guide-map { display: block; width: 100%; height: auto; margin-block: 1rem; overflow: visible; }
+.guide-island { fill: #e3ecf8; stroke: #9cbbdd; stroke-width: 2.5; stroke-linejoin: round; }
+.guide-town-dot { fill: #8ea4c2; }
+.guide-town { fill: #6c819e; font-size: 23px; font-weight: 600; }
+.guide-halo { fill: var(--brand, #018fd7); opacity: .14; }
+.guide-dot { fill: #7f9bbd; stroke: #fff; stroke-width: 3; }
+.guide-pin-label { fill: #4a5b73; font-size: 28px; font-weight: 700; }
+.guide-pin.is-here .guide-dot { fill: var(--brand-ink, #0a6190); stroke-width: 4; }
+.guide-pin.is-here .guide-halo { opacity: .26; }
+.guide-pin.is-here .guide-pin-label { fill: #10294f; font-size: 34px; font-weight: 800; }
+.guide-pin-sub { fill: #4a5b73; font-size: 23px; font-weight: 600; }
+.guide-faces { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 1.1rem 0 0; padding: 0; }
+.guide-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
+@media print { .guide-faces { display: none; } .guide-map-card { break-inside: avoid; } }

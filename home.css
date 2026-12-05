@@ -885,7 +885,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 }
 .household-wall li { margin: 0; overflow: hidden; }
 .household-wall img {
-  display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
   filter: saturate(.86); transform: scale(1.001);
   transition: filter .35s ease, transform .5s ease;
 }
