@@ -163,6 +163,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 .story-timeline { list-style: none; padding: 0 0 0 1rem; margin: 1.75rem 0 2rem; border-inline-start: 2px solid #a67d5c; }
 .story-timeline li { display: grid; grid-template-columns: minmax(4rem, 8rem) minmax(0, 1fr); gap: .75rem; padding-block: .5rem; max-width: 55ch; }
 .story-timeline span { color: var(--muted); }
+#values-title + .values { margin-top: .85rem; }
 </style>
 </head>
 <body>
@@ -216,7 +217,8 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
         <li><strong><time datetime="1993">1993</time></strong><span>Faith Assembly International began on Crown Street in Tacarigua.</span></li>
         <li><strong>Today</strong><span>The church makes its home at Five Rivers Junction, Arouca.</span></li>
       </ol>
-      <ul class="values" aria-label="Foundations of the church">
+      <h3 id="values-title">What guides us</h3>
+      <ul class="values" aria-labelledby="values-title">
         <li>Warmth</li>
         <li>Worship</li>
         <li>The Word</li>
