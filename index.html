@@ -315,6 +315,16 @@ footer .wrap { flex-wrap: wrap; }
 .watch { border-block: 1px solid var(--line); background: var(--card); }
 .watch .button { margin-block-start: .4rem; }
 @media print { .watch { display: none; } }
+/* Print location layout */
+@media print {
+  .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .85rem; }
+  .visit-intro { grid-column: 1 / -1; }
+  .details { padding: .5rem; border-block-start-width: 1px; }
+  .details .schedule-source, .details .schedule-zone, .details p:has(a[href^="mailto:"]) { display: none; }
+  .visit-contact { padding-block: .5rem; }
+  .visit-contact p { display: none; }
+  .visit-contact .button { background: none; color: inherit; padding: 0; }
+}
 </style>
 </head>
 <body>
