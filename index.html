@@ -969,6 +969,10 @@ a:focus-visible { outline-color: var(--brand-ink); }
 body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 @media print { .to-top { display: none !important; } }
+
+/* Where you are in the page */
+.site-header nav a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: .16em; text-underline-offset: .3em; }
+.site-header nav a.nav-cta[aria-current="true"] { text-decoration: none; box-shadow: 0 0 0 3px #ffffff59; }
 </style>
 </head>
 <body>
@@ -1219,7 +1223,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <article class="message message-featured">
         <div class="message-thumb">
           <img src="assets/messages/confirmation-word.webp" srcset="assets/messages/confirmation-word-small.webp 640w, assets/messages/confirmation-word.webp 1280w" sizes="(max-width: 55rem) 92vw, 46rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Confirmation of a Received Word">
-          <button class="message-play" type="button" hidden data-watch-toggle data-video="tZU_p8Rn9bQ" data-video-title="Confirmation of a Received Word" aria-expanded="false"><span>Play</span></button>
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="tZU_p8Rn9bQ" data-video-title="Confirmation of a Received Word" aria-label="Play Confirmation of a Received Word" aria-expanded="false"><span>Play</span></button>
         </div>
         <div class="message-body">
           <h3>Confirmation of a Received Word</h3>
@@ -1231,7 +1235,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <article class="message">
         <div class="message-thumb">
           <img src="assets/messages/anniversary.webp" srcset="assets/messages/anniversary-small.webp 640w, assets/messages/anniversary.webp 1280w" sizes="(max-width: 43rem) 92vw, 22rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Welcome to our Anniversary Service">
-          <button class="message-play" type="button" hidden data-watch-toggle data-video="IWz5VcFJjFk" data-video-title="Welcome to our Anniversary Service" aria-expanded="false"><span>Play</span></button>
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="IWz5VcFJjFk" data-video-title="Welcome to our Anniversary Service" aria-label="Play Welcome to our Anniversary Service" aria-expanded="false"><span>Play</span></button>
         </div>
         <div class="message-body">
           <h3>Welcome to our Anniversary Service</h3>
@@ -1243,7 +1247,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <article class="message">
         <div class="message-thumb">
           <img src="assets/messages/armor-of-god.webp" srcset="assets/messages/armor-of-god-small.webp 640w, assets/messages/armor-of-god.webp 1280w" sizes="(max-width: 43rem) 92vw, 22rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Armor of God">
-          <button class="message-play" type="button" hidden data-watch-toggle data-video="QIFAZHUiQPc" data-video-title="Armor of God" aria-expanded="false"><span>Play</span></button>
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="QIFAZHUiQPc" data-video-title="Armor of God" aria-label="Play Armor of God" aria-expanded="false"><span>Play</span></button>
         </div>
         <div class="message-body">
           <h3>Armor of God</h3>
@@ -1255,7 +1259,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <article class="message">
         <div class="message-thumb">
           <img src="assets/messages/ephesians-7.webp" srcset="assets/messages/ephesians-7-small.webp 640w, assets/messages/ephesians-7.webp 1280w" sizes="(max-width: 43rem) 92vw, 22rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Ephesians Series: Part 7">
-          <button class="message-play" type="button" hidden data-watch-toggle data-video="hZYSexuMqKY" data-video-title="Ephesians Series: Part 7" aria-expanded="false"><span>Play</span></button>
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="hZYSexuMqKY" data-video-title="Ephesians Series: Part 7" aria-label="Play Ephesians Series: Part 7" aria-expanded="false"><span>Play</span></button>
         </div>
         <div class="message-body">
           <h3>Ephesians Series: Part 7</h3>
@@ -1689,6 +1693,26 @@ if (toTop) {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     document.querySelector('.site-header .brand').focus({ preventScroll: true });
   });
+}
+const spyLinks = Array.from(document.querySelectorAll('.site-header nav a[href^="#"]'));
+if (spyLinks.length && 'IntersectionObserver' in window) {
+  const sections = spyLinks
+    .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter(pair => pair.section);
+  const seen = new Map();
+  const spy = new IntersectionObserver(entries => {
+    for (const entry of entries) seen.set(entry.target, entry.intersectionRatio);
+    let best = null, bestRatio = 0;
+    for (const { link, section } of sections) {
+      const ratio = seen.get(section) || 0;
+      if (ratio > bestRatio) { best = link; bestRatio = ratio; }
+    }
+    for (const { link } of sections) {
+      if (link === best && bestRatio > 0.12) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }, { threshold: [0, 0.12, 0.3, 0.6, 1] });
+  for (const { section } of sections) spy.observe(section);
 }
 </script>
 </body>
