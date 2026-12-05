@@ -124,3 +124,25 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .guide-pin.is-here .guide-dot { fill: Highlight; }
   .guide-halo { display: none; }
 }
+
+/* Escrituras: Reina-Valera 1909 */
+.escritura { margin: 1.2rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--brand, #018fd7); max-width: 56ch; }
+.escritura p { margin: 0 0 .35rem; font-size: 1.05rem; line-height: 1.55; font-style: italic; }
+.escritura cite { font-style: normal; font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink, #0a6190); }
+.escritura-grande { border-inline-start-width: 4px; max-width: 44ch; }
+.escritura-grande p { font-size: clamp(1.15rem, 2.6vw, 1.5rem); line-height: 1.38; font-style: normal; }
+.escritura-mas { list-style: none; display: grid; gap: .9rem; margin: 0 0 1.2rem; padding: 0; }
+.escritura-mas li { margin: 0; }
+.escritura-mas .escritura { margin: 0; max-width: none; }
+.escritura-mas .escritura p { font-size: .98rem; }
+.escritura-nota { margin: .7rem 0 0; font-size: .85rem; color: var(--muted, #5a6676); }
+@media (min-width: 48rem) { .escritura-mas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-color-scheme: dark) { .escritura cite { color: var(--brand-bright, #6ecbfa); } }
+:root[data-appearance="dark"] .escritura cite { color: var(--brand-bright, #6ecbfa); }
+:root[data-appearance="light"] .escritura cite { color: var(--brand-ink, #0a6190); }
+@media (forced-colors: active) { .escritura { border-inline-start-color: CanvasText; } }
+@media print {
+  .escritura { border-inline-start: 0; padding-inline-start: 0; margin-block: .3rem; }
+  .escritura p { font-size: .95rem; }
+  .escritura cite { color: #171717; }
+}
