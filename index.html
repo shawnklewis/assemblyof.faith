@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12356d">
+<link rel="icon" href="assets/faith-assembly-logo.jpg" type="image/jpeg">
 <title>Faith Assembly International | Fellowship with Us</title>
 <meta name="description" content="Fellowship with Faith Assembly International, a church family across multiple locations. Explore our locations in Trinidad and get in touch before you visit.">
 <link rel="canonical" href="https://assemblyof.faith/">
@@ -13,12 +14,18 @@
 <meta property="og:site_name" content="Faith Assembly International">
 <meta property="og:locale" content="en_TT">
 <meta property="og:url" content="https://assemblyof.faith/">
+<meta property="og:image" content="https://assemblyof.faith/assets/faith-assembly-community.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="389">
+<meta property="og:image:alt" content="Faith Assembly International’s 33rd anniversary collage featuring people from the church">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://assemblyof.faith/#church",
   "name": "Faith Assembly International",
+  "logo": "https://assemblyof.faith/assets/faith-assembly-logo.jpg",
+  "sameAs": ["https://www.facebook.com/faithassemblyintl/"],
   "url": "https://assemblyof.faith/",
   "email": "care@assemblyof.faith",
   "location": [
@@ -81,12 +88,13 @@ header .wrap, footer .wrap {
 }
 .brand { display: inline-flex; align-items: center; gap: .8rem; font-weight: 750; text-decoration: none; line-height: 1.2; }
 .brand small { display: block; margin-top: .2rem; font-weight: 550; }
+.brand-logo { display: block; width: 3rem; height: 3rem; border-radius: 50%; }
 nav { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; }
 nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .2rem; font-size: .95rem; font-weight: 700; }
 .hero { color: #f4f7ff; background: var(--blue); overflow: hidden; }
 .hero .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   align-items: center;
   gap: clamp(1.5rem, 6vw, 6rem);
   padding-block: clamp(3rem, 8vw, 7rem);
@@ -102,10 +110,9 @@ h3 { font-size: 1.65rem; }
 .button:hover { background: #e0efff; text-decoration: underline; }
 .button:active { background: #a7d2ff; }
 .fellowship-media { min-width: 0; margin: 0; }
-.fellowship-media a { display: block; font-weight: 700; }
+.fellowship-media a { font-weight: 700; }
 .fellowship-media img { display: block; width: 100%; height: auto; border: 1px solid #9cc4ee; border-radius: .65rem; box-shadow: 0 22px 60px #081c4266; }
-.fellowship-media a span { display: inline-block; margin-top: .85rem; }
-.fellowship-media figcaption { margin-top: .2rem; color: var(--ice); font-size: .9rem; }
+.fellowship-media figcaption { margin-top: .85rem; color: var(--ice); font-size: .9rem; }
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem 3rem; }
 .visit-intro { grid-column: 1 / -1; }
@@ -216,7 +223,7 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 <a class="skip" href="#main">Skip to content</a>
 <header id="top">
   <div class="wrap">
-    <a href="./" class="brand"><span>Faith Assembly<small>International</small></span></a>
+    <a href="./" class="brand"><img class="brand-logo" src="assets/faith-assembly-logo.jpg" width="200" height="200" alt=""><span>Faith Assembly<small>International</small></span></a>
     <nav aria-label="Main navigation">
       <a href="#visit">Locations</a>
       <a href="#story">Our story</a>
@@ -237,11 +244,8 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         </div>
       </div>
       <figure class="fellowship-media">
-        <a href="https://www.youtube.com/watch?v=-ZMwH01gWsQ">
-          <img src="https://i.ytimg.com/vi/-ZMwH01gWsQ/hqdefault.jpg" width="480" height="360" alt="People gathering at Faith Assembly International during a visit by Christafari" decoding="async" referrerpolicy="no-referrer">
-          <span>Watch the gathering on YouTube</span>
-        </a>
-        <figcaption>Faith Assembly International in Trinidad, filmed by Christafari.</figcaption>
+        <img src="assets/faith-assembly-community.png" width="960" height="389" alt="Faith Assembly International’s 33rd anniversary collage showing church members and leaders gathered together">
+        <figcaption>From our <a href="https://www.facebook.com/faithassemblyintl/">Faith Assembly Intl. Facebook page</a>. <a href="https://www.youtube.com/watch?v=-ZMwH01gWsQ">Watch a gathering filmed by Christafari</a>.</figcaption>
       </figure>
     </div>
   </section>
