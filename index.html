@@ -334,6 +334,7 @@ footer .wrap { flex-wrap: wrap; }
 @media print { .visit-intro .print-website { display: block !important; margin: 0 0 .1rem; color: inherit; font-size: .78rem; } }
 .enquiry :is(select, button):focus-visible { outline: 3px solid currentColor; outline-offset: .2rem; }
 @media (forced-colors: active) { .enquiry :is(select, button):focus-visible { outline-color: Highlight; } }
+.enquiry #enquiry-hint { flex-basis: 100%; margin: 0; font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -487,10 +488,11 @@ footer .wrap { flex-wrap: wrap; }
     <div class="wrap">
       <h2 id="contact-title">Get in touch</h2>
       <p>Ask about a service, directions, or visiting any of our locations.</p>
-      <form class="enquiry" hidden data-visit-enquiry>
+      <form class="enquiry" hidden data-visit-enquiry aria-describedby="enquiry-hint">
         <label>Location<select name="location"><option>Any location</option><option>Five Rivers</option><option>Brazil</option><option>Arena</option></select></label>
         <label>Topic<select name="topic"><option>Planning a visit</option><option>Service times</option><option>Accessibility</option><option>Parking and drop-off</option></select></label>
         <button class="button" type="submit">Open email draft</button>
+        <p id="enquiry-hint">Your email app opens with the location and topic filled in.</p>
       </form>
       <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
     </div>
