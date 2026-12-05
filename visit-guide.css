@@ -21,3 +21,5 @@ footer { border-block-start: 1px solid var(--line); padding-block: 1rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (prefers-color-scheme: dark) { :root { --ink: #edf4ff; --paper: #111f36; --card: #1b2e4a; --line: #4b6183; } }
+button[data-copy-guide] { min-height: 2.75rem; margin-block: -.45rem .55rem; padding: .4rem .6rem; color: inherit; background: var(--paper); font: inherit; font-weight: 700; border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
+[data-guide-feedback] { margin-inline-start: .6rem; }
