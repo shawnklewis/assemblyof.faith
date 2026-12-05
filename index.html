@@ -695,6 +695,9 @@ function refreshSchedule() {
 }
 refreshSchedule();
 window.addEventListener('pageshow', refreshSchedule);
+window.setInterval(() => {
+  if (document.visibilityState === 'visible') refreshSchedule();
+}, 30000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') refreshSchedule();
 });
