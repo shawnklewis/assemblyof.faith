@@ -414,6 +414,30 @@ footer .wrap { flex-wrap: wrap; }
 .map-preference select { min-height: 2.75rem; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .35rem; padding-inline: .4rem; font: inherit; }
 .map-preference select:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
 @media print { .map-preference:not([hidden]) { display: none; } }
+
+/* Photographic hero */
+.hero { position: relative; isolation: isolate; color: #fff; background: #06142c; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; display: block; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(100deg, #06142cf5 0%, #06142ce8 38%, #06142c99 66%, #06142cc4 100%),
+    linear-gradient(to top, #06142cd9 0%, transparent 42%);
+}
+.hero .wrap { display: block; width: min(calc(100% - 2.5rem), 84rem); padding-block: clamp(3.5rem, 11vw, 8.5rem); }
+.hero h1 { max-width: 11ch; text-shadow: 0 2px 24px #06142c80; }
+.hero .kicker { color: #d8ebff; }
+.hero p:not(.kicker) { max-width: 42ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #eaf3ff; }
+.hero-actions { margin-block-start: .35rem; }
+.hero-credit { margin: 2.25rem 0 0 !important; font-size: .8rem; color: #c3d8f3 !important; }
+.hero-credit a { font-weight: 600; }
+@media (max-width: 43rem) {
+  .hero-photo img { object-position: 50% 42%; }
+  .hero::after { background: linear-gradient(to top, #06142cf7 8%, #06142cd4 48%, #06142c8a 100%); }
+}
+@media (forced-colors: active) { .hero-photo, .hero::after { display: none; } }
+@media print { .hero-photo, .hero::after { display: none !important; } .hero-credit { display: none !important; } }
 </style>
 </head>
 <body>
@@ -432,25 +456,20 @@ footer .wrap { flex-wrap: wrap; }
 </header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="welcome">
+    <picture class="hero-photo">
+      <source media="(max-width: 43rem)" srcset="assets/people/congregation-flags-small.webp" width="900" height="506">
+      <img src="assets/people/congregation-flags.webp" width="1800" height="1012" fetchpriority="high" alt="The Faith Assembly International congregation gathered for worship beneath the flags of the nations">
+    </picture>
     <div class="wrap">
-      <div>
-        <p class="kicker">Faith Assembly International</p>
-        <h1 id="welcome">Fellowship with us</h1>
-        <p>We’re one church family across several locations. Whether you’re visiting for the first time or looking for a church to call home, there’s a place for you here.</p>
-        <div class="hero-actions">
-          <a class="button" href="#visit">Find a location</a>
-          <a class="hero-directions" href="#five-rivers-schedule">Five Rivers service times</a>
-          <a class="hero-directions" href="#visitor-contact">Get in touch</a>
-        </div>
+      <p class="kicker">Five Rivers · Brazil · Arena · Trinidad</p>
+      <h1 id="welcome">Fellowship with us</h1>
+      <p>We’re one church family across several locations. Come as you are — someone will meet you at the door, and you won’t have to work anything out on your own.</p>
+      <div class="hero-actions">
+        <a class="button" href="#visit">Plan your visit</a>
+        <a class="hero-directions" href="#five-rivers-schedule">Five Rivers service times</a>
+        <a class="hero-directions" href="#watch">Watch a message first</a>
       </div>
-      <figure class="fellowship-media">
-        <div class="fellowship-mosaic">
-          <a class="fellowship-tile fellowship-greeting" href="/photos.html#greeting"><img class="fellowship-lead" src="assets/fellowship-greeting.webp" srcset="assets/fellowship-greeting-small.webp 720w, assets/fellowship-greeting.webp 1440w" sizes="(max-width: 43rem) calc(100vw - 2.5rem), (max-width: 55rem) 68vw, (max-width: 84rem) 46vw, 617px" width="1440" height="958" fetchpriority="high" alt="Faith Assembly members greet each other at the front of the church"></a>
-          <a class="fellowship-tile fellowship-stage" href="/photos.html#stage"><img class="fellowship-stage" src="assets/fellowship-stage.webp" srcset="assets/fellowship-stage-small.webp 320w, assets/fellowship-stage.webp 620w" sizes="(max-width: 43rem) 46vw, (max-width: 55rem) 29vw, 245px" width="620" height="932" decoding="async" alt="Church members smile as a speaker addresses the congregation"></a>
-          <a class="fellowship-tile fellowship-prayer" href="/photos.html#prayer"><img src="assets/fellowship-prayer.webp" srcset="assets/fellowship-prayer-small.webp 360w, assets/fellowship-prayer.webp 700w" sizes="(max-width: 43rem) 46vw, (max-width: 55rem) 29vw, 245px" width="700" height="466" decoding="async" alt="Church members stand hand in hand"></a>
-        </div>
-        <figcaption>Photos from <a href="https://www.facebook.com/photo/?fbid=1578922674272527">Faith Assembly Intl. on Facebook</a>. <a href="/photos.html">View the photo gallery</a>.</figcaption>
-      </figure>
+      <p class="hero-credit">Photos from <a href="https://www.facebook.com/faithassemblyintl/">Faith Assembly Intl. on Facebook</a> · <a href="/photos.html">see the gallery</a></p>
     </div>
   </section>
   <section class="section visit" id="visit" tabindex="-1" aria-labelledby="visit-title">
