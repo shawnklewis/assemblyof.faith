@@ -950,6 +950,25 @@ a:focus-visible { outline-color: var(--brand-ink); }
   a[href^="http"]::after { content: ""; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Back to top */
+.to-top {
+  position: fixed; right: 1.1rem; z-index: 29;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  display: grid; place-items: center;
+  width: 2.9rem; height: 2.9rem; padding: 0; cursor: pointer;
+  color: #f4f7ff; background: #06142cde; border: 1px solid #ffffff40; border-radius: 50%;
+  box-shadow: 0 6px 20px #06142c4d; backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(.6rem); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.to-top[data-visible] { opacity: 1; transform: none; pointer-events: auto; }
+.to-top span { width: .62rem; height: .62rem; border-top: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(45deg) translate(.1rem, .1rem); }
+.to-top:hover { background: #0e2a52; }
+.to-top:focus-visible { outline: 3px solid var(--brand-bright); outline-offset: 3px; }
+body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+@media print { .to-top { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1281,6 +1300,7 @@ a:focus-visible { outline-color: var(--brand-ink); }
     </div>
   </section>
 </main>
+<button class="to-top" type="button" hidden data-to-top aria-label="Back to the top of the page"><span aria-hidden="true"></span></button>
 <div class="service-bar" id="service-bar" hidden data-service-bar>
   <div class="service-bar-inner">
     <p class="service-bar-text"><strong data-service-bar-when>Next service</strong><span data-service-bar-where>Five Rivers, Arouca</span></p>
@@ -1657,6 +1677,18 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Int
   addEventListener('scroll', sweep, { passive: true });
   addEventListener('load', sweep);
   setTimeout(() => { for (const node of hidden) show(node); watcher.disconnect(); }, 4000);
+}
+const toTop = document.querySelector('[data-to-top]');
+if (toTop) {
+  toTop.hidden = false;
+  const syncTop = () => toTop.toggleAttribute('data-visible', window.scrollY > window.innerHeight * 1.2);
+  syncTop();
+  addEventListener('scroll', syncTop, { passive: true });
+  toTop.addEventListener('click', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector('.site-header .brand').focus({ preventScroll: true });
+  });
 }
 </script>
 </body>
