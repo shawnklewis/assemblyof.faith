@@ -210,6 +210,9 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
   .visit-intro > p:not(:first-child) { display: none; }
   .details { width: 100%; }
 }
+.section:target .kicker { text-decoration: underline; text-underline-offset: .3em; }
+#visitor-contact:target a { text-decoration-thickness: .16em; }
+.details:has(#visitor-contact:target) { outline: 2px solid currentColor; outline-offset: .3rem; }
 </style>
 </head>
 <body>
