@@ -205,6 +205,11 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
   .details { width: min(100%, 32rem); }
 }
 @media (max-width: 55rem) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print {
+  .hero, .story, .address-tools, .secondary-map, .map-button { display: none !important; }
+  .visit-intro > p:not(:first-child) { display: none; }
+  .details { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -236,7 +241,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
   </section>
   <section class="section visit" id="visit" aria-labelledby="visit-title">
     <div class="wrap">
-      <div>
+      <div class="visit-intro">
         <p class="kicker">Plan a visit</p>
         <h2 id="visit-title">Come worship with us</h2>
         <p>You’ll find us at Five Rivers Junction in Arouca, on the Eastern Main Road.</p>
