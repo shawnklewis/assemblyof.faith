@@ -129,6 +129,9 @@ footer p { margin: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem; }
 .hero-directions { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
 .hero a:focus-visible { outline-color: var(--paper); }
+@media (max-width: 43rem) {
+  h1 { font-size: clamp(2.55rem, 10vw, 3.45rem); max-width: 14ch; }
+}
 </style>
 </head>
 <body>
