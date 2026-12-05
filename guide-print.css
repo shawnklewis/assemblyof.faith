@@ -4,3 +4,5 @@
   .print-qr img { width: 5rem; height: 5rem; }
   .print-qr figcaption { overflow-wrap: anywhere; font-size: 9pt; }
 }
+.guide-print-button { min-height: 2.75rem; margin-top: .6rem; padding: .4rem .65rem; color: inherit; background: var(--card); font: inherit; font-weight: 700; border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
+@media print { .guide-print-button { display: none; } }
