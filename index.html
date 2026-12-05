@@ -765,6 +765,26 @@ footer .share-tools { margin-block-start: .5rem; }
   footer .wrap { display: block; padding-block: .4rem; }
   .footer-col, .footer-brand img, .share-tools, .appearance-control, .footer-help { display: none !important; }
 }
+
+/* Dark footer, continuous with the contact band */
+footer { color: #e3eefc; background: #06142c; border-top: 0; }
+footer .wrap { padding-block: 3rem 2.5rem; }
+footer strong { color: #fff; }
+.footer-times, .footer-reach { color: #c3d8f3; }
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.footer-col h2 { margin: 0 0 .35rem; color: #9fc2ee; }
+.footer-col a, .footer-social a, footer .text-button { color: #e3eefc; }
+.footer-col a:hover, .footer-social a:hover { color: #fff; }
+footer a:focus-visible, footer button:focus-visible, footer select:focus-visible { outline: 3px solid #c6e3ff; outline-offset: 4px; }
+.appearance-control select { color: #e3eefc; background: #112a4e; border-color: #ffffff40; }
+.footer-brand img { box-shadow: 0 0 0 2px #ffffff2e; }
+.footer-help { color: #c3d8f3; }
+footer .share-tools [role="status"] { color: #c3d8f3; }
+@media (forced-colors: active) { footer { color: CanvasText; background: Canvas; } }
+@media print {
+  footer { color: #171717 !important; background: #fff !important; border-top: 1px solid #b5b5b5; }
+  .footer-times, .footer-reach { color: #171717; }
+}
 </style>
 </head>
 <body>
