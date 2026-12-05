@@ -621,6 +621,7 @@ if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
   const url = document.querySelector('link[rel="canonical"]').href;
   shareSite.parentElement.hidden = false;
+  if (!navigator.share) shareSite.textContent = 'Copy website link';
   shareSite.addEventListener('click', async () => {
     feedback.textContent = '';
     if (navigator.share) {
