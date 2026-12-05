@@ -23,3 +23,13 @@ footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 @media (prefers-color-scheme: dark) { :root { --ink: #edf4ff; --paper: #111f36; --card: #1b2e4a; --line: #4b6183; } }
 button[data-copy-guide] { min-height: 2.75rem; margin-block: -.45rem .55rem; padding: .4rem .6rem; color: inherit; background: var(--paper); font: inherit; font-weight: 700; border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
 [data-guide-feedback] { margin-inline-start: .6rem; }
+@media print {
+  :root { color-scheme: light; --paper: #fff; --card: #fff; --ink: #171717; --line: #bbb; }
+  header { background: #fff; color: #171717; }
+  .wrap { width: 100%; }
+  main { padding: .2rem 0; }
+  h1 { font-size: 25pt; }
+  h2 { font-size: 14pt; }
+  .guide-card { padding: .5rem; margin-block: .45rem; break-inside: avoid; }
+  .actions, footer, button[data-copy-guide], [data-guide-feedback] { display: none !important; }
+}
