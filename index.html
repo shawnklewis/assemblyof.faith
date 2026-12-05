@@ -603,7 +603,7 @@ try {
         </blockquote>
         <div class="invite-actions">
           <button class="button" type="button" hidden data-invite-share>Share the invitation</button>
-          <a class="button invite-ghost" href="https://wa.me/?text=" data-invite-whatsapp>Send it on WhatsApp</a>
+          <a class="button invite-ghost" href="https://wa.me/?text=Come%20with%20me%20to%20Faith%20Assembly%20International%20this%20Sunday%20%E2%80%94%20Five%20Rivers%2C%20Arouca%2C%208%3A30%20to%2010%3A30%20in%20the%20morning.%20I%E2%80%99ll%20meet%20you%20outside.%20https%3A%2F%2Fassemblyof.faith%2F" data-invite-whatsapp>Send it on WhatsApp</a>
           <button class="text-button" type="button" hidden data-invite-copy>Copy the words</button>
           <span class="invite-status" role="status" data-invite-status></span>
         </div>
@@ -640,6 +640,24 @@ try {
         <button class="button" type="submit">Open email draft</button>
         <p id="enquiry-hint">Your email app opens with the location and topic filled in — nothing is sent until you send it.</p>
       </form>
+    </div>
+  </section>
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="wrap closing-wrap">
+      <ul class="closing-faces" aria-hidden="true">
+        <li><img src="assets/people/family-04-small.webp" width="350" height="350" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="assets/people/family-07-small.webp" width="350" height="350" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="assets/people/outreach-selfie-small.webp" width="400" height="400" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="assets/people/family-11-small.webp" width="350" height="350" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="assets/people/family-02-small.webp" width="350" height="350" loading="lazy" decoding="async" alt=""></li>
+      </ul>
+      <h2 id="closing-title">So — we’ll see you Sunday?</h2>
+      <p class="closing-when" data-closing-when>Five Rivers, Arouca · Sunday 8:30–10:30&nbsp;a.m.</p>
+      <p class="closing-line">Nothing to bring, nothing to sign, nobody to impress. Walk in, and someone will be glad you did.</p>
+      <div class="closing-actions">
+        <a class="button" href="#five-rivers">Get directions to Five Rivers</a>
+        <a class="closing-second" href="#visitor-contact">Or tell us you’re coming first</a>
+      </div>
     </div>
   </section>
 </main>
@@ -747,6 +765,12 @@ function refreshSchedule() {
     ? 'Regular service scheduled now, until ' + serviceTime.format(end)
     : 'Next regular service: ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
   scheduleNote.hidden = false;
+  const closing = document.querySelector('[data-closing-when]');
+  if (closing) {
+    closing.textContent = current
+      ? 'Five Rivers, Arouca \u00b7 in service now, until ' + serviceTime.format(end)
+      : 'Five Rivers, Arouca \u00b7 ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
+  }
   refreshLiveBand({ date, end, current });
 }
 

@@ -987,3 +987,25 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
   .livenow-pip { outline: 2px solid CanvasText; }
   .household-wall img { filter: none; }
 }
+
+/* The last word is an invitation, not a list of links */
+.closing { background: var(--paper); border-block-start: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 5rem); text-align: center; }
+.closing-wrap { max-width: 44rem; margin-inline: auto; }
+.closing-faces { list-style: none; display: flex; justify-content: center; margin: 0 0 1.6rem; padding: 0; }
+.closing-faces li { margin: 0; }
+.closing-faces li + li { margin-inline-start: -1.1rem; }
+.closing-faces img {
+  display: block; width: clamp(3rem, 9vw, 4.25rem); height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: 50%; box-shadow: 0 0 0 4px var(--paper), 0 .4rem 1rem #12356d26;
+}
+.closing h2 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4.4vw, 2.9rem); line-height: 1.1; }
+.closing-when { margin: 0 0 1rem; font-weight: 800; color: var(--brand-ink); }
+.closing-line { margin: 0 auto 1.8rem; max-width: 42ch; font-size: 1.08rem; }
+.closing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem 1.5rem; }
+.closing-second { font-weight: 700; }
+@media print { .closing-faces { display: none; } .closing { padding-block: .5rem; text-align: start; border: 0; } }
+:root[data-appearance="dark"] .closing-when { color: var(--brand-bright); }
+@media (prefers-color-scheme: dark) {
+  .closing-when { color: var(--brand-bright); }
+  :root[data-appearance="light"] .closing-when { color: var(--brand-ink); }
+}
