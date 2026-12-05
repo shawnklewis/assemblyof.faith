@@ -1,0 +1,8 @@
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-block: 1.25rem 2rem; }
+.gallery figure { min-width: 0; margin: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; }
+.gallery figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery figure:nth-child(2) img { object-position: 50% 35%; }
+.gallery figcaption { padding: .8rem; }
+.gallery figcaption > strong { display: block; }
+.gallery figcaption > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.gallery > figure a:focus-visible { outline-offset: -4px; }
