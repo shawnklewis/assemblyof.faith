@@ -261,6 +261,11 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 .story-invitation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-block-start: 1.25rem; border-top: 1px solid var(--line); }
 .story-invitation p { margin: 0; font: 1.5rem/1.25 Georgia, serif; color: inherit; }
 @media print { .story-invitation { display: none; } }
+.service-schedule { margin: 1rem 0 0; padding-block: .5rem; border-block: 1px solid var(--line); }
+.service-schedule > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; }
+.service-schedule dt { font-weight: 700; }
+.service-schedule dd { margin: 0; }
+.details .schedule-source { margin: .3rem 0 .75rem; font-size: .86rem; }
 </style>
 </head>
 <body>
@@ -310,6 +315,11 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         <p class="kicker details-label">Arouca, Trinidad</p>
         <h3>Five Rivers</h3>
         <address class="street-address">Five Rivers Junction, Eastern Main Road<br>Arouca, Trinidad and Tobago</address>
+        <dl class="service-schedule" aria-label="Regular service times at Five Rivers">
+          <div><dt>Sunday</dt><dd>8:30–10:30 a.m.</dd></div>
+          <div><dt>Wednesday</dt><dd>7:00–8:30 p.m.</dd></div>
+        </dl>
+        <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
         <div class="address-tools" hidden><button class="text-button" type="button" id="copy-address">Copy address</button><span id="copy-status" role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad">Find us in Waze</a>
