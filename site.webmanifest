@@ -1,0 +1,23 @@
+{
+  "name": "Faith Assembly International",
+  "short_name": "Faith Assembly",
+  "description": "Service times, directions and messages from Faith Assembly International in Trinidad and Tobago.",
+  "start_url": "/?source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06142c",
+  "theme_color": "#06142c",
+  "lang": "en-TT",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Five Rivers directions", "url": "/visit/five-rivers.html" },
+    { "name": "Service times", "url": "/#five-rivers-schedule" },
+    { "name": "Watch a message", "url": "/#watch" }
+  ]
+}
