@@ -512,6 +512,38 @@ footer .wrap { flex-wrap: wrap; }
 .card-tools .location-utilities { margin-inline-start: 1.15rem; }
 .card-tools { border-top: 1px solid var(--line); margin-top: 1.1rem; }
 @media print { .visit-tools, .card-tools { display: none !important; } }
+
+/* Message grid */
+.message-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-block-start: 1.75rem; }
+.message-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 0; }
+.message { background: var(--card); border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; min-width: 0; }
+.message-thumb { position: relative; background: #06142c; }
+.message-thumb img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.message-featured .message-thumb img { aspect-ratio: 16 / 10; }
+.message-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  width: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 800;
+  background: linear-gradient(to top, #06142c99, #06142c1a 60%);
+}
+.message-play span { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.1rem; border-radius: 2rem; background: #06142cd9; border: 1px solid #ffffff59; }
+.message-play span::before { content: ""; width: 0; height: 0; border-inline-start: .62rem solid currentColor; border-block: .38rem solid transparent; }
+.message-play:hover span { background: #12356d; }
+.message-play:focus-visible { outline: 3px solid #c6e3ff; outline-offset: -5px; }
+.message-body { padding: 1rem 1.15rem 1.25rem; }
+.message-body h3 { font-size: 1.25rem; line-height: 1.25; }
+.message-featured .message-body h3 { font-size: 1.9rem; }
+.message-meta { margin: .35rem 0 .6rem; color: var(--muted); font-size: .9rem; }
+.message-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+.message-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin-block: .5rem; background: #06142c; }
+.watch-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-block-start: 1.75rem; }
+.watch-archive { margin-block-start: .9rem; }
+@media (max-width: 62rem) {
+  .message-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .message-featured { grid-template-columns: minmax(0, 1fr); }
+  .message-featured .message-thumb img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 43rem) { .message-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print { .watch { display: none !important; } }
 </style>
 </head>
 <body>
@@ -697,23 +729,65 @@ footer .wrap { flex-wrap: wrap; }
   </section>
   <section class="section watch" id="watch" aria-labelledby="watch-title">
     <div class="wrap">
-      <h2 id="watch-title">Watch Faith Assembly online</h2>
-      <p>Find recent messages on the church’s official YouTube channel.</p>
-      <article class="featured-sermon" id="featured-sermon" tabindex="-1" aria-labelledby="sermon-title">
-        <h3 id="sermon-title">Ephesians Series: Part 7</h3>
-        <p>Pastor Paul Bachew</p>
-        <div class="watch-controls" hidden data-watch-controls>
-          <button class="button" type="button" data-watch-toggle aria-controls="sermon-player" aria-expanded="false">Play sermon here</button>
-          <div id="sermon-player" data-watch-player hidden></div>
+      <p class="kicker">Watch online</p>
+      <h2 id="watch-title">Hear a message before you come</h2>
+      <p>Full services and recent messages from Pastor Paul Bachew, on the church’s YouTube channel.</p>
+      <div class="message-grid" id="featured-sermon" tabindex="-1">
+      <article class="message message-featured">
+        <div class="message-thumb">
+          <img src="assets/messages/confirmation-word.webp" srcset="assets/messages/confirmation-word-small.webp 640w, assets/messages/confirmation-word.webp 1280w" sizes="(max-width: 55rem) 92vw, 46rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Confirmation of a Received Word">
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="tZU_p8Rn9bQ" data-video-title="Confirmation of a Received Word" aria-expanded="false"><span>Play</span></button>
         </div>
-        <a href="https://www.youtube.com/watch?v=hZYSexuMqKY">Watch this message on YouTube</a>
-        <button class="text-button sermon-share" type="button" hidden data-copy-sermon>Copy sermon link</button><small role="status" data-sermon-feedback></small>
+        <div class="message-body">
+          <h3>Confirmation of a Received Word</h3>
+          <p class="message-meta">Pastor Paul Bachew · <time datetime="2026-11-16">16 November 2026</time></p>
+          <div class="message-player" hidden data-watch-player></div>
+          <a class="message-link" href="https://www.youtube.com/watch?v=tZU_p8Rn9bQ">Watch on YouTube</a>
+        </div>
       </article>
-      <p><a href="#baptism-title">See the baptism stories</a> shared by church members.</p>
-      <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived Faith Assembly sermon</a></p>
-      <a href="https://www.youtube.com/@faithassemblyinternationaltt" class="button">Browse messages on YouTube</a>
+      <article class="message">
+        <div class="message-thumb">
+          <img src="assets/messages/anniversary.webp" srcset="assets/messages/anniversary-small.webp 640w, assets/messages/anniversary.webp 1280w" sizes="(max-width: 43rem) 92vw, 22rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Welcome to our Anniversary Service">
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="IWz5VcFJjFk" data-video-title="Welcome to our Anniversary Service" aria-expanded="false"><span>Play</span></button>
+        </div>
+        <div class="message-body">
+          <h3>Welcome to our Anniversary Service</h3>
+          <p class="message-meta">Pastor Paul Bachew · <time datetime="2026-11-29">29 November 2026</time></p>
+          <div class="message-player" hidden data-watch-player></div>
+          <a class="message-link" href="https://www.youtube.com/watch?v=IWz5VcFJjFk">Watch on YouTube</a>
+        </div>
+      </article>
+      <article class="message">
+        <div class="message-thumb">
+          <img src="assets/messages/armor-of-god.webp" srcset="assets/messages/armor-of-god-small.webp 640w, assets/messages/armor-of-god.webp 1280w" sizes="(max-width: 43rem) 92vw, 22rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Armor of God">
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="QIFAZHUiQPc" data-video-title="Armor of God" aria-expanded="false"><span>Play</span></button>
+        </div>
+        <div class="message-body">
+          <h3>Armor of God</h3>
+          <p class="message-meta">Pastor Paul Bachew · <time datetime="2026-11-22">22 November 2026</time></p>
+          <div class="message-player" hidden data-watch-player></div>
+          <a class="message-link" href="https://www.youtube.com/watch?v=QIFAZHUiQPc">Watch on YouTube</a>
+        </div>
+      </article>
+      <article class="message">
+        <div class="message-thumb">
+          <img src="assets/messages/ephesians-7.webp" srcset="assets/messages/ephesians-7-small.webp 640w, assets/messages/ephesians-7.webp 1280w" sizes="(max-width: 43rem) 92vw, 22rem" width="1280" height="720" loading="lazy" decoding="async" alt="Still from Ephesians Series: Part 7">
+          <button class="message-play" type="button" hidden data-watch-toggle data-video="hZYSexuMqKY" data-video-title="Ephesians Series: Part 7" aria-expanded="false"><span>Play</span></button>
+        </div>
+        <div class="message-body">
+          <h3>Ephesians Series: Part 7</h3>
+          <p class="message-meta">Pastor Paul Bachew · <time datetime="2026-01-01">1 January 2026</time></p>
+          <div class="message-player" hidden data-watch-player></div>
+          <a class="message-link" href="https://www.youtube.com/watch?v=hZYSexuMqKY">Watch on YouTube</a>
+        </div>
+      </article>
+      </div>
+      <div class="watch-footer">
+        <a href="https://www.youtube.com/@faithassemblyinternationaltt" class="button">Browse every message on YouTube</a>
+        <button class="text-button sermon-share" type="button" hidden data-copy-sermon>Copy link to these messages</button><small role="status" data-sermon-feedback></small>
+      </div>
+      <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#baptism-title">see the baptism stories</a></p>
     </div>
-  </section>
   <section class="section visit-contact" id="visitor-contact" tabindex="-1" aria-labelledby="contact-title">
     <div class="wrap">
       <h2 id="contact-title">Get in touch</h2>
@@ -934,25 +1008,26 @@ appearanceControl.addEventListener('change', () => {
   else document.documentElement.dataset.appearance = appearance;
   try { localStorage.setItem('faith-assembly-appearance', appearance); } catch {}
 });
-const watchToggle = document.querySelector('[data-watch-toggle]');
-const sermonPlayer = document.querySelector('[data-watch-player]');
-watchToggle.parentElement.hidden = false;
-watchToggle.addEventListener('click', () => {
-  const opening = sermonPlayer.hidden;
-  if (opening) {
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/hZYSexuMqKY?autoplay=1';
-    frame.title = 'Ephesians Series: Part 7 with Pastor Paul Bachew';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.allowFullscreen = true;
-    sermonPlayer.append(frame);
-  } else {
-    sermonPlayer.replaceChildren();
-  }
-  sermonPlayer.hidden = !opening;
-  watchToggle.setAttribute('aria-expanded', String(opening));
-  watchToggle.textContent = opening ? 'Close sermon player' : 'Play sermon here';
-});
+for (const toggle of document.querySelectorAll('[data-watch-toggle]')) {
+  const player = toggle.closest('.message').querySelector('[data-watch-player]');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const opening = player.hidden;
+    if (opening) {
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + toggle.dataset.video + '?autoplay=1';
+      frame.title = toggle.dataset.videoTitle + ' with Pastor Paul Bachew';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      player.append(frame);
+    } else {
+      player.replaceChildren();
+    }
+    player.hidden = !opening;
+    toggle.setAttribute('aria-expanded', String(opening));
+    toggle.querySelector('span').textContent = opening ? 'Close' : 'Play';
+  });
+}
 const copySermon = document.querySelector('[data-copy-sermon]');
 if (navigator.clipboard?.writeText) {
   copySermon.hidden = false;
