@@ -742,6 +742,29 @@ footer .wrap { flex-wrap: wrap; }
 @media (max-width: 62rem) { .stories { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 34rem) { .story-card { grid-template-columns: minmax(0, 1fr); } .story-card img { height: 14rem; } }
 @media print { .stories { display: none; } .stories-title { display: none; } }
+
+/* Footer */
+footer .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  align-items: start; gap: 2rem 2.5rem; padding-block: 2.75rem 2.25rem;
+}
+.footer-brand img { width: 3.25rem; height: 3.25rem; border-radius: 50%; }
+.footer-brand p { margin: .7rem 0 0; max-width: 32ch; }
+.footer-times, .footer-reach { color: var(--muted); font-size: .9rem; }
+.footer-col h2 { font: 800 .74rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.footer-col a, .footer-social a { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 650; }
+.footer-col > a { display: flex; }
+.footer-social { display: flex; flex-direction: column; }
+.footer-help { margin-block-start: .6rem; font-size: .9rem; }
+.appearance-control { margin-block-start: .75rem; }
+.appearance-control label { font-size: .9rem; }
+footer .share-tools { margin-block-start: .5rem; }
+@media (max-width: 62rem) { footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } }
+@media print {
+  footer .wrap { display: block; padding-block: .4rem; }
+  .footer-col, .footer-brand img, .share-tools, .appearance-control, .footer-help { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -1079,26 +1102,42 @@ footer .wrap { flex-wrap: wrap; }
 </div>
 <footer>
   <div class="wrap">
-    <p><strong>Faith Assembly International</strong><br>One church family across multiple locations</p>
-    <nav aria-label="Footer navigation">
-      <a href="#visit">Locations</a>
+    <div class="footer-brand">
+      <img src="assets/faith-assembly-logo.jpg" width="200" height="200" loading="lazy" decoding="async" alt="">
+      <p><strong>Faith Assembly International</strong><br>One church family across Five Rivers, Brazil and Arena</p>
+      <p class="footer-times">Five Rivers · Sunday 8:30–10:30 a.m. · Wednesday 7:00–8:30 p.m.</p>
+      <p class="footer-reach"><a href="mailto:care@assemblyof.faith">care@assemblyof.faith</a> · <a href="tel:+18687032484">(868) 703-2484</a></p>
+    </div>
+    <nav class="footer-col" aria-label="Footer navigation">
+      <h2>Visit</h2>
+      <a href="#visit">All locations</a>
+      <a href="/visit/five-rivers.html">Five Rivers guide</a>
+      <a href="/visit/brazil.html">Brazil guide</a>
+      <a href="/visit/arena.html">Arena guide</a>
+      <a href="#first-visit">Your first visit</a>
+    </nav>
+    <nav class="footer-col" aria-label="More about the church">
+      <h2>This church</h2>
       <a href="#story">Our story</a>
       <a href="#watch">Watch online</a>
-      <a href="#visitor-contact">Contact</a>
+      <a href="/photos.html">Photos</a>
+      <a href="#visitor-contact">Get in touch</a>
       <a href="/es/visita.html" lang="es">Visítanos en español</a>
-      <a href="/website-help.html">Website help</a>
-      <a href="#top">Back to top</a>
     </nav>
-    <nav class="footer-social" aria-label="Faith Assembly social channels">
-      <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a>
-      <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a>
-      <a href="https://www.youtube.com/@faithassemblyinternationaltt">YouTube</a>
-    </nav>
-    <div class="appearance-control" hidden>
-      <label for="appearance">Appearance</label>
-      <select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    <div class="footer-col">
+      <h2>Follow along</h2>
+      <nav class="footer-social" aria-label="Faith Assembly social channels">
+        <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a>
+        <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a>
+        <a href="https://www.youtube.com/@faithassemblyinternationaltt">YouTube</a>
+      </nav>
+      <div class="share-tools" hidden><button class="text-button" type="button" id="share-site">Share this website</button><span id="share-status" role="status"></span></div>
+      <div class="appearance-control" hidden>
+        <label for="appearance">Appearance</label>
+        <select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </div>
+      <p class="footer-help"><a href="/website-help.html">Website help</a> · <a href="#top">Back to top</a></p>
     </div>
-    <div class="share-tools" hidden><button class="text-button" type="button" id="share-site">Share this website</button><span id="share-status" role="status"></span></div>
   </div>
 </footer>
 <script>
