@@ -608,7 +608,6 @@ footer .wrap { flex-wrap: wrap; }
 }
 .enquiry-title { grid-column: 1 / -1; margin: 0 !important; font: 1.4rem/1.2 Georgia, serif; color: #fff !important; }
 .visit-contact .enquiry label { color: #f4f7ff; font-size: .9rem; }
-.visit-contact .enquiry select { background: #0d2banything; }
 .visit-contact .enquiry select { background: #112a4e; color: #f4f7ff; border-color: #ffffff4d; }
 .visit-contact .enquiry button[type="submit"] { grid-column: 1 / -1; justify-self: start; }
 .visit-contact #enquiry-hint { grid-column: 1 / -1; color: #c3d8f3 !important; }
@@ -620,6 +619,30 @@ footer .wrap { flex-wrap: wrap; }
   .contact-photo, .visit-contact::after { display: none !important; }
   .contact-wrap { display: block; }
 }
+
+/* Header over the hero */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  color: #f4f7ff; background: transparent;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+.site-header .brand, .site-header nav a { color: inherit; }
+.site-header .brand-logo { box-shadow: 0 0 0 2px #ffffff40; }
+.site-header[data-stuck] { background: #06142cf2; box-shadow: 0 6px 24px #06142c3d; backdrop-filter: blur(10px); }
+.site-header a:focus-visible { outline-color: #c6e3ff; }
+.nav-cta {
+  padding-inline: .95rem !important; border-radius: 2rem;
+  background: #c6e3ff; color: #10294f !important; text-decoration: none;
+}
+.nav-cta:hover { background: #e0efff; text-decoration: underline; }
+.header-spacer { display: none; }
+@media (max-width: 43rem) {
+  .site-header { position: static; background: #06142c; }
+  .nav-cta { padding-inline: .7rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+@media (forced-colors: active) { .site-header { background: Canvas; color: CanvasText; } }
+@media print { .site-header { position: static; color: #171717; background: #fff; } }
 </style>
 </head>
 <body>
@@ -632,7 +655,8 @@ footer .wrap { flex-wrap: wrap; }
       <a href="#first-visit">First visit</a>
       <a href="#story">Our story</a>
       <a href="#watch">Watch online</a>
-      <a href="#visitor-contact">Contact</a>
+      <a href="/photos.html">Photos</a>
+      <a class="nav-cta" href="#visitor-contact">Plan your visit</a>
     </nav>
   </div>
 </header>
@@ -1227,6 +1251,16 @@ if (serviceBar && 'IntersectionObserver' in window) {
   const sync = () => serviceBar.toggleAttribute('data-visible', pastHero && !atFooter);
   new IntersectionObserver(([entry]) => { pastHero = !entry.isIntersecting; sync(); }, { threshold: 0 }).observe(hero);
   new IntersectionObserver(([entry]) => { atFooter = entry.isIntersecting; sync(); }, { threshold: 0 }).observe(footer);
+}
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader && 'IntersectionObserver' in window) {
+  const sentinel = document.createElement('div');
+  sentinel.className = 'header-sentinel';
+  sentinel.setAttribute('aria-hidden', 'true');
+  siteHeader.before(sentinel);
+  new IntersectionObserver(([entry]) => {
+    siteHeader.toggleAttribute('data-stuck', !entry.isIntersecting);
+  }, { threshold: 0 }).observe(sentinel);
 }
 </script>
 </body>
