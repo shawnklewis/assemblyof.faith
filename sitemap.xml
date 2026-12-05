@@ -1,10 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://assemblyof.faith/</loc></url>
-  <url><loc>https://assemblyof.faith/visit/five-rivers.html</loc></url>
-  <url><loc>https://assemblyof.faith/visit/brazil.html</loc></url>
-  <url><loc>https://assemblyof.faith/visit/arena.html</loc></url>
-  <url><loc>https://assemblyof.faith/photos.html</loc></url>
-  <url><loc>https://assemblyof.faith/es/visita.html</loc></url>
-  <url><loc>https://assemblyof.faith/website-help.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://assemblyof.faith/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://assemblyof.faith/es/visita.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assemblyof.faith/"/>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/congregation-flags.webp</image:loc><image:title>The Faith Assembly International congregation gathered beneath the flags of the nations</image:title></image:image>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/welcome-embrace.webp</image:loc><image:title>Two members of the church embracing and laughing</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://assemblyof.faith/visit/five-rivers.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/congregation-flags.webp</image:loc><image:title>The congregation gathered for worship</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://assemblyof.faith/visit/brazil.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/welcome-embrace.webp</image:loc><image:title>Two members of the church embracing and laughing</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://assemblyof.faith/visit/arena.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/conversation.webp</image:loc><image:title>Members of the church talking together after a service</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://assemblyof.faith/photos.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/congregation-seated.webp</image:loc><image:title>Members of the congregation seated together during a service</image:title></image:image>
+    <image:image><image:loc>https://assemblyof.faith/assets/stories/baptisms.webp</image:loc><image:title>Members and their families at the October baptisms</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://assemblyof.faith/es/visita.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://assemblyof.faith/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://assemblyof.faith/es/visita.html"/>
+    <image:image><image:loc>https://assemblyof.faith/assets/people/congregation-flags.webp</image:loc><image:title>La congregación reunida bajo las banderas de las naciones</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://assemblyof.faith/website-help.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
