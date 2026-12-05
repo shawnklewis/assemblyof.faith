@@ -188,6 +188,10 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 .details { padding: clamp(1rem, 4vw, 1.5rem); min-width: 0; }
 .map-button { max-width: 100%; overflow-wrap: anywhere; }
 .secondary-map { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; margin-top: .25rem; font-weight: 650; }
+.text-button { min-height: 2.75rem; border: 0; background: transparent; padding: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .24em; cursor: pointer; }
+.text-button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.address-tools { margin-block: -.55rem .65rem; }
+.address-tools [role="status"] { margin-inline-start: .65rem; font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -229,6 +233,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
         <p class="kicker details-label">Where to find us</p>
         <h3>Faith Assembly International</h3>
         <address class="street-address">Five Rivers Junction, Eastern Main Road<br>Arouca, Trinidad and Tobago</address>
+        <div class="address-tools" hidden><button class="text-button" type="button" id="copy-address">Copy address</button><span id="copy-status" role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad">Find us in Waze</a>
         <p id="visitor-contact">Questions before you visit? Email <a href="mailto:care@assemblyof.faith">care@assemblyof.faith</a>.</p>
@@ -264,5 +269,22 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
     </nav>
   </div>
 </footer>
+<script>
+const copyAddress = document.getElementById('copy-address');
+if (navigator.clipboard?.writeText) {
+  const address = document.querySelector('.street-address');
+  const feedback = document.getElementById('copy-status');
+  copyAddress.parentElement.hidden = false;
+  copyAddress.addEventListener('click', async () => {
+    feedback.textContent = '';
+    try {
+      await navigator.clipboard.writeText(address.innerText.replace(/\s*\n\s*/g, ', '));
+      feedback.textContent = 'Address copied.';
+    } catch {
+      feedback.textContent = 'Select the address above to copy it.';
+    }
+  });
+}
+</script>
 </body>
 </html>
