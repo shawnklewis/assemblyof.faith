@@ -573,6 +573,19 @@ footer .wrap { flex-wrap: wrap; }
 @media (max-width: 34rem) { .values span { font-size: 1.2rem; } }
 @media (forced-colors: active) { .values li { aspect-ratio: auto; } .values img, .values li::after { display: none; } .values span { color: CanvasText; } }
 @media print { .values li { aspect-ratio: auto; background: none; } .values img, .values li::after { display: none; } .values span { padding: .3rem 0; color: #171717; text-shadow: none; } }
+
+/* Church life cards */
+.ministries { margin-block-start: 2.5rem; }
+.life-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.life-card { display: flex; flex-direction: column; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; }
+.life-card img { display: block; width: 100%; height: 9rem; object-fit: cover; }
+.life-card > div { display: flex; flex-direction: column; flex: 1; padding: .85rem .95rem 1rem; }
+.life-card h4 { margin: 0 0 .3rem; font: 1.2rem/1.2 Georgia, serif; }
+.life-card p { margin: 0 0 .5rem; color: var(--muted); font-size: .92rem; }
+.life-card a { margin-top: auto; display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 700; font-size: .92rem; }
+@media (max-width: 62rem) { .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .life-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print { .ministries { display: none; } }
 </style>
 </head>
 <body>
@@ -767,8 +780,13 @@ footer .wrap { flex-wrap: wrap; }
         <li><img src="assets/values/mission.webp" srcset="assets/values/mission-small.webp 350w, assets/values/mission.webp 700w" sizes="(max-width: 55rem) 44vw, 15rem" width="700" height="933" loading="lazy" decoding="async" alt="Volunteers gathered before going out into the community"><span>World mission</span></li>
       </ul>
       <div class="ministries" aria-labelledby="ministry-title">
-        <h3 id="ministry-title">Youth and young adults</h3>
-        <ul><li><a href="https://www.instagram.com/iamfreedomgeneration/">Freedom Generation youth ministry</a></li><li><a href="https://www.instagram.com/fai_youngadultslive/">Faith Assembly young adults</a></li></ul>
+        <h3 id="ministry-title">Find your people</h3>
+        <ul class="life-grid">
+          <li class="life-card"><img src="assets/life/youth.webp" srcset="assets/life/youth-small.webp 400w, assets/life/youth.webp 800w" sizes="(max-width: 55rem) 46vw, 15rem" width="800" height="600" loading="lazy" decoding="async" alt="The Freedom Generation youth ministry logo over a street in Trinidad"><div><h4>Freedom Generation</h4><p>The church’s youth ministry, on Instagram.</p><a href="https://www.instagram.com/iamfreedomgeneration/">Follow Freedom Generation</a></div></li>
+          <li class="life-card"><img src="assets/life/ladies.webp" srcset="assets/life/ladies-small.webp 400w, assets/life/ladies.webp 800w" sizes="(max-width: 55rem) 46vw, 15rem" width="800" height="600" loading="lazy" decoding="async" alt="Members celebrating together at a church gathering"><div><h4>Young adults</h4><p>Faith Assembly young adults post what they’re up to here.</p><a href="https://www.instagram.com/fai_youngadultslive/">Follow the young adults</a></div></li>
+          <li class="life-card"><img src="assets/life/outreach.webp" srcset="assets/life/outreach-small.webp 400w, assets/life/outreach.webp 800w" sizes="(max-width: 55rem) 46vw, 15rem" width="800" height="600" loading="lazy" decoding="async" alt="Volunteers in outreach shirts outside a hospital"><div><h4>Out in the community</h4><p>Teams go out from the church — hospital visits and more.</p><a href="https://www.facebook.com/faithassemblyintl/">See it on Facebook</a></div></li>
+          <li class="life-card"><img src="assets/life/baptisms.webp" srcset="assets/life/baptisms-small.webp 400w, assets/life/baptisms.webp 800w" sizes="(max-width: 55rem) 46vw, 15rem" width="800" height="600" loading="lazy" decoding="async" alt="Women greeting one another at a church rally"><div><h4>Women’s gatherings</h4><p>The Ladies Rally fills the hall each year.</p><a href="https://www.facebook.com/media/set/?set=a.1398157532349043&type=3">See the Ladies Rally album</a></div></li>
+        </ul>
       </div>
       <article class="story-feature" aria-labelledby="baptism-title">
         <img src="assets/faith-assembly-baptisms.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Faith Assembly members and their families pose together at the October baptisms">
