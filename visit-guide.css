@@ -66,3 +66,19 @@ header { background: #06142c; }
 .guide-card { border-top: 3px solid var(--brand); }
 @media (prefers-color-scheme: dark) { .primary { background: var(--brand-bright); color: #06142c; } }
 @media print { .primary { background: none; color: #171717; } .guide-card { border-top-width: 1px; } }
+
+/* Language door in the page header */
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; }
+.lang-switch { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: inherit; }
+.lang-switch:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media print { .lang-switch { display: none; } }
+
+/* The Spanish page shows the church, it does not only describe it */
+.es-faces { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 1.25rem 0 0; padding: 0; }
+.es-faces img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
+.es-wall { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 1.1rem 0 1rem; padding: 0; }
+.es-wall img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 40rem) { .es-wall { grid-template-columns: repeat(6, 1fr); } }
+.es-invite { margin: 1rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--brand, #018fd7); }
+.es-invite p { margin: 0; font-size: 1.08rem; }
+@media print { .es-faces, .es-wall { display: none; } }

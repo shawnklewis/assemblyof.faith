@@ -1090,6 +1090,11 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 @media (prefers-reduced-motion: reduce) { .livenow-pip { animation: none; } }
 @media (forced-colors: active) { .livenow { border-block-end: 2px solid; } }
 @media print { .livenow { display: none !important; } }
+
+/* A door in Spanish, not only a line in the footer */
+.site-header .nav-lang { font-weight: 700; }
+.site-header .nav-lang::before { content: "·"; margin-inline-end: .5rem; opacity: .5; }
+@media (max-width: 46rem) { .site-header .nav-lang::before { content: none; } }
 </style>
 </head>
 <body>
@@ -1104,6 +1109,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
       <a href="#story">Our story</a>
       <a href="#watch">Watch online</a>
       <a href="/photos.html">Photos</a>
+      <a class="nav-lang" href="/es/visita.html" lang="es" hreflang="es">Español</a>
       <a class="nav-cta" href="#visitor-contact">Plan your visit</a>
     </nav>
   </div>
