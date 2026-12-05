@@ -131,12 +131,12 @@ h3 { font-size: 1.65rem; }
   aspect-ratio: 17 / 10;
 }
 .fellowship-mosaic img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: .5rem; }
-.fellowship-mosaic .fellowship-lead { grid-row: span 2; }
-.fellowship-mosaic .fellowship-stage { object-position: 50% 37%; }
+.fellowship-mosaic .fellowship-greeting { grid-row: span 2; }
+.fellowship-mosaic img.fellowship-stage { object-position: 50% 37%; }
 .fellowship-media figcaption { margin-top: .85rem; color: var(--ice); font-size: .9rem; }
 @media (max-width: 43rem) {
   .fellowship-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 2fr 1fr; aspect-ratio: 1; }
-  .fellowship-mosaic .fellowship-lead { grid-row: auto; grid-column: 1 / -1; }
+  .fellowship-mosaic .fellowship-greeting { grid-row: auto; grid-column: 1 / -1; }
 }
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem 3rem; }
@@ -287,6 +287,9 @@ footer .wrap { flex-wrap: wrap; }
 .location-share { margin-block: -.55rem .7rem; }
 .location-share [role="status"] { display: block; font-size: .9rem; }
 @media print { .location-share { display: none; } }
+.fellowship-tile { display: block; min-height: 0; min-width: 0; border-radius: .5rem; }
+.fellowship-tile:hover { outline: 2px solid var(--ice); outline-offset: -2px; }
+.fellowship-tile:focus-visible { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -316,9 +319,9 @@ footer .wrap { flex-wrap: wrap; }
       </div>
       <figure class="fellowship-media">
         <div class="fellowship-mosaic">
-          <img class="fellowship-lead" src="assets/fellowship-greeting.webp" width="1440" height="958" fetchpriority="high" alt="Faith Assembly members greet each other at the front of the church">
-          <img class="fellowship-stage" src="assets/fellowship-stage.webp" width="620" height="932" decoding="async" alt="Church members smile as a speaker addresses the congregation">
-          <img src="assets/fellowship-prayer.webp" width="700" height="466" decoding="async" alt="Church members stand hand in hand">
+          <a class="fellowship-tile fellowship-greeting" href="https://www.facebook.com/photo/?fbid=1578922674272527"><img class="fellowship-lead" src="assets/fellowship-greeting.webp" width="1440" height="958" fetchpriority="high" alt="Faith Assembly members greet each other at the front of the church"></a>
+          <a class="fellowship-tile fellowship-stage" href="https://www.facebook.com/photo/?fbid=1578922864272508"><img class="fellowship-stage" src="assets/fellowship-stage.webp" width="620" height="932" decoding="async" alt="Church members smile as a speaker addresses the congregation"></a>
+          <a class="fellowship-tile fellowship-prayer" href="https://www.facebook.com/photo/?fbid=1578922770939184"><img src="assets/fellowship-prayer.webp" width="700" height="466" decoding="async" alt="Church members stand hand in hand"></a>
         </div>
         <figcaption>Photos from <a href="https://www.facebook.com/photo/?fbid=1578922674272527">Faith Assembly Intl. on Facebook</a>.</figcaption>
       </figure>
