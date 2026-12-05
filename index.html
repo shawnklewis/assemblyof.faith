@@ -332,6 +332,8 @@ footer .wrap { flex-wrap: wrap; }
 @media print { [data-calendar-service] { display: none; } }
 .print-website { display: none; }
 @media print { .visit-intro .print-website { display: block !important; margin: 0 0 .1rem; color: inherit; font-size: .78rem; } }
+.enquiry :is(select, button):focus-visible { outline: 3px solid currentColor; outline-offset: .2rem; }
+@media (forced-colors: active) { .enquiry :is(select, button):focus-visible { outline-color: Highlight; } }
 </style>
 </head>
 <body>
