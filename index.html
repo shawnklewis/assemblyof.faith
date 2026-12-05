@@ -169,6 +169,21 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 .hero p:not(.kicker), .section p { text-wrap: pretty; }
 .hero { background-image: radial-gradient(ellipse at 83% 18%, #355247 0%, transparent 50%), linear-gradient(130deg, #152d27, var(--forest) 55%, #203d33); }
 .window { box-shadow: 0 0 0 .55rem #f6c67d12, 0 0 0 .62rem #f6c67d42, 0 22px 65px #09161066; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --paper: #1a2823; --forest: #f4efe4; --muted: #d4dbd4; --line: #506057; --card: #24352e; }
+  .hero { background-color: #19342d; background-image: radial-gradient(ellipse at 83% 18%, #355247, transparent 50%), linear-gradient(130deg, #152d27, #19342d 55%, #203d33); color: #fcf7ee; }
+  .button { color: #19342d; }
+  .story { background: #203029; }
+  .section .kicker { color: #edbd8c; }
+  .skip { background: #24352e; }
+  .mark { background: #334b3e; }
+  a:focus-visible, .hero a:focus-visible { outline-color: var(--gold); }
+}
+@media print {
+  :root { color-scheme: light; --paper: #fff; --forest: #171717; --muted: #171717; --card: #fff; }
+  .hero { background: #fff; color: #171717; }
+  .section .kicker { color: #171717; }
+}
 </style>
 </head>
 <body>
