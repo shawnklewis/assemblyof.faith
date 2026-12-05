@@ -468,6 +468,30 @@ footer .wrap { flex-wrap: wrap; }
   .faces-strip img { height: 13rem; }
 }
 @media print { .faces { display: none !important; } }
+
+/* Sticky next-service bar */
+.service-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  background: #06142cf2; color: #f4f7ff;
+  border-top: 1px solid #ffffff2e;
+  backdrop-filter: blur(10px);
+  transform: translateY(110%);
+  transition: transform .28s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.service-bar[data-visible] { transform: none; }
+.service-bar-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem 1.5rem;
+  width: min(calc(100% - 2rem), 84rem); margin-inline: auto; padding-block: .7rem;
+}
+.service-bar-text { margin: 0; display: flex; flex-wrap: wrap; gap: .1rem .7rem; align-items: baseline; }
+.service-bar-text strong { font-size: 1rem; }
+.service-bar-text span { color: #c3d8f3; font-size: .88rem; }
+.service-bar-go { padding: .55rem 1rem; }
+.service-bar a:focus-visible { outline-color: #c6e3ff; }
+@media (prefers-reduced-motion: reduce) { .service-bar { transition: none; } }
+@media print { .service-bar { display: none !important; } }
 </style>
 </head>
 <body>
@@ -679,6 +703,12 @@ footer .wrap { flex-wrap: wrap; }
     </div>
   </section>
 </main>
+<div class="service-bar" id="service-bar" hidden data-service-bar>
+  <div class="service-bar-inner">
+    <p class="service-bar-text"><strong data-service-bar-when>Next service</strong><span data-service-bar-where>Five Rivers, Arouca</span></p>
+    <a class="button service-bar-go" href="#five-rivers">Plan your visit</a>
+  </div>
+</div>
 <footer>
   <div class="wrap">
     <p><strong>Faith Assembly International</strong><br>One church family across multiple locations</p>
@@ -956,6 +986,26 @@ if (navigator.share || navigator.clipboard?.writeText) {
       feedback.textContent = 'Copy the website link from your address bar.';
     }
   });
+}
+const serviceBar = document.querySelector('[data-service-bar]');
+if (serviceBar && 'IntersectionObserver' in window) {
+  const when = serviceBar.querySelector('[data-service-bar-when]');
+  const refreshServiceBar = () => {
+    const { date, duration, current } = findNextRegularService(true);
+    const end = new Date(date.getTime() + duration * 60000);
+    when.textContent = current
+      ? 'Service on now · until ' + serviceTime.format(end)
+      : 'Next service · ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
+  };
+  refreshServiceBar();
+  window.setInterval(() => { if (document.visibilityState === 'visible') refreshServiceBar(); }, 60000);
+  serviceBar.hidden = false;
+  const hero = document.querySelector('.hero');
+  const footer = document.querySelector('footer');
+  let pastHero = false, atFooter = false;
+  const sync = () => serviceBar.toggleAttribute('data-visible', pastHero && !atFooter);
+  new IntersectionObserver(([entry]) => { pastHero = !entry.isIntersecting; sync(); }, { threshold: 0 }).observe(hero);
+  new IntersectionObserver(([entry]) => { atFooter = entry.isIntersecting; sync(); }, { threshold: 0 }).observe(footer);
 }
 </script>
 </body>
