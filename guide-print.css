@@ -1,0 +1,6 @@
+.print-qr { display: none; }
+@media print {
+  .print-qr { display: grid; grid-template-columns: 5rem 1fr; align-items: center; gap: .75rem; margin: .75rem 0 0; break-inside: avoid; }
+  .print-qr img { width: 5rem; height: 5rem; }
+  .print-qr figcaption { overflow-wrap: anywhere; font-size: 9pt; }
+}
