@@ -643,6 +643,20 @@ footer .wrap { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
 @media (forced-colors: active) { .site-header { background: Canvas; color: CanvasText; } }
 @media print { .site-header { position: static; color: #171717; background: #fff; } }
+
+/* Masthead: header and hero as one block */
+.hero { margin-block-start: calc(-1 * var(--header-h, 0px)); padding-block-start: var(--header-h, 0px); }
+.site-header::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom, #06142cb8, #06142c00);
+  pointer-events: none;
+}
+.site-header { position: sticky; isolation: isolate; }
+.site-header[data-stuck]::after { opacity: 0; }
+@media (max-width: 43rem) {
+  .site-header { position: sticky; background: transparent; }
+  .hero { margin-block-start: calc(-1 * var(--header-h, 0px)); }
+}
 </style>
 </head>
 <body>
@@ -1262,6 +1276,13 @@ if (siteHeader && 'IntersectionObserver' in window) {
     siteHeader.toggleAttribute('data-stuck', !entry.isIntersecting);
   }, { threshold: 0 }).observe(sentinel);
 }
+const measureHeader = () => {
+  const header = document.querySelector('.site-header');
+  if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+};
+measureHeader();
+if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(document.querySelector('.site-header'));
+else window.addEventListener('resize', measureHeader);
 </script>
 </body>
 </html>
