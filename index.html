@@ -1047,6 +1047,29 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
   .js .hero-photo[data-hero-frame] { display: none; }
   .js .hero-photo:first-child { opacity: 1; }
 }
+
+/* Look who is already here */
+.household { padding-block: clamp(2.5rem, 6vw, 4rem) 0; background: var(--card, #fff); }
+.household-intro { max-width: 52rem; }
+.household-intro h2 { margin: 0 0 .7rem; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; }
+.household-intro p:last-child { margin-bottom: 0; max-width: 56ch; }
+.household-wall {
+  list-style: none; margin: clamp(1.5rem, 4vw, 2.4rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line, #d7dee9);
+}
+.household-wall li { margin: 0; overflow: hidden; }
+.household-wall img {
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
+  filter: saturate(.86); transform: scale(1.001);
+  transition: filter .35s ease, transform .5s ease;
+}
+.household-wall li:hover img, .household-wall li:focus-within img { filter: none; transform: scale(1.06); }
+.household-note { margin: 0; padding: .9rem 1rem; text-align: center; font-size: .92rem; background: var(--blue, #06142c); color: #cfe0f5; }
+.household-note a { color: #fff; }
+@media (min-width: 40rem) { .household-wall { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 64rem) { .household-wall { grid-template-columns: repeat(6, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .household-wall img { transition: none; } .household-wall li:hover img { transform: none; } }
+@media print { .household { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1281,6 +1304,28 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
         <details><summary>Can I keep the address handy without mobile data?</summary><p>Use <a href="/location-addresses.txt" download>Download location addresses</a> before leaving home, or print the <a href="/#visit">visit guide for your location</a>.</p></details>
       </div>
     </div>
+  </section>
+  <section class="household" aria-labelledby="household-title">
+    <div class="wrap household-intro">
+      <p class="kicker">Look who is already here</p>
+      <h2 id="household-title">Families, mostly</h2>
+      <p>Grandmothers, teenagers, babies asleep on a shoulder, people who came alone the first time and now bring three others. Whatever shape your household is, there is already one like it in the room.</p>
+    </div>
+    <ul class="household-wall">
+        <li><img src="assets/people/family-01-small.webp" srcset="assets/people/family-01-small.webp 350w, assets/people/family-01.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-02-small.webp" srcset="assets/people/family-02-small.webp 350w, assets/people/family-02.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-03-small.webp" srcset="assets/people/family-03-small.webp 350w, assets/people/family-03.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-04-small.webp" srcset="assets/people/family-04-small.webp 350w, assets/people/family-04.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-05-small.webp" srcset="assets/people/family-05-small.webp 350w, assets/people/family-05.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-06-small.webp" srcset="assets/people/family-06-small.webp 350w, assets/people/family-06.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-07-small.webp" srcset="assets/people/family-07-small.webp 350w, assets/people/family-07.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-08-small.webp" srcset="assets/people/family-08-small.webp 350w, assets/people/family-08.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-09-small.webp" srcset="assets/people/family-09-small.webp 350w, assets/people/family-09.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-10-small.webp" srcset="assets/people/family-10-small.webp 350w, assets/people/family-10.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-11-small.webp" srcset="assets/people/family-11-small.webp 350w, assets/people/family-11.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+        <li><img src="assets/people/family-12-small.webp" srcset="assets/people/family-12-small.webp 350w, assets/people/family-12.webp 700w" sizes="(max-width: 34rem) 34vw, (max-width: 60rem) 25vw, 17vw" width="700" height="700" loading="lazy" decoding="async" alt="A family photographed at a Faith Assembly celebration"></li>
+    </ul>
+    <p class="household-note"><a href="/photos.html">See more faces in the gallery</a> · photographs from <a href="https://www.facebook.com/faithassemblyintl/">Faith Assembly Intl. on Facebook</a></p>
   </section>
   <section class="milestones" aria-labelledby="milestones-title">
     <picture class="milestones-photo">
