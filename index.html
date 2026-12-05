@@ -386,11 +386,13 @@ footer .wrap { flex-wrap: wrap; }
 .calendar-date:not([hidden]) { display: block; margin-block: -.2rem .4rem; color: var(--muted); }
 @media print { .calendar-date { display: none !important; } }
 .schedule-announcements a { display: inline-flex; min-height: 2rem; align-items: center; font-weight: 650; }
+.site-header .wrap { width: min(calc(100% - 2.5rem), 84rem); }
+@media print { .site-header .wrap { width: 100%; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header id="top">
+<header class="site-header" id="top">
   <div class="wrap">
     <a href="./" class="brand"><img class="brand-logo" src="assets/faith-assembly-logo.jpg" width="200" height="200" alt=""><span>Faith Assembly<small>International</small></span></a>
     <nav aria-label="Main navigation">
