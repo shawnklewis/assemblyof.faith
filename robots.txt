@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://assemblyof.faith/sitemap.xml
