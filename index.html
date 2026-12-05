@@ -728,6 +728,20 @@ footer .wrap { flex-wrap: wrap; }
 @media (max-width: 55rem) { .milestones ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (forced-colors: active) { .milestones-photo, .milestones::after { display: none; } }
 @media print { .milestones { display: none !important; } }
+
+/* Story cards */
+.stories-title { margin-block-start: 2.5rem; }
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block-start: 1.1rem; }
+.story-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: stretch; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; }
+.story-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-card > div { display: flex; flex-direction: column; padding: 1.1rem 1.2rem 1.25rem; }
+.story-card h4 { margin: 0 0 .4rem; font: 1.35rem/1.2 Georgia, serif; }
+.story-card p { margin: 0 0 .7rem; }
+.story-card a { margin-top: auto; display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+#stories-title { scroll-margin-block-start: 5rem; }
+@media (max-width: 62rem) { .stories { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 34rem) { .story-card { grid-template-columns: minmax(0, 1fr); } .story-card img { height: 14rem; } }
+@media print { .stories { display: none; } .stories-title { display: none; } }
 </style>
 </head>
 <body>
@@ -946,15 +960,25 @@ footer .wrap { flex-wrap: wrap; }
           <li class="life-card"><img src="assets/life/baptisms.webp" srcset="assets/life/baptisms-small.webp 400w, assets/life/baptisms.webp 800w" sizes="(max-width: 55rem) 46vw, 15rem" width="800" height="600" loading="lazy" decoding="async" alt="Women greeting one another at a church rally"><div><h4>Women’s gatherings</h4><p>The Ladies Rally fills the hall each year.</p><a href="https://www.facebook.com/media/set/?set=a.1398157532349043&type=3">See the Ladies Rally album</a></div></li>
         </ul>
       </div>
-      <article class="story-feature" aria-labelledby="baptism-title">
-        <img src="assets/faith-assembly-baptisms.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Faith Assembly members and their families pose together at the October baptisms">
-        <div>
-          <h3 id="baptism-title">Baptisms in October 2026</h3>
-          <p>Thirty-four people were baptized in October. Hear their stories in the church’s reel.</p>
-          <a href="https://www.instagram.com/reel/DgbAM5ATQOu/">Watch the baptism reel on Instagram</a>
-        </div>
-      </article>
-      <p class="volunteer-story"><a href="https://www.instagram.com/reel/DZBPw-5PfVR/">Meet some of the church’s ministers, staff, and volunteers</a> in Faith Assembly’s Instagram reel.</p>
+      <h3 class="stories-title" id="stories-title">Stories from this year</h3>
+      <div class="stories" aria-labelledby="stories-title">
+        <article class="story-card" id="baptism-title-card" aria-labelledby="baptism-title">
+          <img src="assets/stories/baptisms.webp" srcset="assets/stories/baptisms-small.webp 400w, assets/stories/baptisms.webp 800w" sizes="(max-width: 52rem) 92vw, 24rem" width="800" height="1000" loading="lazy" decoding="async" alt="Faith Assembly members and their families together at the October baptisms">
+          <div>
+            <h4 id="baptism-title">Thirty-four baptisms in October</h4>
+            <p>Thirty-four people were baptised in October 2026, families and all. Hear them tell it themselves.</p>
+            <a href="https://www.instagram.com/reel/DgbAM5ATQOu/">Watch the baptism reel on Instagram</a>
+          </div>
+        </article>
+        <article class="story-card" aria-labelledby="volunteers-title">
+          <img src="assets/stories/volunteers.webp" srcset="assets/stories/volunteers-small.webp 400w, assets/stories/volunteers.webp 800w" sizes="(max-width: 52rem) 92vw, 24rem" width="800" height="1000" loading="lazy" decoding="async" alt="Volunteers in outreach shirts smiling together">
+          <div>
+            <h4 id="volunteers-title">The people who make a Sunday happen</h4>
+            <p>Ministers, staff and volunteers — the ones who will greet you at the door, run the sound, and sit with your children.</p>
+            <a href="https://www.instagram.com/reel/DZBPw-5PfVR/">Meet them in the church’s reel</a>
+          </div>
+        </article>
+      </div>
       <div class="story-invitation"><p>We’d love to fellowship with you.</p><a class="button" href="#visit">Find a location</a></div>
     </div>
   </section>
@@ -1017,7 +1041,7 @@ footer .wrap { flex-wrap: wrap; }
         <a href="https://www.youtube.com/@faithassemblyinternationaltt" class="button">Browse every message on YouTube</a>
         <button class="text-button sermon-share" type="button" hidden data-copy-sermon>Copy link to these messages</button><small role="status" data-sermon-feedback></small>
       </div>
-      <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#baptism-title">see the baptism stories</a></p>
+      <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#stories-title">see the baptism stories</a></p>
     </div>
   <section class="section visit-contact" id="visitor-contact" tabindex="-1" aria-labelledby="contact-title">
     <picture class="contact-photo">
