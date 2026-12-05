@@ -22,11 +22,12 @@
   <title>Five Rivers visit guide | Faith Assembly International</title>
   <link rel="stylesheet" href="/appearance.css">
   <link rel="stylesheet" href="/guide-print.css">
-  <script src="/appearance.js"></script>
+  <script src="/appearance.js"></script><script src="/next-service.js" defer></script>
   <script src="/visit-guide.js" defer></script>
   <script src="/guide-print.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap"><a class="brand" href="/"><img src="/assets/faith-assembly-logo.jpg" width="42" height="42" alt="" style="background-color:#19323f">Faith Assembly International</a><a class="lang-switch" href="/es/visita.html#five-rivers" lang="es" hreflang="es">Español</a></div></header>
   <section class="guide-hero">
     <picture class="guide-hero-photo">
@@ -37,7 +38,7 @@
       <h1>Visit Five Rivers</h1>
     </div>
   </section>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <button type="button" class="guide-print-button" hidden data-print-guide>Print this visit guide</button>
     <section class="guide-card" aria-labelledby="directions-title">
       <h2 id="directions-title">Address and directions</h2>
@@ -52,9 +53,10 @@
     <section class="guide-card" aria-labelledby="gatherings-title">
       <h2 id="gatherings-title">When we gather</h2>
       <dl class="guide-schedule">
-        <div><dt>Sunday</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
-        <div><dt>Wednesday</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
+        <div data-weekday="0"><dt>Sunday</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
+        <div data-weekday="3"><dt>Wednesday</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
       </dl>
+      <p class="guide-next" data-next-service hidden></p>
       <p class="guide-note">Regular times, Trinidad and Tobago (UTC−4). Check <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> or <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a> for announcements before you travel.</p>
       <div class="actions">
         <a class="primary" href="/five-rivers-weekly.ics" download>Add both services to your calendar</a>
@@ -111,6 +113,6 @@
     </section>
     <figure class="print-qr"><img src="/assets/five-rivers-visit-qr.png" width="328" height="328" alt="" style="background-color:#919191"><figcaption>Scan to open this visit guide<br>assemblyof.faith/visit/five-rivers.html</figcaption></figure>
   </main>
-  <footer><div class="wrap"><a href="/#visit">All locations</a><a href="/es/visita.html#five-rivers" lang="es">Visita en español</a><a href="/#visitor-contact">Contact the church</a><a href="/faith-assembly.vcf" download>Save church contact</a></div></footer>
+  <footer><div class="wrap"><a href="/#visit">All locations</a><a href="/es/visita.html#five-rivers" lang="es">Visita en español</a><a href="/#visitor-contact">Contact the church</a><a href="/faith-assembly.vcf" download>Save church contact</a><div class="appearance-control" hidden><label for="appearance">Appearance</label><select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></footer>
 </body>
 </html>

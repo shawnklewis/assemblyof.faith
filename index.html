@@ -9,12 +9,13 @@
   <link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
   <link rel="manifest" href="/site.webmanifest">
 <title>Faith Assembly International | Fellowship with Us</title>
-<meta name="description" content="A church family gathered around Jesus Christ at Five Rivers, Brazil and Arena, Trinidad. Find directions, Five Rivers service times, and help planning your first visit.">
+<meta name="description" content="A church family gathered around Jesus Christ at Five Rivers, Brazil and Arena, Trinidad. Service times, routes, and help for your first visit.">
 <link rel="preload" as="style" href="/home.css">
 <link rel="preload" as="image" href="assets/people/congregation-flags.webp" imagesrcset="assets/people/congregation-flags-small.webp 900w, assets/people/congregation-flags.webp 1800w" imagesizes="100vw" fetchpriority="high">
 <link rel="canonical" href="https://assemblyof.faith/">
 <link rel="alternate" hreflang="en" href="https://assemblyof.faith/">
 <link rel="alternate" hreflang="es" href="https://assemblyof.faith/es/visita.html">
+<link rel="alternate" hreflang="x-default" href="https://assemblyof.faith/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Faith Assembly International | Fellowship with Us">
 <meta property="og:description" content="One church family across Five Rivers, Brazil and Arena, gathered around Jesus Christ. Find directions and plan your first visit.">
@@ -145,7 +146,7 @@
       "@type": "VideoObject",
       "name": "Confirmation of a Received Word",
       "description": "Full-length service message from Pastor Paul Bachew at Faith Assembly International.",
-      "uploadDate": "2026-11-16",
+      "uploadDate": "2026-11-14",
       "thumbnailUrl": "https://assemblyof.faith/assets/messages/confirmation-word.webp",
       "contentUrl": "https://www.youtube.com/watch?v=tZU_p8Rn9bQ",
       "embedUrl": "https://www.youtube-nocookie.com/embed/tZU_p8Rn9bQ",
@@ -165,13 +166,8 @@
   ]
 }
 </script>
-<script>
-document.documentElement.classList.add('js');
-try {
-  const appearance = localStorage.getItem('faith-assembly-appearance');
-  if (appearance === 'light' || appearance === 'dark') document.documentElement.dataset.appearance = appearance;
-} catch {}
-</script>
+<script>document.documentElement.classList.add('js');</script>
+<script src="/appearance.js"></script>
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
@@ -209,10 +205,10 @@ try {
         <img src="assets/people/congregation-flags.webp" srcset="assets/people/congregation-flags-small.webp 900w, assets/people/congregation-flags.webp 1800w" sizes="100vw" width="1800" height="1012" fetchpriority="high" decoding="async" alt="The Faith Assembly International congregation gathered for worship beneath the flags of the nations" style="background-color:#342f2b">
       </picture>
       <picture class="hero-photo" data-hero-frame hidden>
-        <img src="assets/people/hero-crowd.webp" srcset="assets/people/hero-crowd-small.webp 900w, assets/people/hero-crowd.webp 1800w" sizes="100vw" width="1800" height="1013" loading="lazy" decoding="async" alt="" style="background-color:#35302d">
+        <img src="assets/people/hero-crowd.webp" srcset="assets/people/hero-crowd-small.webp 900w, assets/people/hero-crowd.webp 1800w" sizes="100vw" width="1800" height="1013" loading="lazy" fetchpriority="low" decoding="async" alt="" style="background-color:#35302d">
       </picture>
       <picture class="hero-photo" data-hero-frame hidden>
-        <img src="assets/people/hero-hall.webp" srcset="assets/people/hero-hall-small.webp 900w, assets/people/hero-hall.webp 1800w" sizes="100vw" width="1800" height="1013" loading="lazy" decoding="async" alt="" style="background-color:#444e5a">
+        <img src="assets/people/hero-hall.webp" srcset="assets/people/hero-hall-small.webp 900w, assets/people/hero-hall.webp 1800w" sizes="100vw" width="1800" height="1013" loading="lazy" fetchpriority="low" decoding="async" alt="" style="background-color:#444e5a">
       </picture>
     </div>
     <div class="wrap">
@@ -618,11 +614,13 @@ try {
             <input type="text" name="name" autocomplete="name" placeholder="Leave blank to stay anonymous">
           </label>
           <label class="prayer-field">What would you like us to pray about?
-            <textarea name="request" rows="4" required placeholder="A sentence is enough."></textarea>
+            <textarea name="request" rows="4" required maxlength="1200" aria-describedby="prayer-count" placeholder="A sentence is enough."></textarea>
           </label>
           <label class="prayer-check"><input type="checkbox" name="private" value="yes"> Please keep this between me and the pastoral team</label>
+          <p class="prayer-count" id="prayer-count" data-prayer-count hidden>Room for 1200 characters.</p>
           <button class="button" type="submit">Open the email draft</button>
           <p id="prayer-hint">Your own email app opens with the words already in it. Nothing leaves this page until you press send.</p>
+          <p class="prayer-escape" data-prayer-escape hidden role="status">No email app opened? Nothing was sent — <a href="tel:+18687032484">call (868)&nbsp;703-2484</a> or <a href="https://www.facebook.com/messages/t/faithassemblyintl/">send it on Facebook</a> instead.</p>
         </form>
         <p class="prayer-fallback"><a class="button" href="mailto:care@assemblyof.faith?subject=Prayer%20request">Email a prayer request</a></p>
         <p class="prayer-other">Rather speak to someone? <a href="tel:+18687032484">Call (868)&nbsp;703-2484</a> or <a href="https://www.facebook.com/messages/t/faithassemblyintl/">send a message on Facebook</a>.</p>
@@ -869,7 +867,7 @@ if ('download' in document.createElement('a') && typeof URL.createObjectURL === 
       'BEGIN:VEVENT', 'UID:five-rivers-' + local(date) + '@assemblyof.faith', 'DTSTAMP:' + stamp(new Date()),
       'DTSTART;TZID=America/Port_of_Spain:' + local(date), 'DTEND;TZID=America/Port_of_Spain:' + local(end),
       'SUMMARY:Faith Assembly International - Five Rivers service',
-      'LOCATION:Corner Range Road and Eastern Main Road\\, Arouca',
+      'LOCATION:Corner of Range Road and Eastern Main Road\\, Arouca',
       'DESCRIPTION:Regular service. Check the church for schedule changes.',
       'URL:https://assemblyof.faith/#five-rivers', 'END:VEVENT', 'END:VCALENDAR', ''
     ];
@@ -947,15 +945,6 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
-const appearanceControl = document.querySelector('[data-appearance-select]');
-appearanceControl.value = document.documentElement.dataset.appearance || 'system';
-appearanceControl.parentElement.hidden = false;
-appearanceControl.addEventListener('change', () => {
-  const appearance = appearanceControl.value;
-  if (appearance === 'system') delete document.documentElement.dataset.appearance;
-  else document.documentElement.dataset.appearance = appearance;
-  try { localStorage.setItem('faith-assembly-appearance', appearance); } catch {}
-});
 for (const toggle of document.querySelectorAll('[data-watch-toggle]')) {
   const player = toggle.closest('.message').querySelector('[data-watch-player]');
   toggle.hidden = false;
@@ -1224,7 +1213,6 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (stack && !calm.matches) {
     const frames = [...stack.querySelectorAll('.hero-photo')];
-    for (const frame of frames) frame.hidden = false;
     if (frames.length > 1) {
       let index = 0, timer = 0, visible = true, onScreen = true;
       const step = () => {
@@ -1248,7 +1236,11 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
         if (event.matches) { stop(); for (const f of frames) f.removeAttribute('data-hero-on'); frames[0].setAttribute('data-hero-on', ''); }
         else tick();
       });
-      tick();
+      // Reveal the later frames only once the page is quiet, so their
+      // bytes are not spent competing with the first paint.
+      const begin = () => { for (const frame of frames) frame.hidden = false; tick(); };
+      if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 4000 });
+      else setTimeout(begin, 2500);
     }
   }
 }
@@ -1258,11 +1250,28 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
   const prayer = document.querySelector('[data-prayer-form]');
   if (prayer) {
     prayer.hidden = false;
+    const field = prayer.querySelector('[name="request"]');
+    const counter = prayer.querySelector('[data-prayer-count]');
+    const escape = prayer.querySelector('[data-prayer-escape]');
+    const limit = Number(field.getAttribute('maxlength'));
+    if (counter) {
+      counter.hidden = false;
+      const count = () => {
+        const left = limit - field.value.length;
+        counter.textContent = left > 150
+          ? 'Room for ' + limit + ' characters.'
+          : left + ' characters left. Keep going by phone if you need more room.';
+        counter.classList.toggle('prayer-count-low', left <= 150);
+      };
+      field.addEventListener('input', count);
+      count();
+    }
     prayer.addEventListener('submit', event => {
       event.preventDefault();
       const data = new FormData(prayer);
       const request = (data.get('request') || '').toString().trim();
       if (!request) return;
+      if (escape) escape.hidden = false;
       const name = (data.get('name') || '').toString().trim();
       const confidential = data.get('private') === 'yes';
       const subject = confidential ? 'Prayer request (confidential)' : 'Prayer request';

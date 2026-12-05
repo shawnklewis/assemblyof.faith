@@ -27,6 +27,7 @@
   <script defer src="/gallery.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap"><a class="brand" href="/"><img src="/assets/faith-assembly-logo.jpg" width="42" height="42" alt="" style="background-color:#19323f">Faith Assembly International</a><a class="lang-switch" href="/es/visita.html" lang="es" hreflang="es">Español</a></div></header>
   <section class="shots-hero">
     <picture class="shots-hero-photo">
@@ -38,7 +39,7 @@
       <p>Twenty-eight photographs, all of them from the church’s own Facebook page. This is what a Sunday actually looks like.</p>
     </div>
   </section>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <p class="gallery-intro">Tap any photo to see it larger, then use the arrows or your keyboard to move through the set.</p>
     <nav class="gallery-jumps" aria-label="Jump to a set of photos"><a href="#sunday">Sunday together</a><a href="#families">Families</a><a href="#serving">Out in the community</a></nav>
     <section class="gallery-group" id="sunday" aria-labelledby="sunday-title">
@@ -185,6 +186,6 @@
     </dialog>
     <p class="gallery-cta"><a class="button" href="/#visit">Find a place to fellowship</a></p>
   </main>
-  <footer><div class="wrap"><a href="/">Homepage</a><a href="/#story">Our story</a><a href="/#watch">Watch online</a></div></footer>
+  <footer><div class="wrap"><a href="/">Homepage</a><a href="/#story">Our story</a><a href="/#watch">Watch online</a><div class="appearance-control" hidden><label for="appearance">Appearance</label><select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></footer>
 </body>
 </html>

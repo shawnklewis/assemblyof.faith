@@ -10,6 +10,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" hreflang="en" href="https://assemblyof.faith/">
   <link rel="alternate" hreflang="es" href="https://assemblyof.faith/es/visita.html">
+  <link rel="alternate" hreflang="x-default" href="https://assemblyof.faith/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Visítanos | Faith Assembly International">
   <meta property="og:description" content="Reunidos en torno a Jesucristo. Direcciones, horarios y qué esperar en tu primera visita a Faith Assembly International.">
@@ -19,9 +20,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image:alt" content="Ven a visitarnos a Faith Assembly International">
-  <link rel="stylesheet" href="/visit-guide.css"><link rel="stylesheet" href="/appearance.css"><script src="/appearance.js"></script>
+  <link rel="stylesheet" href="/visit-guide.css"><link rel="stylesheet" href="/appearance.css"><script src="/appearance.js"></script><script src="/next-service.js" defer></script>
   <title>Visítanos | Faith Assembly International</title>
 </head><body>
+  <a class="skip" href="#main">Saltar al contenido</a>
   <header><div class="wrap"><a class="brand" href="/" lang="en"><img src="/assets/faith-assembly-logo.jpg" width="42" height="42" alt="" style="background-color:#19323f">Faith Assembly International</a><a class="lang-switch" href="/" lang="en" hreflang="en">English</a></div></header>
   <section class="guide-hero">
     <picture class="guide-hero-photo">
@@ -32,7 +34,7 @@
       <h1>Visítanos</h1>
     </div>
   </section>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <p class="lead-es">Somos una sola familia de fe que se reúne en varias sedes de Trinidad y Tobago. Ven como eres: alguien te recibirá en la puerta y no tendrás que resolver nada por tu cuenta.</p>
     <blockquote class="escritura">
           <p>“Lo que hemos visto y oído, eso os anunciamos, para que también vosotros tengáis comunión con nosotros: y nuestra comunión verdaderamente es con el Padre, y con su Hijo Jesucristo.”</p>
@@ -73,10 +75,11 @@
       <h2 id="heading-five-rivers">Five Rivers</h2>
       <address>Corner of Range Road and Eastern Main Road<br>Five Rivers Junction, Arouca, Trinidad and Tobago</address>
       <dl class="guide-schedule">
-        <div><dt>Domingo</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
-        <div><dt>Miércoles</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
+        <div data-weekday="0"><dt>Domingo</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
+        <div data-weekday="3"><dt>Miércoles</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
       </dl>
-      <p class="guide-note">Horario habitual de Trinidad y Tobago (UTC−4).</p>
+      <p class="guide-next" data-next-service hidden></p>
+      <p class="guide-note">Horario habitual de Trinidad y Tobago (UTC−4). Consulta <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> o <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a> por si hay cambios antes de viajar.</p>
       <div class="actions">
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Ver la ruta en Google Maps</a>
         <a href="/five-rivers-weekly.ics" download>Añadir los cultos al calendario</a>
@@ -119,7 +122,7 @@
     </section>
     <section class="guide-card" aria-labelledby="historia-title">
       <h2 id="historia-title">Nuestra historia</h2>
-      <p>De una sola calle en Tacarigua a una familia de iglesia repartida por varias sedes de Trinidad.</p>
+      <p>De una sola calle en Tacarigua a una familia de fe repartida por varias sedes de Trinidad.</p>
       <ol class="es-historia">
         <li><strong><time datetime="1993">1993</time></strong><span>Faith Assembly International comenzó en Crown Street, en Tacarigua.</span></li>
         <li><strong><time datetime="2026-11-22">2026</time></strong><span>La iglesia celebró 33 años en Five Rivers.</span></li>
@@ -141,7 +144,7 @@
       </blockquote>
       <figure class="es-oracion-figura">
         <img src="/assets/people/prayer-room-small.webp" width="550" height="688" loading="lazy" decoding="async" alt="La sala llena de personas en una reunión de Faith Assembly" style="background-color:#2e2d28">
-        <figcaption>Lo que nos envíes lo lleva en oración una sala de este tamaño.</figcaption>
+        <figcaption>Lo que nos envíes queda en oración en una sala así de llena.</figcaption>
       </figure>
       <div class="actions">
         <a class="primary" href="mailto:care@assemblyof.faith?subject=Petici%C3%B3n%20de%20oraci%C3%B3n&amp;body=Hola%2C%20me%20gustar%C3%ADa%20pedir%20oraci%C3%B3n%20por%3A%0A%0A">Enviar una petición de oración</a>
@@ -166,5 +169,5 @@
       <div class="actions"><a href="mailto:care@assemblyof.faith?subject=Consulta%20sobre%20una%20visita&amp;body=Hola%2C%20me%20gustar%C3%ADa%20visitar%20Faith%20Assembly%20International.%20%C2%BFPodr%C3%ADan%20confirmarme%20el%20horario%20y%20la%20direcci%C3%B3n%20de%20la%20sede%3F">Escribir una consulta por correo</a><a href="tel:+18687032484">Llamar al (868) 703-2484</a></div>
     </section>
   </main>
-  <footer><div class="wrap"><a href="/" lang="en">English homepage</a><a href="/photos.html">Fotos</a><a href="https://www.youtube.com/@faithassemblyinternationaltt">YouTube</a><a href="https://www.facebook.com/faithassemblyintl/">Facebook</a><a href="https://www.instagram.com/faithassemblyintl/">Instagram</a></div></footer>
+  <footer><div class="wrap"><a href="/" lang="en">English homepage</a><a href="/photos.html">Fotos</a><a href="https://www.youtube.com/@faithassemblyinternationaltt">YouTube</a><a href="https://www.facebook.com/faithassemblyintl/">Facebook</a><a href="https://www.instagram.com/faithassemblyintl/">Instagram</a><div class="appearance-control" hidden><label for="appearance">Apariencia</label><select id="appearance" data-appearance-select><option value="system">Ajuste del dispositivo</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></div></div></footer>
 </body></html>

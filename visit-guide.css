@@ -159,3 +159,20 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 :root[data-appearance="dark"] .es-historia strong { color: var(--brand-bright, #6ecbfa); }
 :root[data-appearance="light"] .es-historia strong { color: var(--brand-ink, #0a6190); }
 @media print { .es-oracion-figura { display: none; } }
+
+/* Skip link and appearance control, shared by every page but the homepage */
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 5; padding: .65rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: .3rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+main:focus { outline: none; }
+.appearance-control { margin-block-start: .35rem; }
+.appearance-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.appearance-control label { font-size: .9rem; }
+.appearance-control select { min-height: 2.75rem; color: inherit; background: var(--card); font: inherit; border: 1px solid var(--line); border-radius: .4rem; }
+@media print { .skip, .appearance-control { display: none !important; } }
+
+/* The next service, filled in by next-service.js */
+.guide-next { margin: .5rem 0 .3rem; font-weight: 700; color: var(--brand-ink, #0a6190); }
+@media (prefers-color-scheme: dark) { .guide-next { color: var(--brand-bright, #6ecbfa); } }
+:root[data-appearance="dark"] .guide-next { color: var(--brand-bright, #6ecbfa); }
+:root[data-appearance="light"] .guide-next { color: var(--brand-ink, #0a6190); }
+@media print { .guide-next { color: #171717; } }

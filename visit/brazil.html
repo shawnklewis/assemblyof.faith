@@ -27,6 +27,7 @@
   <script src="/guide-print.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap"><a class="brand" href="/"><img src="/assets/faith-assembly-logo.jpg" width="42" height="42" alt="" style="background-color:#19323f">Faith Assembly International</a><a class="lang-switch" href="/es/visita.html#brazil" lang="es" hreflang="es">Español</a></div></header>
   <section class="guide-hero">
     <picture class="guide-hero-photo">
@@ -37,7 +38,7 @@
       <h1>Visit Brazil</h1>
     </div>
   </section>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <button type="button" class="guide-print-button" hidden data-print-guide>Print this visit guide</button>
     <section class="guide-card" aria-labelledby="directions-title">
       <h2 id="directions-title">Address and directions</h2>
@@ -106,6 +107,6 @@
     </section>
     <figure class="print-qr"><img src="/assets/brazil-visit-qr.png" width="296" height="296" alt="" style="background-color:#9b9b9b"><figcaption>Scan to open this visit guide<br>assemblyof.faith/visit/brazil.html</figcaption></figure>
   </main>
-  <footer><div class="wrap"><a href="/#visit">All locations</a><a href="/es/visita.html#brazil" lang="es">Visita en español</a><a href="/#visitor-contact">Contact the church</a><a href="/faith-assembly.vcf" download>Save church contact</a></div></footer>
+  <footer><div class="wrap"><a href="/#visit">All locations</a><a href="/es/visita.html#brazil" lang="es">Visita en español</a><a href="/#visitor-contact">Contact the church</a><a href="/faith-assembly.vcf" download>Save church contact</a><div class="appearance-control" hidden><label for="appearance">Appearance</label><select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></footer>
 </body>
 </html>
