@@ -896,6 +896,19 @@ a:focus-visible { outline-color: var(--brand-ink); }
 .location-jumps .location-town { margin-block-start: .1rem; color: var(--muted); font-size: .84rem; font-weight: 500; }
 @media (max-width: 34rem) { .location-jumps a { flex: 1 1 100%; min-width: 0; } }
 @media print { .location-jumps { display: none !important; } }
+
+/* Gentle reveal on scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(1.1rem); }
+  .js [data-reveal][data-shown] {
+    opacity: 1; transform: none;
+    transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .js [data-reveal][data-shown]:nth-child(2) { transition-delay: .07s; }
+  .js [data-reveal][data-shown]:nth-child(3) { transition-delay: .14s; }
+  .js [data-reveal][data-shown]:nth-child(4) { transition-delay: .21s; }
+}
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -1579,6 +1592,23 @@ if (navToggle) {
     if (event.key === 'Escape' && header.hasAttribute('data-nav-open')) { setNav(false); navToggle.focus(); }
   });
   matchMedia('(min-width: 43.01rem)').addEventListener('change', () => setNav(false));
+}
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+  const targets = document.querySelectorAll('.step, .life-card, .story-card, .message, .milestones li, .values li, .details');
+  for (const node of targets) node.setAttribute('data-reveal', '');
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.setAttribute('data-shown', '');
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  for (const node of targets) reveal.observe(node);
+  window.addEventListener('load', () => {
+    for (const node of targets) {
+      if (node.getBoundingClientRect().top < window.innerHeight) node.setAttribute('data-shown', '');
+    }
+  });
 }
 </script>
 </body>
