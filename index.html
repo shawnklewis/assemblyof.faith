@@ -69,6 +69,12 @@
   ]
 }
 </script>
+<script>
+try {
+  const appearance = localStorage.getItem('faith-assembly-appearance');
+  if (appearance === 'light' || appearance === 'dark') document.documentElement.dataset.appearance = appearance;
+} catch {}
+</script>
 <style>
 :root {
   color-scheme: light;
@@ -344,6 +350,23 @@ footer .wrap { flex-wrap: wrap; }
 }
 .contact-phone { display: inline-flex; align-items: center; }
 @media print { .contact-phone { min-height: 0; } }
+.appearance-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.appearance-control select { min-height: 2.75rem; color: inherit; background: var(--card); font: inherit; border: 1px solid var(--line); border-radius: .4rem; }
+:root[data-appearance="dark"] { color-scheme: dark; --paper: #111f36; --ink: #edf4ff; --muted: #ceddf4; --line: #4b6183; --card: #1b2e4a; }
+:root[data-appearance="dark"] .story { background: #152641; }
+:root[data-appearance="dark"] .section .kicker { color: #b7daff; }
+:root[data-appearance="dark"] a:focus-visible { outline-color: var(--ice); }
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance="light"] { color-scheme: light; --paper: #f4f7ff; --ink: #14284b; --muted: #3e5475; --line: #c8d7ef; --card: #fff; }
+  :root[data-appearance="light"] .story { background: #e6eefc; }
+  :root[data-appearance="light"] .section .kicker { color: #245893; }
+  :root[data-appearance="light"] a:focus-visible { outline-color: #1b58b0; }
+  :root[data-appearance="light"] .hero a:focus-visible { outline-color: var(--ice); }
+}
+@media print {
+  :root[data-appearance] { color-scheme: light; --paper: #fff; --ink: #171717; --muted: #171717; --line: #b5b5b5; --card: #fff; }
+  :root[data-appearance] .section .kicker { color: #171717; }
+}
 </style>
 </head>
 <body>
@@ -530,6 +553,10 @@ footer .wrap { flex-wrap: wrap; }
       <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a>
       <a href="https://www.youtube.com/@faithassemblyinternationaltt">YouTube</a>
     </nav>
+    <div class="appearance-control" hidden>
+      <label for="appearance">Appearance</label>
+      <select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </div>
     <div class="share-tools" hidden><button class="text-button" type="button" id="share-site">Share this website</button><span id="share-status" role="status"></span></div>
   </div>
 </footer>
@@ -651,6 +678,15 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
+const appearanceControl = document.querySelector('[data-appearance-select]');
+appearanceControl.value = document.documentElement.dataset.appearance || 'system';
+appearanceControl.parentElement.hidden = false;
+appearanceControl.addEventListener('change', () => {
+  const appearance = appearanceControl.value;
+  if (appearance === 'system') delete document.documentElement.dataset.appearance;
+  else document.documentElement.dataset.appearance = appearance;
+  try { localStorage.setItem('faith-assembly-appearance', appearance); } catch {}
+});
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
