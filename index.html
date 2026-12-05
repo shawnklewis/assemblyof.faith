@@ -252,8 +252,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 }
 .section:target .kicker { text-decoration: underline; text-underline-offset: .3em; }
 #visitor-contact:target a { text-decoration-thickness: .16em; }
-.details:has(#visitor-contact:target) { outline: 2px solid currentColor; outline-offset: .3rem; }
-.details #visitor-contact { border-block-start: 1px solid var(--line); margin: .65rem 0 0; padding-block-start: .9rem; line-height: 1.55; }
+.visit-contact .button { margin-block-start: .55rem; }
 footer { background: var(--card); }
 footer .wrap { padding-block: 1.7rem; }
 footer strong { display: inline-block; margin-bottom: .25rem; }
@@ -274,6 +273,7 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 @media print { .location-jumps { display: none; } }
 .footer-social { gap: .2rem .85rem; }
 footer .wrap { flex-wrap: wrap; }
+@media print { .visit-contact a { text-decoration: none; } }
 </style>
 </head>
 <body>
@@ -336,7 +336,6 @@ footer .wrap { flex-wrap: wrap; }
         <div class="address-tools" hidden><button class="text-button" type="button" id="copy-address">Copy address</button><span id="copy-status" role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago" aria-label="Get directions on Google Maps for Five Rivers">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
-        <p id="visitor-contact">Questions about any location? Email <a href="mailto:care@assemblyof.faith">care@assemblyof.faith</a>.</p>
       </div>
       <div class="details" id="brazil">
         <p class="kicker details-label">Brazil, Trinidad</p>
@@ -379,6 +378,13 @@ footer .wrap { flex-wrap: wrap; }
         </div>
       </article>
       <div class="story-invitation"><p>We’d love to fellowship with you.</p><a class="button" href="#visit">Find a location</a></div>
+    </div>
+  </section>
+  <section class="section visit-contact" id="visitor-contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Ask about a service, directions, or visiting any of our locations.</p>
+      <a class="button" href="mailto:care@assemblyof.faith">Email care@assemblyof.faith</a>
     </div>
   </section>
 </main>
