@@ -410,6 +410,10 @@ footer .wrap { flex-wrap: wrap; }
 @media print { .calendar-picker:not([hidden]) { display: none; } }
 .offline-addresses { display: inline-flex; align-items: center; margin-inline-end: 1rem; }
 @media print { .offline-addresses { display: none; } }
+.map-preference:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; margin-block: .65rem; font-weight: 650; }
+.map-preference select { min-height: 2.75rem; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .35rem; padding-inline: .4rem; font: inherit; }
+.map-preference select:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+@media print { .map-preference:not([hidden]) { display: none; } }
 </style>
 </head>
 <body>
@@ -461,6 +465,7 @@ footer .wrap { flex-wrap: wrap; }
           <a href="#brazil"><strong>Brazil</strong><span class="location-town">Talparo Main Road</span></a>
           <a href="#arena"><strong>Arena</strong><span class="location-town">Freeport</span></a>
         </nav>
+        <label class="map-preference" hidden>Preferred maps app<select data-map-preference><option value="default">Any available app</option><option value="google">Google Maps</option><option value="waze">Waze</option><option value="apple">Apple Maps</option></select></label>
         <a class="text-button offline-addresses" href="/location-addresses.txt" download>Download location addresses</a>
         <button class="text-button print-visit" type="button" hidden data-print-visit>Print location information</button>
         <p>Planning when to come? <a href="/?topic=service-times#visitor-contact">Ask about current service times</a>.</p>
@@ -838,6 +843,35 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
+const mapPreference = document.querySelector('[data-map-preference]');
+const preferredRoutes = Array.from(document.querySelectorAll('#visit .details'), card => {
+  const links = Array.from(card.querySelectorAll('.map-button, .secondary-map'));
+  const routes = links.map(link => ({ href: link.href, text: link.textContent, name: link.getAttribute('aria-label'), host: new URL(link.href).hostname }));
+  return { links, routes };
+});
+const mapHosts = { google: 'www.google.com', waze: 'www.waze.com', apple: 'maps.apple.com' };
+function applyMapPreference(value) {
+  for (const { links, routes } of preferredRoutes) {
+    const selected = Object.hasOwn(mapHosts, value) ? routes.findIndex(route => route.host === mapHosts[value]) : -1;
+    const ordered = routes.slice();
+    if (selected > 0) [ordered[0], ordered[selected]] = [ordered[selected], ordered[0]];
+    links.forEach((link, index) => {
+      link.href = ordered[index].href;
+      link.textContent = ordered[index].text;
+      if (ordered[index].name) link.setAttribute('aria-label', ordered[index].name);
+    });
+  }
+}
+try {
+  const previous = localStorage.getItem('faith-assembly-map');
+  if (Object.hasOwn(mapHosts, previous)) mapPreference.value = previous;
+} catch {}
+applyMapPreference(mapPreference.value);
+mapPreference.parentElement.hidden = false;
+mapPreference.addEventListener('change', () => {
+  applyMapPreference(mapPreference.value);
+  try { localStorage.setItem('faith-assembly-map', mapPreference.value); } catch {}
+});
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
