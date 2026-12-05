@@ -912,6 +912,44 @@ a:focus-visible { outline-color: var(--brand-ink); }
   .js [data-reveal][data-shown]:nth-child(4) { transition-delay: .21s; }
 }
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+/* Printing the homepage gives a one-page visit sheet */
+@media print {
+  :root { --paper: #fff; --ink: #171717; --muted: #333; --line: #bbb; --card: #fff; color-scheme: light; }
+  @page { margin: 12mm; }
+  body { background: #fff; color: #171717; font-size: 10pt; }
+  .hero, .faces, .milestones, .watch, .story, .first-visit, .service-bar,
+  .site-header nav, .nav-toggle, .skip, .hero-credit, .visit-tools, .card-tools,
+  .location-jumps, .map-options, .enquiry, .contact-photo, .share-tools,
+  .appearance-control, .footer-col, .footer-brand img, .calendar-picker,
+  [data-calendar-service], .calendar-date, .next-service, .print-visit { display: none !important; }
+  .site-header { position: static; color: #171717; background: #fff; border-bottom: 1px solid #bbb; }
+  .site-header .wrap { padding-block: 0 .4rem; }
+  .brand-logo { width: 2.2rem; height: 2.2rem; box-shadow: none; }
+  main { display: block; }
+  .section { padding-block: .45rem; }
+  .wrap { width: 100%; }
+  h1, h2 { font-size: 16pt; }
+  h3 { font-size: 12pt; }
+  .visit .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .visit-intro { grid-column: 1 / -1; }
+  .visit-intro p:not(.print-website) { display: none; }
+  .details, .details-featured { break-inside: avoid; padding: .45rem; border: 1px solid #bbb; border-top-width: 1px; box-shadow: none; border-radius: 0; }
+  .details h3, .details-featured h3 { font-size: 12pt; }
+  .details .map-button, .location-guide, .details p:has(a[href^="#"]) { display: none !important; }
+  .service-schedule { margin-block: .3rem; font-size: 10pt; }
+  .visit-contact { color: #171717; background: #fff; }
+  .visit-contact::after { display: none !important; }
+  .contact-wrap { display: block; }
+  .contact-actions { gap: .2rem .8rem; }
+  .contact-actions button, .contact-actions a[download] { display: none !important; }
+  .visit-contact .button { padding: 0; background: none !important; color: #171717 !important; font-weight: 700; }
+  footer { color: #171717 !important; background: #fff !important; border-top: 1px solid #bbb; }
+  footer .wrap { display: block; padding-block: .4rem; }
+  .footer-brand p { margin: .15rem 0; }
+  a[href^="http"]::after { content: ""; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
 </style>
 </head>
 <body>
