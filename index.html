@@ -220,6 +220,9 @@ footer { background: var(--card); }
 footer .wrap { padding-block: 1.7rem; }
 footer strong { display: inline-block; margin-bottom: .25rem; }
 footer a:focus-visible, footer button:focus-visible { outline-color: currentColor; }
+.story-invitation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-block-start: 1.25rem; border-top: 1px solid var(--line); }
+.story-invitation p { margin: 0; font: 1.5rem/1.25 Georgia, serif; color: inherit; }
+@media print { .story-invitation { display: none; } }
 </style>
 </head>
 <body>
@@ -285,6 +288,7 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         <li>The Word</li>
         <li>World mission</li>
       </ul>
+      <div class="story-invitation"><p>We’d love to meet you in Five Rivers.</p><a class="button" href="#visit">Plan your first visit</a></div>
     </div>
   </section>
 </main>
