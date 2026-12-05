@@ -467,7 +467,8 @@ footer .wrap { flex-wrap: wrap; }
 
 /* Photographic hero */
 .hero { position: relative; isolation: isolate; color: #fff; background: #06142c; }
-.hero-photo { position: absolute; inset: 0; z-index: -2; display: block; }
+.hero-photos { position: absolute; inset: 0; z-index: -2; }
+.hero-photo { position: absolute; inset: 0; display: block; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -486,8 +487,8 @@ footer .wrap { flex-wrap: wrap; }
   .hero-photo img { object-position: 50% 42%; }
   .hero::after { background: linear-gradient(to top, #06142cf7 8%, #06142cd4 48%, #06142c8a 100%); }
 }
-@media (forced-colors: active) { .hero-photo, .hero::after { display: none; } }
-@media print { .hero-photo, .hero::after { display: none !important; } .hero-credit { display: none !important; } }
+@media (forced-colors: active) { .hero-photos, .hero::after { display: none; } }
+@media print { .hero-photos, .hero::after { display: none !important; } .hero-credit { display: none !important; } }
 
 /* Welcome wall */
 .visually-hidden {
@@ -1037,6 +1038,15 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 @media (min-width: 62rem) { .atlas-wrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
 @media (prefers-reduced-motion: reduce) { .atlas-halo, .atlas-list a { transition: none; } }
 @media print { .atlas { display: none !important; } }
+
+/* The hero breathes through three photographs */
+.js .hero-photo { opacity: 0; transition: opacity 1.8s ease-in-out; }
+.js .hero-photo[data-hero-on] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-photo { transition: none; }
+  .js .hero-photo[data-hero-frame] { display: none; }
+  .js .hero-photo:first-child { opacity: 1; }
+}
 </style>
 </head>
 <body>
@@ -1057,10 +1067,18 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 </header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="welcome">
-    <picture class="hero-photo">
-      <source media="(max-width: 43rem)" srcset="assets/people/congregation-flags-small.webp 900w" sizes="100vw" width="900" height="506">
-      <img src="assets/people/congregation-flags.webp" srcset="assets/people/congregation-flags-small.webp 900w, assets/people/congregation-flags.webp 1800w" sizes="100vw" width="1800" height="1012" fetchpriority="high" decoding="async" alt="The Faith Assembly International congregation gathered for worship beneath the flags of the nations">
-    </picture>
+    <div class="hero-photos" data-hero-photos>
+      <picture class="hero-photo" data-hero-on>
+        <source media="(max-width: 43rem)" srcset="assets/people/congregation-flags-small.webp 900w" sizes="100vw" width="900" height="506">
+        <img src="assets/people/congregation-flags.webp" srcset="assets/people/congregation-flags-small.webp 900w, assets/people/congregation-flags.webp 1800w" sizes="100vw" width="1800" height="1012" fetchpriority="high" decoding="async" alt="The Faith Assembly International congregation gathered for worship beneath the flags of the nations">
+      </picture>
+      <picture class="hero-photo" data-hero-frame hidden>
+        <img src="assets/people/hero-crowd.webp" srcset="assets/people/hero-crowd-small.webp 900w, assets/people/hero-crowd.webp 1800w" sizes="100vw" width="1800" height="1013" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="hero-photo" data-hero-frame hidden>
+        <img src="assets/people/hero-hall.webp" srcset="assets/people/hero-hall-small.webp 900w, assets/people/hero-hall.webp 1800w" sizes="100vw" width="1800" height="1013" loading="lazy" decoding="async" alt="">
+      </picture>
+    </div>
     <div class="wrap">
       <p class="kicker">Five Rivers · Brazil · Arena · Trinidad</p>
       <h1 id="welcome">Fellowship with us</h1>
@@ -1916,6 +1934,41 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
       link.addEventListener('pointerleave', () => mark(key, false));
       link.addEventListener('focus', () => mark(key, true));
       link.addEventListener('blur', () => mark(key, false));
+    }
+  }
+}
+
+// Let the hero move slowly through the room
+{
+  const stack = document.querySelector('[data-hero-photos]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (stack && !calm.matches) {
+    const frames = [...stack.querySelectorAll('.hero-photo')];
+    for (const frame of frames) frame.hidden = false;
+    if (frames.length > 1) {
+      let index = 0, timer = 0, visible = true, onScreen = true;
+      const step = () => {
+        frames[index].removeAttribute('data-hero-on');
+        index = (index + 1) % frames.length;
+        frames[index].setAttribute('data-hero-on', '');
+      };
+      const tick = () => {
+        stop();
+        if (visible && onScreen) timer = setInterval(step, 7000);
+      };
+      const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
+      document.addEventListener('visibilitychange', () => { visible = !document.hidden; tick(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          onScreen = entries.some(entry => entry.isIntersecting);
+          tick();
+        }, { threshold: 0.05 }).observe(stack);
+      }
+      calm.addEventListener('change', event => {
+        if (event.matches) { stop(); for (const f of frames) f.removeAttribute('data-hero-on'); frames[0].setAttribute('data-hero-on', ''); }
+        else tick();
+      });
+      tick();
     }
   }
 }
