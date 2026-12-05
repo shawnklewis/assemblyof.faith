@@ -8,6 +8,7 @@
   <link rel="icon" href="/assets/faith-assembly-logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="/visit-guide.css">
   <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/gallery-nav.css">
   <title>Church life in photos | Faith Assembly International</title>
   <link rel="stylesheet" href="/appearance.css">
   <script src="/appearance.js"></script>
@@ -36,6 +37,11 @@
       <form method="dialog"><button type="submit" autofocus>Close photo</button></form>
       <h2 id="lightbox-title">Photo</h2>
       <img alt="" width="1440" height="958">
+      <div class="lightbox-steps" aria-label="Browse photos">
+        <button type="button" data-photo-back>Previous photo</button>
+        <span data-photo-count role="status"></span>
+        <button type="button" data-photo-next>Next photo</button>
+      </div>
     </dialog>
     <a href="/#visit">Find a place to fellowship</a>
   </main>
