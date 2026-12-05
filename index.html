@@ -404,6 +404,10 @@ footer .wrap { flex-wrap: wrap; }
 #featured-sermon { scroll-margin-block-start: 1.5rem; }
 .weekly-calendar { display: inline-flex; min-height: 2.75rem; align-items: center; }
 @media print { .weekly-calendar { display: none; } }
+.calendar-picker:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; font-weight: 650; }
+.calendar-picker select { min-height: 2.75rem; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .3rem; padding-inline: .35rem; font: inherit; }
+.calendar-picker select:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+@media print { .calendar-picker:not([hidden]) { display: none; } }
 </style>
 </head>
 <body>
@@ -469,7 +473,8 @@ footer .wrap { flex-wrap: wrap; }
           <div data-weekday="3"><dt>Wednesday</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
         </dl>
         <p class="next-service" hidden data-next-service></p>
-        <button class="text-button" type="button" hidden data-calendar-service aria-describedby="calendar-date">Save next service to calendar</button>
+        <label class="calendar-picker" hidden>Calendar date<select data-calendar-day><option value="all">Next service</option><option value="0">Next Sunday</option><option value="3">Next Wednesday</option></select></label>
+        <button class="text-button" type="button" hidden data-calendar-service aria-describedby="calendar-date">Save service to calendar</button>
         <small class="calendar-date" id="calendar-date" data-calendar-date hidden></small>
         <a class="weekly-calendar" href="/five-rivers-weekly.ics" download>Save both weekly services</a>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
@@ -643,8 +648,10 @@ if (navigator.clipboard?.writeText) {
     });
   }
 }
+const calendarDay = document.querySelector('[data-calendar-day]');
+const selectedWeekday = () => calendarDay.value === 'all' ? null : Number(calendarDay.value);
 const scheduleNote = document.querySelector('[data-next-service]');
-function findNextRegularService(includeCurrent = false) {
+function findNextRegularService(includeCurrent = false, weekday = null) {
   const now = new Date();
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Port_of_Spain', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -657,7 +664,7 @@ function findNextRegularService(includeCurrent = false) {
     const duration = (endHour - hour) * 60 + endMinute - minute;
     return { weekday: Number(row.dataset.weekday), hour, minute, duration };
   });
-  return times.map(time => {
+  return times.filter(time => weekday === null || time.weekday === weekday).map(time => {
     const date = new Date(clock);
     date.setUTCDate(date.getUTCDate() + (time.weekday - date.getUTCDay() + 7) % 7);
     date.setUTCHours(time.hour, time.minute, 0, 0);
@@ -672,7 +679,7 @@ const serviceTime = new Intl.DateTimeFormat('en-TT', { hour: 'numeric', minute: 
 function refreshSchedule() {
   const { date, duration, current } = findNextRegularService(true);
   const end = new Date(date.getTime() + duration * 60000);
-  const upcoming = findNextRegularService();
+  const upcoming = findNextRegularService(false, selectedWeekday());
   document.querySelector('[data-calendar-date]').textContent = serviceDay.format(upcoming.date) + ' at ' + serviceTime.format(upcoming.date);
   scheduleNote.textContent = current
     ? 'Regular service scheduled now, until ' + serviceTime.format(end)
@@ -687,11 +694,13 @@ document.addEventListener('visibilitychange', () => {
 const calendarButton = document.querySelector('[data-calendar-service]');
 if ('download' in document.createElement('a') && typeof URL.createObjectURL === 'function') {
   calendarButton.hidden = false;
+  calendarDay.parentElement.hidden = false;
+  calendarDay.addEventListener('change', refreshSchedule);
   document.querySelector('[data-calendar-date]').hidden = false;
   calendarButton.addEventListener('click', () => {
     const stamp = value => value.toISOString().replace(/[-:]|\.\d{3}/g, '');
     const local = value => stamp(value).slice(0, -1);
-    const { date, duration } = findNextRegularService();
+    const { date, duration } = findNextRegularService(false, selectedWeekday());
     const end = new Date(date.getTime() + duration * 60000);
     const lines = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Faith Assembly International//Visit//EN',
