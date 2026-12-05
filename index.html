@@ -150,6 +150,16 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
   header .wrap { gap: .4rem; padding-block: .7rem; }
   header nav { column-gap: 1rem; }
 }
+@media print {
+  :root, body, .hero, .story { color: #171717; background: #fff; }
+  nav, .skip, .window, .hero-actions, footer, button { display: none !important; }
+  .wrap { width: 100%; }
+  .hero .wrap, .visit .wrap { display: block; padding-block: .25rem; }
+  .section { padding-block: 1rem; }
+  h1, h2 { font-size: 22pt; max-width: none; }
+  .details { box-shadow: none; margin-top: .75rem; break-inside: avoid; }
+  a, .hero .kicker, .section .kicker { color: inherit; }
+}
 </style>
 </head>
 <body>
