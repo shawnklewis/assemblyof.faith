@@ -266,6 +266,12 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 .service-schedule dt { font-weight: 700; }
 .service-schedule dd { margin: 0; }
 .details .schedule-source { margin: .3rem 0 .75rem; font-size: .86rem; }
+.location-jumps { margin-block: 1rem .55rem; gap: .5rem; }
+.location-jumps a { background: var(--card); border: 1px solid var(--line); border-radius: .4rem; padding-inline: .8rem; }
+.location-jumps a:hover { border-color: currentColor; }
+.details { scroll-margin-block-start: 1.5rem; }
+.details:target { outline: 2px solid currentColor; outline-offset: .2rem; }
+@media print { .location-jumps { display: none; } }
 </style>
 </head>
 <body>
@@ -308,6 +314,11 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         <p class="kicker">Our locations</p>
         <h2 id="visit-title">Find a place to fellowship</h2>
         <p>Find directions to Five Rivers, Brazil, and Arena below. For other locations or current gathering times, get in touch with the church.</p>
+        <nav class="location-jumps" aria-label="Jump to a location">
+          <a href="#five-rivers">Five Rivers</a>
+          <a href="#brazil">Brazil</a>
+          <a href="#arena">Arena</a>
+        </nav>
         <p>Planning when to come? <a href="mailto:care@assemblyof.faith?subject=Service%20times">Ask about current service times</a>.</p>
         <p>Have an accessibility question? <a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about access before you come</a>.</p>
       </div>
