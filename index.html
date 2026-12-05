@@ -690,6 +690,26 @@ footer .wrap { flex-wrap: wrap; }
 }
 @media (max-width: 24rem) { .js .site-header nav { grid-template-columns: 1fr; } }
 @media print { .nav-toggle { display: none !important; } }
+
+/* Phone hero: let the photograph breathe */
+@media (max-width: 43rem) {
+  .hero { display: flex; align-items: flex-end; min-height: 85svh; }
+  .hero .wrap { padding-block: 1.5rem 2rem; }
+  .hero::after {
+    background:
+      linear-gradient(to top, #06142cfa 0%, #06142ce0 26%, #06142c6b 58%, #06142c2e 100%);
+  }
+  .hero-photo img { object-position: 50% 38%; }
+  .hero h1 { font-size: clamp(2.9rem, 13vw, 4rem); max-width: 9ch; }
+  .hero p:not(.kicker) { margin-block: 1rem 1.3rem; font-size: 1.05rem; }
+  .hero .kicker { font-size: .68rem; letter-spacing: .14em; }
+  .hero-actions { gap: .6rem 1.1rem; }
+  .hero-actions .button { padding: .8rem 1.35rem; }
+  .hero-credit { margin-block-start: 1.4rem !important; }
+}
+@media (max-width: 43rem) and (max-height: 38rem) {
+  .hero { min-height: 0; }
+}
 </style>
 </head>
 <body>
