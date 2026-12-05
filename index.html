@@ -290,6 +290,13 @@ footer .wrap { flex-wrap: wrap; }
 .fellowship-tile { display: block; min-height: 0; min-width: 0; border-radius: .5rem; }
 .fellowship-tile:hover { outline: 2px solid var(--ice); outline-offset: -2px; }
 .fellowship-tile:focus-visible { position: relative; z-index: 1; }
+/* Tablet hero layout */
+@media (min-width: 43.01rem) and (max-width: 55rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { max-width: 18ch; }
+  .hero p:not(.kicker) { max-width: 54ch; }
+  .fellowship-mosaic { aspect-ratio: 2 / 1; }
+}
 </style>
 </head>
 <body>
