@@ -383,6 +383,8 @@ footer .wrap { flex-wrap: wrap; }
 .location-jumps .location-town { color: var(--muted); font-size: .82rem; font-weight: 500; }
 .first-visit-destinations { display: flex; flex-wrap: wrap; column-gap: 1.2rem; row-gap: .25rem; list-style: none; padding: .22rem 0 0; }
 .first-visit-destinations a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; }
+.calendar-date:not([hidden]) { display: block; margin-block: -.2rem .4rem; color: var(--muted); }
+@media print { .calendar-date { display: none !important; } }
 </style>
 </head>
 <body>
@@ -447,7 +449,8 @@ footer .wrap { flex-wrap: wrap; }
           <div data-weekday="3"><dt>Wednesday</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
         </dl>
         <p class="next-service" hidden data-next-service></p>
-        <button class="text-button" type="button" hidden data-calendar-service>Save next service to calendar</button>
+        <button class="text-button" type="button" hidden data-calendar-service aria-describedby="calendar-date">Save next service to calendar</button>
+        <small class="calendar-date" id="calendar-date" data-calendar-date hidden></small>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
@@ -635,6 +638,8 @@ const serviceTime = new Intl.DateTimeFormat('en-TT', { hour: 'numeric', minute: 
 function refreshSchedule() {
   const { date, duration, current } = findNextRegularService(true);
   const end = new Date(date.getTime() + duration * 60000);
+  const upcoming = findNextRegularService();
+  document.querySelector('[data-calendar-date]').textContent = serviceDay.format(upcoming.date) + ' at ' + serviceTime.format(upcoming.date);
   scheduleNote.textContent = current
     ? 'Regular service scheduled now, until ' + serviceTime.format(end)
     : 'Next regular service: ' + serviceDay.format(date) + ' at ' + serviceTime.format(date);
@@ -648,6 +653,7 @@ document.addEventListener('visibilitychange', () => {
 const calendarButton = document.querySelector('[data-calendar-service]');
 if ('download' in document.createElement('a') && typeof URL.createObjectURL === 'function') {
   calendarButton.hidden = false;
+  document.querySelector('[data-calendar-date]').hidden = false;
   calendarButton.addEventListener('click', () => {
     const stamp = value => value.toISOString().replace(/[-:]|\.\d{3}/g, '');
     const local = value => stamp(value).slice(0, -1);
