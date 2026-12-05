@@ -947,3 +947,31 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .prayer-figure figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted, #5a6676); }
 @media (min-width: 60rem) { .prayer-wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
 @media print { .prayer { display: none !important; } }
+
+/* The small screen gets the same care as the large one */
+@media (max-width: 46rem) {
+  /* A live band must not eat a sixth of a phone screen */
+  .livenow-inner { padding-block: .55rem; gap: .45rem .9rem; }
+  .livenow-text { gap: .1rem .55rem; }
+  .livenow-text strong { font-size: .98rem; }
+  .livenow-text span:not(.livenow-pip) { font-size: .88rem; }
+  .livenow .button { padding: .45rem .8rem; font-size: .92rem; }
+  .livenow-go { display: none; }
+
+  /* Map type is set in SVG units, so it needs enlarging as the map shrinks */
+  .atlas-label { font-size: 44px; }
+  .atlas-sub { font-size: 31px; }
+  .atlas-town { font-size: 31px; }
+  .atlas-town-dot { r: 7; }
+  .atlas-dot { r: 16; }
+  .atlas-halo { r: 40; }
+
+  /* Two columns of faces read better than six tiny ones */
+  .household-wall { grid-template-columns: repeat(2, 1fr); }
+  .household-intro p:last-child { max-width: none; }
+
+  /* Give the invitation room to breathe */
+  .invite-words { margin-block: 1.2rem; }
+  .invite-actions { gap: .7rem .9rem; }
+  .invite-actions .button { flex: 1 1 auto; text-align: center; }
+}

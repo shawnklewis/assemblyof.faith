@@ -98,3 +98,11 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .guide-faces { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 1.1rem 0 0; padding: 0; }
 .guide-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
 @media print { .guide-faces { display: none; } .guide-map-card { break-inside: avoid; } }
+
+@media (max-width: 46rem) {
+  .guide-pin-label { font-size: 36px; }
+  .guide-pin.is-here .guide-pin-label { font-size: 44px; }
+  .guide-pin-sub, .guide-town { font-size: 30px; }
+  .guide-faces { grid-template-columns: repeat(2, 1fr); }
+  .es-faces { grid-template-columns: repeat(2, 1fr); }
+}
