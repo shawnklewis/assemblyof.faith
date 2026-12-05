@@ -136,6 +136,22 @@ h3 { font-size: 1.65rem; }
 .section p { color: var(--muted); max-width: 58ch; }
 .section .kicker { color: #245893; }
 .story { background: #e6eefc; }
+.story-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  max-width: 52rem;
+  margin-block-start: 2rem;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.story-feature img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.story-feature div { padding: clamp(1rem, 4vw, 1.75rem); }
+.story-feature p { margin: .5rem 0; }
+.story-feature a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 700; }
+@media (max-width: 43rem) { .story-feature { grid-template-columns: minmax(0, 1fr); } }
 .values { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 2rem 0 0; gap: 1rem; }
 .values li { border-block-start: 2px solid #7298ce; padding: .9rem; background: var(--card); border-radius: 0 0 .45rem .45rem; font: 1.3rem/1.25 Georgia, serif; }
 footer { border-top: 1px solid var(--line); }
@@ -313,6 +329,14 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         <li>The Word</li>
         <li>World mission</li>
       </ul>
+      <article class="story-feature" aria-labelledby="baptism-title">
+        <img src="assets/faith-assembly-baptisms.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Faith Assembly members and their families pose together at the October baptisms">
+        <div>
+          <h3 id="baptism-title">Baptisms in October 2026</h3>
+          <p>Thirty-four people were baptized in October. Hear their stories in the church’s reel.</p>
+          <a href="https://www.instagram.com/reel/DgbAM5ATQOu/">Watch the baptism reel on Instagram</a>
+        </div>
+      </article>
       <div class="story-invitation"><p>We’d love to fellowship with you.</p><a class="button" href="#visit">Find a location</a></div>
     </div>
   </section>
