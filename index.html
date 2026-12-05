@@ -284,6 +284,9 @@ footer .wrap { flex-wrap: wrap; }
 .visit-faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
 .visit-faq details > p { margin: 0 0 1rem 1.15rem; }
 .details .schedule-zone { margin: .4rem 0 0; font-size: .86rem; }
+.location-share { margin-block: -.55rem .7rem; }
+.location-share [role="status"] { display: block; font-size: .9rem; }
+@media print { .location-share { display: none; } }
 </style>
 </head>
 <body>
@@ -347,6 +350,7 @@ footer .wrap { flex-wrap: wrap; }
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source"><a href="https://www.instagram.com/faithassemblyintl/">Check Instagram for schedule updates</a></p>
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="five-rivers" aria-label="Copy the Five Rivers address">Copy address</button><span role="status"></span></div>
+        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="five-rivers" aria-label="Share location for Five Rivers">Share location</button><span role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago" aria-label="Get directions on Google Maps for Five Rivers">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad" aria-label="Find us in Waze for Five Rivers">Find us in Waze</a>
       </div>
@@ -355,6 +359,7 @@ footer .wrap { flex-wrap: wrap; }
         <h3>Brazil</h3>
         <address class="street-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="brazil" aria-label="Copy the Brazil address">Copy address</button><span role="status"></span></div>
+        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="brazil" aria-label="Share location for Brazil">Share location</button><span role="status"></span></div>
         <a class="button map-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451" aria-label="Get directions in Waze for Brazil">Get directions in Waze</a>
         <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Brazil%20location">Ask about gatherings in Brazil</a>.</p>
       </div>
@@ -363,6 +368,7 @@ footer .wrap { flex-wrap: wrap; }
         <h3>Arena</h3>
         <address class="street-address">283 Arena Road<br>Freeport, Trinidad and Tobago</address>
         <div class="address-tools" hidden><button class="text-button" type="button" data-copy-address="arena" aria-label="Copy the Arena address">Copy address</button><span role="status"></span></div>
+        <div class="location-share" hidden><button class="text-button" type="button" data-share-location="arena" aria-label="Share location for Arena">Share location</button><span role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0" aria-label="Get directions on Google Maps for Arena">Get directions on Google Maps</a>
         <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Arena%20location">Ask about gatherings in Arena</a>.</p>
       </div>
@@ -456,6 +462,28 @@ if (navigator.clipboard?.writeText) {
 const printVisit = document.querySelector('[data-print-visit]');
 printVisit.hidden = false;
 printVisit.addEventListener('click', () => window.print());
+if (navigator.share || navigator.clipboard?.writeText) {
+  for (const button of document.querySelectorAll('[data-share-location]')) {
+    const location = document.getElementById(button.dataset.shareLocation);
+    const title = 'Faith Assembly International · ' + location.querySelector('h3').textContent;
+    const url = new URL('#' + location.id, document.querySelector('link[rel="canonical"]').href).href;
+    const status = button.nextElementSibling;
+    button.parentElement.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Location link copied.';
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') status.textContent = 'Open the location from the locations list and copy the page link.';
+      }
+    });
+  }
+}
 const shareSite = document.getElementById('share-site');
 if (navigator.share || navigator.clipboard?.writeText) {
   const feedback = document.getElementById('share-status');
