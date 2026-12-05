@@ -48,6 +48,17 @@
         "addressLocality": "Brazil",
         "addressCountry": "TT"
       }
+    },
+    {
+      "@type": "Church",
+      "name": "Faith Assemblies International Arena",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "283 Arena Road",
+        "addressLocality": "Freeport",
+        "addressCountry": "TT"
+      },
+      "hasMap": "https://www.google.com/maps?cid=17347231318341399659"
     }
   ]
 }
@@ -116,6 +127,9 @@ h3 { font-size: 1.65rem; }
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem 3rem; }
 .visit-intro { grid-column: 1 / -1; }
+@media screen and (min-width: 68rem) {
+  .visit .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
 .visit p, .story p { margin-bottom: 0; }
 .details { margin: 0; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid #3679cf; }
 .details p { margin: .65rem 0 1rem; }
@@ -254,7 +268,7 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
       <div class="visit-intro">
         <p class="kicker">Our locations</p>
         <h2 id="visit-title">Find a place to fellowship</h2>
-        <p>Find directions to Five Rivers and Brazil below. For other locations or current gathering times, get in touch with the church.</p>
+        <p>Find directions to Five Rivers, Brazil, and Arena below. For other locations or current gathering times, get in touch with the church.</p>
         <p>Planning when to come? <a href="mailto:care@assemblyof.faith?subject=Service%20times">Ask about current service times</a>.</p>
         <p>Have an accessibility question? <a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about access before you come</a>.</p>
       </div>
@@ -273,6 +287,13 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         <address class="street-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
         <a class="button map-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451">Get directions in Waze</a>
         <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Brazil%20location">Ask about gatherings in Brazil</a>.</p>
+      </div>
+      <div class="details" id="arena">
+        <p class="kicker details-label">Freeport, Trinidad</p>
+        <h3>Arena</h3>
+        <address class="street-address">283 Arena Road<br>Freeport, Trinidad and Tobago</address>
+        <a class="button map-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0" aria-label="Get directions to Arena on Google Maps">Get directions on Google Maps</a>
+        <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Arena%20location">Ask about gatherings in Arena</a>.</p>
       </div>
     </div>
   </section>
