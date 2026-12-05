@@ -3,47 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#19342d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%2319342d%27/%3E%3Cpath d=%27M32 12v40M17 27h30%27 stroke=%27%23f6c67d%27 stroke-width=%276%27/%3E%3C/svg%3E">
-<title>Faith Assembly International | Arouca, Trinidad</title>
-<meta name="description" content="Faith Assembly International is a church family at Five Rivers Junction, Arouca, Trinidad and Tobago. Find directions and learn about our church.">
+<meta name="theme-color" content="#12356d">
+<title>Faith Assembly International | Fellowship with Us</title>
+<meta name="description" content="Fellowship with Faith Assembly International, a church family across multiple locations. Explore our locations in Trinidad and get in touch before you visit.">
 <link rel="canonical" href="https://assemblyof.faith/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Faith Assembly International | Arouca, Trinidad">
-<meta property="og:description" content="Visiting Faith Assembly International? Find directions to Five Rivers Junction in Arouca and contact the church before your visit.">
+<meta property="og:title" content="Faith Assembly International | Fellowship with Us">
+<meta property="og:description" content="One church family across multiple locations. Find a place to fellowship with Faith Assembly International.">
 <meta property="og:site_name" content="Faith Assembly International">
 <meta property="og:locale" content="en_TT">
 <meta property="og:url" content="https://assemblyof.faith/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["Church", "Organization"],
+  "@type": "Organization",
   "@id": "https://assemblyof.faith/#church",
   "name": "Faith Assembly International",
   "url": "https://assemblyof.faith/",
   "email": "care@assemblyof.faith",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Five Rivers Junction, Eastern Main Road",
-    "addressLocality": "Arouca",
-    "addressCountry": "TT"
-  }
+  "location": [
+    {
+      "@type": "Church",
+      "name": "Faith Assembly International, Five Rivers",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Five Rivers Junction, Eastern Main Road",
+        "addressLocality": "Arouca",
+        "addressCountry": "TT"
+      }
+    },
+    {
+      "@type": "Church",
+      "name": "Faith Assembly International, Brazil",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Talparo Main Road",
+        "addressLocality": "Brazil",
+        "addressCountry": "TT"
+      }
+    }
+  ]
 }
 </script>
 <style>
 :root {
   color-scheme: light;
-  --paper: #fcf7ee;
-  --forest: #19342d;
-  --gold: #f6c67d;
-  --muted: #45564b;
-  --line: #d9ccba;
+  --paper: #f4f7ff;
+  --ink: #14284b;
+  --blue: #12356d;
+  --ice: #c6e3ff;
+  --muted: #3e5475;
+  --line: #c8d7ef;
+  --card: #fff;
   font: 100%/1.6 system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--forest); }
+body { margin: 0; background: var(--paper); color: var(--ink); }
 a { color: inherit; text-underline-offset: .24em; }
-a:focus-visible { outline: 3px solid #a9571d; outline-offset: 5px; }
+a:focus-visible { outline: 3px solid #1b58b0; outline-offset: 5px; }
 .skip {
   position: absolute;
   top: .5rem;
@@ -64,10 +81,9 @@ header .wrap, footer .wrap {
 }
 .brand { display: inline-flex; align-items: center; gap: .8rem; font-weight: 750; text-decoration: none; line-height: 1.2; }
 .brand small { display: block; margin-top: .2rem; font-weight: 550; }
-.mark { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--forest); color: var(--gold); border-radius: 50%; font-size: 1.5rem; }
 nav { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; }
 nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .2rem; font-size: .95rem; font-weight: 700; }
-.hero { color: var(--paper); background: var(--forest); overflow: hidden; }
+.hero { color: #f4f7ff; background: var(--blue); overflow: hidden; }
 .hero .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -76,64 +92,41 @@ nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-
   padding-block: clamp(3rem, 8vw, 7rem);
 }
 .kicker { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 .8rem; }
-.hero .kicker { color: var(--gold); }
+.hero .kicker { color: var(--ice); }
 h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; margin: 0; }
 h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .99; letter-spacing: -.055em; max-width: 10ch; }
 h2 { font-size: clamp(2.15rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em; }
 h3 { font-size: 1.65rem; }
 .hero p:not(.kicker) { max-width: 36ch; margin: 1.4rem 0 1.65rem; font-size: 1.12rem; }
-.button { display: inline-block; background: var(--gold); color: var(--forest); border-radius: .2rem; padding: .72rem 1.15rem; font-weight: 800; text-decoration: none; }
-.button:hover { background: #ffe0a9; text-decoration: underline; }
-.button:active { background: #ecb96e; }
-.window {
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  margin: 0 auto;
-  width: min(100%, 23rem);
-  aspect-ratio: 4/5;
-  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
-  border: 1px solid #e2b574;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 34%, #f3cf8a, #b77449 61%, #794c3b 94%);
-}
-.window::before { content: ""; position: absolute; inset: 6%; border: 1px solid #fff5d6b3; border-radius: inherit; }
-.window::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-conic-gradient(from -8deg at 50% 40%, #472c2426 0deg 1deg, transparent 1deg 20deg),
-    repeating-linear-gradient(0deg, transparent 0 47px, #472c242b 48px 49px);
-}
-.cross {
-  width: 45%;
-  height: 62%;
-  background: #294239;
-  clip-path: polygon(44% 0, 56% 0, 56% 29%, 100% 29%, 100% 39%, 56% 39%, 56% 100%, 44% 100%, 44% 39%, 0 39%, 0 29%, 44% 29%);
-}
+.button { display: inline-block; background: #c6e3ff; color: #10294f; border-radius: .35rem; padding: .72rem 1.15rem; font-weight: 800; text-decoration: none; }
+.button:hover { background: #e0efff; text-decoration: underline; }
+.button:active { background: #a7d2ff; }
+.fellowship-media { min-width: 0; margin: 0; }
+.fellowship-media a { display: block; font-weight: 700; }
+.fellowship-media img { display: block; width: 100%; height: auto; border: 1px solid #9cc4ee; border-radius: .65rem; box-shadow: 0 22px 60px #081c4266; }
+.fellowship-media a span { display: inline-block; margin-top: .85rem; }
+.fellowship-media figcaption { margin-top: .2rem; color: var(--ice); font-size: .9rem; }
 .section { padding-block: clamp(3rem, 7vw, 6rem); }
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem 3rem; }
+.visit-intro { grid-column: 1 / -1; }
 .visit p, .story p { margin-bottom: 0; }
-.details { margin: 0; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid #a56137; }
+.details { margin: 0; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid #3679cf; }
 .details p { margin: .65rem 0 1rem; }
 .section p { color: var(--muted); max-width: 58ch; }
-.section .kicker { color: #83502f; }
-.story { background: #f2e7d5; }
+.section .kicker { color: #245893; }
+.story { background: #e6eefc; }
 .values { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 2rem 0 0; gap: 1rem; }
-.values li { border-block-start: 2px solid #a67d5c; padding: .9rem; background: var(--card); border-radius: 0 0 .45rem .45rem; font: 1.3rem/1.25 Georgia, serif; }
+.values li { border-block-start: 2px solid #7298ce; padding: .9rem; background: var(--card); border-radius: 0 0 .45rem .45rem; font: 1.3rem/1.25 Georgia, serif; }
 footer { border-top: 1px solid var(--line); }
 footer p { margin: 0; }
 @media (max-width: 43rem) {
   header .wrap, footer .wrap { align-items: flex-start; flex-direction: column; }
   .hero .wrap, .visit .wrap { grid-template-columns: 1fr; }
-  .window { width: min(56%, 12rem); }
   .values { grid-template-columns: repeat(2, 1fr); }
 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem; }
 .hero-directions { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
-.hero a:focus-visible { outline-color: var(--paper); }
+.hero a:focus-visible { outline-color: #f4f7ff; }
 @media (max-width: 43rem) {
   h1 { font-size: clamp(2.55rem, 10vw, 3.45rem); max-width: 14ch; }
 }
@@ -142,11 +135,9 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 #visitor-contact a { overflow-wrap: anywhere; }
 .details .details-label { margin: 0 0 .5rem; }
 .details h3 { line-height: 1.2; }
-:root { --card: #fffdf8; }
-.details { background: var(--card); border-radius: .65rem; box-shadow: 0 12px 28px #19342d0e; }
+.details { background: var(--card); border-radius: .65rem; box-shadow: 0 12px 28px #12356d12; }
 @media (forced-colors: active) {
-  .button, .mark { border: 1px solid ButtonText; }
-  .window { display: none; }
+  .button { border: 1px solid ButtonText; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
   .hero a:focus-visible { outline-color: Highlight; }
 }
@@ -156,7 +147,7 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 }
 @media print {
   :root, body, .hero, .story { color: #171717; background: #fff; }
-  nav, .skip, .window, .hero-actions, footer, button { display: none !important; }
+  nav, .skip, .fellowship-media, .hero-actions, footer, button { display: none !important; }
   .wrap { width: 100%; }
   .hero .wrap, .visit .wrap { display: block; padding-block: .25rem; }
   .section { padding-block: 1rem; }
@@ -164,26 +155,22 @@ section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
   .details { box-shadow: none; margin-top: .75rem; break-inside: avoid; }
   a, .hero .kicker, .section .kicker { color: inherit; }
 }
-.story-timeline { list-style: none; padding: 0 0 0 1rem; margin: 1.75rem 0 2rem; border-inline-start: 2px solid #a67d5c; }
+.story-timeline { list-style: none; padding: 0 0 0 1rem; margin: 1.75rem 0 2rem; border-inline-start: 2px solid #7298ce; }
 .story-timeline li { display: grid; grid-template-columns: minmax(4rem, 8rem) minmax(0, 1fr); gap: .75rem; padding-block: .5rem; max-width: 55ch; }
 .story-timeline span { color: var(--muted); }
 #values-title + .values { margin-top: .85rem; }
 .hero h1 { text-wrap: balance; }
 .hero p:not(.kicker), .section p { text-wrap: pretty; }
-.hero { background-image: radial-gradient(ellipse at 83% 18%, #355247 0%, transparent 50%), linear-gradient(130deg, #152d27, var(--forest) 55%, #203d33); }
-.window { box-shadow: 0 0 0 .55rem #f6c67d12, 0 0 0 .62rem #f6c67d42, 0 22px 65px #09161066; }
+.hero { background-image: radial-gradient(ellipse at 83% 18%, #2b5da3 0%, transparent 58%), linear-gradient(130deg, #0c244e, var(--blue) 70%); }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --paper: #1a2823; --forest: #f4efe4; --muted: #d4dbd4; --line: #506057; --card: #24352e; }
-  .hero { background-color: #19342d; background-image: radial-gradient(ellipse at 83% 18%, #355247, transparent 50%), linear-gradient(130deg, #152d27, #19342d 55%, #203d33); color: #fcf7ee; }
-  .button { color: #19342d; }
-  .story { background: #203029; }
-  .section .kicker { color: #edbd8c; }
-  .skip { background: #24352e; }
-  .mark { background: #334b3e; }
-  a:focus-visible, .hero a:focus-visible { outline-color: var(--gold); }
+  :root { color-scheme: dark; --paper: #111f36; --ink: #edf4ff; --muted: #ceddf4; --line: #4b6183; --card: #1b2e4a; }
+  .story { background: #152641; }
+  .section .kicker { color: #b7daff; }
+  .skip { background: var(--card); }
+  a:focus-visible, .hero a:focus-visible { outline-color: var(--ice); }
 }
 @media print {
-  :root { color-scheme: light; --paper: #fff; --forest: #171717; --muted: #171717; --card: #fff; }
+  :root { color-scheme: light; --paper: #fff; --ink: #171717; --muted: #171717; --card: #fff; }
   .hero { background: #fff; color: #171717; }
   .section .kicker { color: #171717; }
 }
@@ -229,9 +216,9 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 <a class="skip" href="#main">Skip to content</a>
 <header id="top">
   <div class="wrap">
-    <a href="./" class="brand"><span class="mark" aria-hidden="true">✝</span><span>Faith Assembly<small>International</small></span></a>
+    <a href="./" class="brand"><span>Faith Assembly<small>International</small></span></a>
     <nav aria-label="Main navigation">
-      <a href="#visit">Plan a visit</a>
+      <a href="#visit">Locations</a>
       <a href="#story">Our story</a>
       <a href="#visitor-contact">Contact</a>
     </nav>
@@ -241,44 +228,57 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
   <section class="hero" aria-labelledby="welcome">
     <div class="wrap">
       <div>
-        <p class="kicker">Five Rivers · Arouca, Trinidad</p>
-        <h1 id="welcome">Worship with us in Five Rivers</h1>
-        <p>Welcome to Faith Assembly International. Whether you’re visiting for the first time or looking for a church to call home, we’d love to meet you.</p>
+        <p class="kicker">Faith Assembly International</p>
+        <h1 id="welcome">Fellowship with us</h1>
+        <p>We’re one church family across several locations. Whether you’re visiting for the first time or looking for a church to call home, there’s a place for you here.</p>
         <div class="hero-actions">
-          <a class="button" href="#visit">Plan a visit</a>
-          <a class="hero-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Get directions</a>
+          <a class="button" href="#visit">Find a location</a>
+          <a class="hero-directions" href="#visitor-contact">Get in touch</a>
         </div>
       </div>
-      <div class="window" aria-hidden="true"><span class="cross"></span></div>
+      <figure class="fellowship-media">
+        <a href="https://www.youtube.com/watch?v=-ZMwH01gWsQ">
+          <img src="https://i.ytimg.com/vi/-ZMwH01gWsQ/hqdefault.jpg" width="480" height="360" alt="People gathering at Faith Assembly International during a visit by Christafari" decoding="async" referrerpolicy="no-referrer">
+          <span>Watch the gathering on YouTube</span>
+        </a>
+        <figcaption>Faith Assembly International in Trinidad, filmed by Christafari.</figcaption>
+      </figure>
     </div>
   </section>
   <section class="section visit" id="visit" aria-labelledby="visit-title">
     <div class="wrap">
       <div class="visit-intro">
-        <p class="kicker">Plan a visit</p>
-        <h2 id="visit-title">Come worship with us</h2>
-        <p>You’ll find us at Five Rivers Junction in Arouca, on the Eastern Main Road.</p>
+        <p class="kicker">Our locations</p>
+        <h2 id="visit-title">Find a place to fellowship</h2>
+        <p>Find directions to Five Rivers and Brazil below. For other locations or current gathering times, get in touch with the church.</p>
         <p>Planning when to come? <a href="mailto:care@assemblyof.faith?subject=Service%20times">Ask about current service times</a>.</p>
         <p>Have an accessibility question? <a href="mailto:care@assemblyof.faith?subject=Accessibility%20for%20my%20visit">Ask about access before you come</a>.</p>
       </div>
-      <div class="details">
-        <p class="kicker details-label">Where to find us</p>
-        <h3>Faith Assembly International</h3>
+      <div class="details" id="five-rivers">
+        <p class="kicker details-label">Arouca, Trinidad</p>
+        <h3>Five Rivers</h3>
         <address class="street-address">Five Rivers Junction, Eastern Main Road<br>Arouca, Trinidad and Tobago</address>
         <div class="address-tools" hidden><button class="text-button" type="button" id="copy-address">Copy address</button><span id="copy-status" role="status"></span></div>
         <a class="button map-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Get directions on Google Maps</a>
         <a class="secondary-map" href="https://www.waze.com/ul?q=Faith%20Assembly%20International%2C%20Five%20Rivers%2C%20Arouca%2C%20Trinidad">Find us in Waze</a>
-        <p id="visitor-contact">Questions before you visit? Email <a href="mailto:care@assemblyof.faith">care@assemblyof.faith</a>.</p>
+        <p id="visitor-contact">Questions about any location? Email <a href="mailto:care@assemblyof.faith">care@assemblyof.faith</a>.</p>
+      </div>
+      <div class="details" id="brazil">
+        <p class="kicker details-label">Brazil, Trinidad</p>
+        <h3>Brazil</h3>
+        <address class="street-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
+        <a class="button map-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451">Get directions in Waze</a>
+        <p>Planning a visit? <a href="mailto:care@assemblyof.faith?subject=Visiting%20the%20Brazil%20location">Ask about gatherings in Brazil</a>.</p>
       </div>
     </div>
   </section>
   <section class="section story" id="story" aria-labelledby="story-title">
     <div class="wrap">
       <p class="kicker">Our story</p>
-      <h2 id="story-title">From Tacarigua to Five Rivers</h2>
+      <h2 id="story-title">From Tacarigua to a church family across locations</h2>
       <ol class="story-timeline">
         <li><strong><time datetime="1993">1993</time></strong><span>Faith Assembly International began on Crown Street in Tacarigua.</span></li>
-        <li><strong>Today</strong><span>The church makes its home at Five Rivers Junction, Arouca.</span></li>
+        <li><strong>Today</strong><span>Faith Assembly International gathers across multiple locations, including Five Rivers Junction in Arouca.</span></li>
       </ol>
       <p class="archive-link"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived Faith Assembly sermon on YouTube</a></p>
       <h3 id="values-title">What guides us</h3>
@@ -288,15 +288,15 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
         <li>The Word</li>
         <li>World mission</li>
       </ul>
-      <div class="story-invitation"><p>We’d love to meet you in Five Rivers.</p><a class="button" href="#visit">Plan your first visit</a></div>
+      <div class="story-invitation"><p>We’d love to fellowship with you.</p><a class="button" href="#visit">Find a location</a></div>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
-    <p><strong>Faith Assembly International</strong><br>Five Rivers, Arouca</p>
+    <p><strong>Faith Assembly International</strong><br>One church family across multiple locations</p>
     <nav aria-label="Footer navigation">
-      <a href="#visit">Plan a visit</a>
+      <a href="#visit">Locations</a>
       <a href="#story">Our story</a>
       <a href="#visitor-contact">Contact</a>
       <a href="#top">Back to top</a>
@@ -307,7 +307,7 @@ footer a:focus-visible, footer button:focus-visible { outline-color: currentColo
 <script>
 const copyAddress = document.getElementById('copy-address');
 if (navigator.clipboard?.writeText) {
-  const address = document.querySelector('.street-address');
+  const address = document.querySelector('#five-rivers .street-address');
   const feedback = document.getElementById('copy-status');
   copyAddress.parentElement.hidden = false;
   copyAddress.addEventListener('click', async () => {
