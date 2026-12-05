@@ -1095,6 +1095,32 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .site-header .nav-lang { font-weight: 700; }
 .site-header .nav-lang::before { content: "·"; margin-inline-end: .5rem; opacity: .5; }
 @media (max-width: 46rem) { .site-header .nav-lang::before { content: none; } }
+
+/* Ask for prayer */
+.prayer-wrap { display: grid; gap: clamp(1.6rem, 4vw, 3rem); align-items: start; }
+.prayer h2 { margin: 0 0 .7rem; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; }
+.prayer-copy > p { max-width: 54ch; }
+.prayer-form { display: grid; gap: .9rem; margin-block: 1.4rem 0; max-width: 34rem; }
+.prayer-field { display: grid; gap: .35rem; font-weight: 700; }
+.prayer-optional { font-weight: 400; color: var(--muted, #5a6676); }
+.prayer-field input, .prayer-field textarea {
+  font: inherit; font-weight: 400; padding: .65rem .7rem; border: 1px solid var(--line); border-radius: .35rem;
+  background: var(--card); color: inherit; min-height: 2.75rem;
+}
+.prayer-field textarea { resize: vertical; }
+.prayer-field input:focus-visible, .prayer-field textarea:focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 1px; }
+.prayer-check { display: flex; align-items: flex-start; gap: .55rem; max-width: 34rem; }
+.prayer-check input { margin-block-start: .25rem; width: 1.05rem; height: 1.05rem; }
+.prayer-form .button { justify-self: start; }
+#prayer-hint { margin: 0; font-size: .9rem; color: var(--muted, #5a6676); }
+.prayer-fallback { margin-block: 1.3rem 0; }
+.js .prayer-fallback { display: none; }
+.prayer-other { margin-block: 1rem 0; font-size: .95rem; }
+.prayer-figure { margin: 0; }
+.prayer-figure img { display: block; width: 100%; height: auto; border-radius: .6rem; box-shadow: 0 1rem 2.4rem #12356d1f; }
+.prayer-figure figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted, #5a6676); }
+@media (min-width: 60rem) { .prayer-wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
+@media print { .prayer { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1484,6 +1510,32 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
         <button class="text-button sermon-share" type="button" hidden data-copy-sermon>Copy link to these messages</button><small role="status" data-sermon-feedback></small>
       </div>
       <p class="watch-archive"><a href="https://www.youtube.com/watch?v=3vUF28U9Zbg">Watch an archived message from Pastor K. K. Bachew</a> · <a href="#stories-title">see the baptism stories</a></p>
+    </div>
+  </section>
+  <section class="section prayer" id="prayer" tabindex="-1" aria-labelledby="prayer-title">
+    <div class="wrap prayer-wrap">
+      <div class="prayer-copy">
+        <p class="kicker">Ask for prayer</p>
+        <h2 id="prayer-title">You can ask before you ever come</h2>
+        <p>You do not have to attend anything, join anything or explain yourself. If something is weighing on you — an illness, a job, a child, a decision — send it, and this church will pray for it.</p>
+        <form class="prayer-form" hidden data-prayer-form aria-describedby="prayer-hint">
+          <label class="prayer-field">Your name <span class="prayer-optional">(optional)</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Leave blank to stay anonymous">
+          </label>
+          <label class="prayer-field">What would you like us to pray about?
+            <textarea name="request" rows="4" required placeholder="A sentence is enough."></textarea>
+          </label>
+          <label class="prayer-check"><input type="checkbox" name="private" value="yes"> Please keep this between me and the pastoral team</label>
+          <button class="button" type="submit">Open the email draft</button>
+          <p id="prayer-hint">Your own email app opens with the words already in it. Nothing leaves this page until you press send.</p>
+        </form>
+        <p class="prayer-fallback"><a class="button" href="mailto:care@assemblyof.faith?subject=Prayer%20request">Email a prayer request</a></p>
+        <p class="prayer-other">Rather speak to someone? <a href="tel:+18687032484">Call (868)&nbsp;703-2484</a> or <a href="https://www.facebook.com/messages/t/faithassemblyintl/">send a message on Facebook</a>.</p>
+      </div>
+      <figure class="prayer-figure">
+        <img src="assets/people/prayer-room.webp" srcset="assets/people/prayer-room-small.webp 550w, assets/people/prayer-room.webp 1100w" sizes="(max-width: 60rem) 92vw, 26rem" width="1100" height="1375" loading="lazy" decoding="async" alt="The hall full of people at a Faith Assembly gathering">
+        <figcaption>Whatever you send, it is carried by a room this size.</figcaption>
+      </figure>
     </div>
   </section>
   <section class="invite" id="invite" aria-labelledby="invite-title">
@@ -2075,6 +2127,29 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
       });
       tick();
     }
+  }
+}
+
+// Ask for prayer: the words go to the sender's own email app
+{
+  const prayer = document.querySelector('[data-prayer-form]');
+  if (prayer) {
+    prayer.hidden = false;
+    prayer.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(prayer);
+      const request = (data.get('request') || '').toString().trim();
+      if (!request) return;
+      const name = (data.get('name') || '').toString().trim();
+      const confidential = data.get('private') === 'yes';
+      const subject = confidential ? 'Prayer request (confidential)' : 'Prayer request';
+      const lines = ['Please pray about this:', '', request, ''];
+      if (confidential) lines.push('Please keep this between me and the pastoral team.', '');
+      const br = String.fromCharCode(10);
+      lines.push(name ? 'Thank you,' + br + name : 'Thank you.');
+      window.location.href = 'mailto:care@assemblyof.faith?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join(br));
+    });
   }
 }
 </script>
