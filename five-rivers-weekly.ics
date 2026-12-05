@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Faith Assembly International//Weekly services//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/Port_of_Spain
+BEGIN:STANDARD
+DTSTART:19120101T000000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0400
+TZNAME:AST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:weekly-sunday@assemblyof.faith
+DTSTAMP:20261205T180000Z
+DTSTART;TZID=America/Port_of_Spain:20261206T083000
+DTEND;TZID=America/Port_of_Spain:20261206T103000
+RRULE:FREQ=WEEKLY
+SUMMARY:Faith Assembly International - Five Rivers service
+LOCATION:Corner Range Road and Eastern Main Road\, Arouca
+DESCRIPTION:Regular service. Check the church for schedule changes.
+URL:https://assemblyof.faith/#five-rivers-schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:weekly-wednesday@assemblyof.faith
+DTSTAMP:20261205T180000Z
+DTSTART;TZID=America/Port_of_Spain:20261209T190000
+DTEND;TZID=America/Port_of_Spain:20261209T203000
+RRULE:FREQ=WEEKLY
+SUMMARY:Faith Assembly International - Five Rivers service
+LOCATION:Corner Range Road and Eastern Main Road\, Arouca
+DESCRIPTION:Regular service. Check the church for schedule changes.
+URL:https://assemblyof.faith/#five-rivers-schedule
+END:VEVENT
+END:VCALENDAR

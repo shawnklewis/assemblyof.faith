@@ -402,6 +402,8 @@ footer .wrap { flex-wrap: wrap; }
 .sermon-share { margin-inline-start: .8rem; }
 [data-sermon-feedback] { display: block; }
 #featured-sermon { scroll-margin-block-start: 1.5rem; }
+.weekly-calendar { display: inline-flex; min-height: 2.75rem; align-items: center; }
+@media print { .weekly-calendar { display: none; } }
 </style>
 </head>
 <body>
@@ -469,6 +471,7 @@ footer .wrap { flex-wrap: wrap; }
         <p class="next-service" hidden data-next-service></p>
         <button class="text-button" type="button" hidden data-calendar-service aria-describedby="calendar-date">Save next service to calendar</button>
         <small class="calendar-date" id="calendar-date" data-calendar-date hidden></small>
+        <a class="weekly-calendar" href="/five-rivers-weekly.ics" download>Save both weekly services</a>
         <p class="schedule-zone">Regular service times in Trinidad and Tobago (UTC−4).</p>
         <p class="schedule-source schedule-announcements">Schedule announcements: <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> · <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a></p>
         <details class="map-options"><summary>More map options</summary>
