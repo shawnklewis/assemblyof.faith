@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-TT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19342d">
+<title>Faith Assembly International | Arouca, Trinidad</title>
+<meta name="description" content="Faith Assembly International is a church family at Five Rivers Junction, Arouca, Trinidad and Tobago. Find directions and learn about our church.">
+<link rel="canonical" href="https://assemblyof.faith/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faith Assembly International | Arouca, Trinidad">
+<meta property="og:description" content="Worship with us in Five Rivers, Arouca.">
+<meta property="og:url" content="https://assemblyof.faith/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://assemblyof.faith/#church",
+  "name": "Faith Assembly International",
+  "url": "https://assemblyof.faith/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Five Rivers Junction, Eastern Main Road",
+    "addressLocality": "Arouca",
+    "addressCountry": "TT"
+  }
+}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fcf7ee;
+  --forest: #19342d;
+  --gold: #f6c67d;
+  --muted: #45564b;
+  --line: #d9ccba;
+  font: 100%/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--forest); }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible { outline: 3px solid #a9571d; outline-offset: 5px; }
+.skip {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 2;
+  padding: .65rem;
+  background: white;
+  transform: translateY(-160%);
+}
+.skip:focus { transform: none; }
+.wrap { width: min(calc(100% - 2.5rem), 72rem); margin-inline: auto; }
+header .wrap, footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding-block: 1.15rem;
+}
+.brand { display: inline-flex; align-items: center; gap: .8rem; font-weight: 750; text-decoration: none; line-height: 1.2; }
+.brand small { display: block; margin-top: .2rem; font-weight: 550; }
+.mark { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--forest); color: var(--gold); border-radius: 50%; font-size: 1.5rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; }
+nav a { font-size: .92rem; font-weight: 700; }
+.hero { color: var(--paper); background: var(--forest); overflow: hidden; }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.kicker { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 .8rem; }
+.hero .kicker { color: var(--gold); }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; margin: 0; }
+h1 { font-size: clamp(3rem, 7vw, 6.5rem); line-height: .99; letter-spacing: -.055em; max-width: 10ch; }
+h2 { font-size: clamp(2.15rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em; }
+h3 { font-size: 1.65rem; }
+.hero p:not(.kicker) { max-width: 36ch; margin: 1.4rem 0 1.65rem; font-size: 1.12rem; }
+.button { display: inline-block; background: var(--gold); color: var(--forest); border-radius: .2rem; padding: .72rem 1.15rem; font-weight: 800; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.window {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  width: min(100%, 23rem);
+  aspect-ratio: 4/5;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  border: 1px solid #e2b574;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 34%, #f3cf8a, #b77449 61%, #794c3b 94%);
+}
+.window::before { content: ""; position: absolute; inset: 6%; border: 1px solid #fff5d6b3; border-radius: inherit; }
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from -8deg at 50% 40%, #472c2426 0deg 1deg, transparent 1deg 20deg),
+    repeating-linear-gradient(0deg, transparent 0 47px, #472c242b 48px 49px);
+}
+.cross {
+  width: 45%;
+  height: 62%;
+  background: #294239;
+  clip-path: polygon(44% 0, 56% 0, 56% 29%, 100% 29%, 100% 39%, 56% 39%, 56% 100%, 44% 100%, 44% 39%, 0 39%, 0 29%, 44% 29%);
+}
+.section { padding-block: clamp(3rem, 7vw, 6rem); }
+.visit .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem 3rem; }
+.visit p, .story p { margin-bottom: 0; }
+.details { margin: 0; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid #a56137; }
+.details p { margin: .65rem 0 1rem; }
+.section p { color: var(--muted); max-width: 58ch; }
+.section .kicker { color: #83502f; }
+.story { background: #f2e7d5; }
+.values { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 2rem 0 0; gap: 1rem; }
+.values li { border-top: 1px solid #a67d5c; padding-top: .9rem; font: 1.4rem/1.25 Georgia, serif; }
+footer { border-top: 1px solid var(--line); }
+footer p { margin: 0; }
+@media (max-width: 43rem) {
+  header .wrap, footer .wrap { align-items: flex-start; flex-direction: column; }
+  .hero .wrap, .visit .wrap { grid-template-columns: 1fr; }
+  .window { width: min(72%, 17rem); }
+  .values { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a href="./" class="brand"><span class="mark" aria-hidden="true">✝</span><span>Faith Assembly<small>International</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#visit">Plan a visit</a>
+      <a href="#story">Our story</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="welcome">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Five Rivers · Arouca, Trinidad</p>
+        <h1 id="welcome">Worship with us in Five Rivers</h1>
+        <p>Welcome to Faith Assembly International. Whether you’re visiting for the first time or looking for a church to call home, we’d love to meet you.</p>
+        <a class="button" href="#visit">Plan a visit</a>
+      </div>
+      <div class="window" aria-hidden="true"><span class="cross"></span></div>
+    </div>
+  </section>
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Plan a visit</p>
+        <h2 id="visit-title">Come worship with us</h2>
+        <p>You’ll find us at Five Rivers Junction in Arouca, on the Eastern Main Road.</p>
+      </div>
+      <div class="details">
+        <h3>Faith Assembly International</h3>
+        <p>Five Rivers Junction, Eastern Main Road<br>Arouca, Trinidad and Tobago</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Get directions on Google Maps</a>
+      </div>
+    </div>
+  </section>
+  <section class="section story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <p class="kicker">Our story</p>
+      <h2 id="story-title">From Tacarigua to Five Rivers</h2>
+      <p>Faith Assembly International began on Crown Street in Tacarigua in 1993. The church later made its home at Five Rivers Junction, Arouca.</p>
+      <ul class="values" aria-label="Foundations of the church">
+        <li>Warmth</li>
+        <li>Worship</li>
+        <li>The Word</li>
+        <li>World mission</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><p><strong>Faith Assembly International</strong><br>Five Rivers, Arouca</p><a href="#visit">Plan a visit</a></div>
+</footer>
+</body>
+</html>
