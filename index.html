@@ -371,6 +371,11 @@ footer .wrap { flex-wrap: wrap; }
 .featured-sermon { max-width: 36rem; margin-top: 1.2rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-inline-start: .25rem solid #3679cf; border-radius: .4rem; }
 .featured-sermon p { margin: .2rem 0 .5rem; }
 .featured-sermon a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+/* Small phone main navigation */
+@media (max-width: 24rem) {
+  header nav { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .75rem; }
+  header nav a { border-block-end: 1px solid var(--line); }
+}
 </style>
 </head>
 <body>
