@@ -390,6 +390,22 @@ footer .wrap { flex-wrap: wrap; }
 .card-tools { border-top: 1px solid var(--line); margin-top: 1.1rem; }
 @media print { .visit-tools, .card-tools { display: none !important; } }
 
+/* What the church is saying right now. Fixed dark colours, like the other
+   bands that stay dark whatever the appearance setting. */
+.campaign { background: #0a1c3a; color: #f4f7ff; }
+.campaign .wrap { padding-block: clamp(2.25rem, 5vw, 3.5rem); }
+.campaign .kicker { color: var(--ice); }
+.campaign-quote { margin: 0; border-inline-start: .3rem solid var(--brand-bright); padding-inline-start: clamp(1rem, 3vw, 1.6rem); }
+.campaign-quote p { margin: 0; max-width: 26ch; font: 600 clamp(1.7rem, 4.6vw, 3rem)/1.16 Georgia, serif; }
+.campaign-gloss { margin-block-start: .5rem !important; font: inherit; font-size: 1rem !important; color: #cfe3ff; }
+.campaign-quote cite { display: block; margin-block-start: .75rem; font-style: normal; font-size: .95rem; color: #cfe3ff; }
+.campaign-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin: 1.5rem 0 0; }
+.campaign .button { background: var(--brand-deep); color: #fff; }
+.campaign .button:hover { background: #0b6ea4; color: #fff; }
+.campaign-more { color: #fff; font-weight: 700; }
+.campaign a:focus-visible { outline-color: var(--ice); }
+@media print { .campaign { display: none !important; } }
+
 /* Message grid */
 .message-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-block-start: 1.75rem; }
 .message-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 0; }
