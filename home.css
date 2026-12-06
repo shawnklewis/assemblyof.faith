@@ -445,10 +445,12 @@ footer .wrap { flex-wrap: wrap; }
 }
 .values img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .values li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #06142ceb 6%, #06142c70 44%, #06142c26 100%); }
-.values span { padding: .85rem .95rem; color: #fff; font: 1.45rem/1.15 Georgia, serif; text-shadow: 0 1px 12px #06142c8c; }
-@media (max-width: 34rem) { .values span { font-size: 1.2rem; } }
+.values span { display: flex; align-items: center; gap: .55rem; padding: .85rem .95rem; color: #fff; font: 1.45rem/1.15 Georgia, serif; text-shadow: 0 1px 12px #06142c8c; }
+.value-sprite { position: absolute; }
+.value-icon { flex: none; inline-size: 1.5rem; block-size: 1.5rem; filter: drop-shadow(0 1px 8px #06142ca6); }
+@media (max-width: 34rem) { .values span { font-size: 1.2rem; gap: .4rem; } .value-icon { inline-size: 1.2rem; block-size: 1.2rem; } }
 @media (forced-colors: active) { .values li { aspect-ratio: auto; } .values img, .values li::after { display: none; } .values span { color: CanvasText; } }
-@media print { .values li { aspect-ratio: auto; background: none; } .values img, .values li::after { display: none; } .values span { padding: .3rem 0; color: #171717; text-shadow: none; } }
+@media print { .values li { aspect-ratio: auto; background: none; } .values img, .values li::after, .value-icon { display: none; } .values span { padding: .3rem 0; color: #171717; text-shadow: none; } }
 
 /* Church life cards */
 .ministries { margin-block-start: 2.5rem; }
