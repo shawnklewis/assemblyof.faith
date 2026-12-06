@@ -85,6 +85,8 @@ footer p { margin: 0; }
 .street-address { margin-block: .65rem 1rem; color: var(--muted); font-style: normal; }
 section[id], #visitor-contact { scroll-margin-block-start: 1.5rem; }
 #visitor-contact a { overflow-wrap: anywhere; }
+/* ...but a number or an address is one word, whatever its punctuation */
+.nobreak { white-space: nowrap; overflow-wrap: normal; }
 .details .details-label { margin: 0 0 .5rem; }
 .details h3 { line-height: 1.2; }
 .details { background: var(--card); border-radius: .65rem; box-shadow: 0 12px 28px #12356d12; }
