@@ -1121,12 +1121,12 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .loc-note { margin: .55rem 0 0; font-size: .85rem; color: #b9cfea; }
 
 /* With scripting the panels share one cell, so the band keeps its height */
-.js .loc-panels { display: grid; }
+.js .loc-panels { display: grid; align-items: start; overflow: clip; transition: height .3s cubic-bezier(.2, .7, .3, 1); }
 .js .loc-panel { grid-area: 1 / 1; }
 .js .loc-panel[aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
 .js .loc-panel[data-enter] { animation: loc-slide .3s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes loc-slide { from { opacity: 0; transform: translateX(var(--from, 1.25rem)); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .js .loc-panel[data-enter] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .js .loc-panel[data-enter] { animation: none; } .js .loc-panels { transition: none; } }
 @media (max-width: 30rem) { .loc-tab { flex-basis: 100%; } }
 @media (forced-colors: active) {
   .loc-tab { border: 1px solid ButtonText; }
@@ -1134,7 +1134,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 }
 @media print {
   .loc-tabs, .loc-lead, .loc-note { display: none !important; }
-  .js .loc-panels { display: block; }
+  .js .loc-panels { display: block; height: auto !important; overflow: visible; }
   .js .loc-panel, .js .loc-panel[aria-hidden="true"] { visibility: visible; opacity: 1; animation: none; }
   .loc-panel + .loc-panel { margin-block-start: .5rem; }
 }

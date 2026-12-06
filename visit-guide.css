@@ -176,3 +176,48 @@ main:focus { outline: none; }
 :root[data-appearance="dark"] .guide-next { color: var(--brand-bright, #6ecbfa); }
 :root[data-appearance="light"] .guide-next { color: var(--brand-ink, #0a6190); }
 @media print { .guide-next { color: #171717; } }
+
+/* The locations, as tabs inside one card. Without scripting all three panels
+   are simply stacked on the page, each still a full set of directions. */
+.loc-lead { margin: .9rem 0 .55rem; font-weight: 750; }
+.loc-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.loc-tab {
+  display: grid; gap: .1rem; flex: 1 1 8rem; min-height: 2.75rem;
+  padding: .5rem .85rem; text-align: start; cursor: pointer;
+  color: inherit; font: inherit; background: var(--paper);
+  border: 1px solid var(--line); border-radius: .45rem;
+}
+.loc-tab strong { font-family: Georgia, serif; font-weight: 400; font-size: 1.1rem; }
+.loc-tab span { font-size: .82rem; }
+.loc-tab:hover { border-color: var(--brand); }
+.loc-tab[aria-selected="true"] { color: #fff; background: var(--brand-ink); border-color: var(--brand-ink); }
+.loc-panels { margin-block-start: 1rem; }
+.loc-panel { min-width: 0; }
+.loc-panel h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.3rem, 3.5vw, 1.75rem); }
+.loc-panel address { margin-block: .5rem .9rem; }
+.loc-when { margin: .45rem 0 .9rem; }
+.loc-pending { margin: .7rem 0 0; font-size: .9rem; }
+.loc-pending b { font-weight: 700; }
+.loc-when.loc-pending { font-size: 1rem; }
+
+/* With scripting the panels share one cell, so the card keeps its height */
+.js .loc-panels { display: grid; align-items: start; overflow: clip; transition: height .3s cubic-bezier(.2, .7, .3, 1); }
+.js .loc-panel { grid-area: 1 / 1; }
+.js .loc-panel[aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
+.js .loc-panel[data-enter] { animation: loc-slide .3s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes loc-slide { from { opacity: 0; transform: translateX(var(--from, 1.25rem)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .loc-panel[data-enter] { animation: none; } .js .loc-panels { transition: none; } }
+@media (max-width: 30rem) { .loc-tab { flex-basis: 100%; } }
+@media (prefers-color-scheme: dark) { .loc-tab[aria-selected="true"] { color: #06142c; background: var(--brand-bright); border-color: var(--brand-bright); } }
+:root[data-appearance="dark"] .loc-tab[aria-selected="true"] { color: #06142c; background: var(--brand-bright); border-color: var(--brand-bright); }
+:root[data-appearance="light"] .loc-tab[aria-selected="true"] { color: #fff; background: var(--brand-ink); border-color: var(--brand-ink); }
+@media (forced-colors: active) {
+  .loc-tab { border: 1px solid ButtonText; }
+  .loc-tab[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+@media print {
+  .loc-tabs, .loc-lead { display: none !important; }
+  .js .loc-panels { display: block; height: auto !important; overflow: visible; }
+  .js .loc-panel, .js .loc-panel[aria-hidden="true"] { visibility: visible; opacity: 1; animation: none; }
+  .loc-panel + .loc-panel { margin-block-start: 1rem; padding-block-start: .8rem; border-block-start: 1px solid var(--line); break-inside: avoid; }
+}

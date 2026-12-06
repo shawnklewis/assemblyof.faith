@@ -168,6 +168,7 @@
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <script src="/appearance.js"></script>
+<script src="/location-tabs.js" defer></script>
 <link rel="stylesheet" href="/home.css">
 </head>
 <body>
@@ -676,14 +677,15 @@
      delete its <p class="loc-pending" data-pending="phone"> line. For a
      location whose gathering times are confirmed, replace its
      <p class="loc-when loc-pending" data-pending="times"> with the same
-     shape Five Rivers uses. Grep for data-pending to see what is still
-     outstanding. -->
+     shape Five Rivers uses. The Spanish page /es/visita.html carries the
+     same three panels, so every detail goes in BOTH files. Grep for
+     data-pending across the repository to see what is still outstanding. -->
         <div class="contact-locations" data-location-tabs>
           <p class="loc-lead" id="loc-lead">Pick the location you are coming to:</p>
           <div class="loc-tabs" role="tablist" aria-labelledby="loc-lead">
-        <button class="loc-tab" type="button" role="tab" id="loc-tab-five-rivers" aria-controls="loc-panel-five-rivers" aria-selected="true" tabindex="0" data-location="Five Rivers"><strong>Five Rivers</strong><span>Arouca</span></button>
-        <button class="loc-tab" type="button" role="tab" id="loc-tab-brazil" aria-controls="loc-panel-brazil" aria-selected="false" tabindex="-1" data-location="Brazil"><strong>Brazil</strong><span>Talparo Main Road</span></button>
-        <button class="loc-tab" type="button" role="tab" id="loc-tab-arena" aria-controls="loc-panel-arena" aria-selected="false" tabindex="-1" data-location="Arena"><strong>Arena</strong><span>Freeport</span></button>
+        <button class="loc-tab" type="button" role="tab" id="loc-tab-five-rivers" aria-controls="loc-panel-five-rivers" aria-selected="true" tabindex="0" data-location="Five Rivers" data-location-key="five-rivers"><strong>Five Rivers</strong><span>Arouca</span></button>
+        <button class="loc-tab" type="button" role="tab" id="loc-tab-brazil" aria-controls="loc-panel-brazil" aria-selected="false" tabindex="-1" data-location="Brazil" data-location-key="brazil"><strong>Brazil</strong><span>Talparo Main Road</span></button>
+        <button class="loc-tab" type="button" role="tab" id="loc-tab-arena" aria-controls="loc-panel-arena" aria-selected="false" tabindex="-1" data-location="Arena" data-location-key="arena"><strong>Arena</strong><span>Freeport</span></button>
           </div>
           <div class="loc-panels">
         <div class="loc-panel" role="tabpanel" id="loc-panel-five-rivers" aria-labelledby="loc-tab-five-rivers" tabindex="0">
@@ -964,60 +966,19 @@ for (const link of document.querySelectorAll('[data-enquire-location]')) {
   link.addEventListener('click', () => { enquiry.elements.namedItem('location').value = link.dataset.enquireLocation; });
 }
 
-// Contact details per location. Without scripting every panel is simply on
-// the page; with it they become tabs and the chosen one slides in.
+// Contact details per location. The tabs themselves are in /location-tabs.js,
+// shared with the Spanish visit page; here they only keep the enquiry form
+// pointed at whichever location the reader is looking at.
 const locationTabs = document.querySelector('[data-location-tabs]');
 if (locationTabs) {
-  const tabs = [...locationTabs.querySelectorAll('[role="tab"]')];
-  const panelFor = tab => document.getElementById(tab.getAttribute('aria-controls'));
-  let chosen = Math.max(0, tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true'));
-
-  const select = (next, { focus = true } = {}) => {
-    if (next === chosen) return;
-    const from = next > chosen ? '1.25rem' : '-1.25rem';
-    tabs.forEach((tab, index) => {
-      const panel = panelFor(tab);
-      const on = index === next;
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-      panel.removeAttribute('data-enter');
-      if (on) {
-        panel.removeAttribute('aria-hidden');
-        panel.style.setProperty('--from', from);
-        void panel.offsetWidth;            // let the animation restart
-        panel.setAttribute('data-enter', '');
-      } else {
-        panel.setAttribute('aria-hidden', 'true');
-      }
-    });
-    chosen = next;
-    if (focus) tabs[next].focus();
-    // keep the enquiry form pointed at the same place
-    const name = tabs[next].dataset.location;
-    if (name) enquiry.elements.namedItem('location').value = name;
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(index, { focus: false }));
-    tab.addEventListener('keydown', event => {
-      const step = { ArrowRight: 1, ArrowLeft: -1, Home: -Infinity, End: Infinity }[event.key];
-      if (step === undefined) return;
-      event.preventDefault();
-      const next = step === -Infinity ? 0
-        : step === Infinity ? tabs.length - 1
-        : (index + step + tabs.length) % tabs.length;
-      select(next);
-    });
+  locationTabs.addEventListener('locationchange', event => {
+    enquiry.elements.namedItem('location').value = event.detail.location;
   });
-
-  // Arriving from a location link or ?location= opens that tab
-  const wanted = { 'five-rivers': 0, brazil: 1, arena: 2 }[enquiryParams.get('location')];
-  if (wanted !== undefined) select(wanted, { focus: false });
   for (const link of document.querySelectorAll('[data-enquire-location]')) {
-    const index = tabs.findIndex(tab => tab.dataset.location === link.dataset.enquireLocation);
-    if (index >= 0) link.addEventListener('click', () => select(index, { focus: false }));
+    link.addEventListener('click', () => locationTabs.selectLocation?.(link.dataset.enquireLocation));
   }
 }
+
 enquiry.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(enquiry);

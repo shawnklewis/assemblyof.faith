@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image:alt" content="Ven a visitarnos a Faith Assembly International">
-  <link rel="stylesheet" href="/visit-guide.css"><link rel="stylesheet" href="/appearance.css"><script src="/appearance.js"></script><script src="/next-service.js" defer></script>
+  <link rel="stylesheet" href="/visit-guide.css"><link rel="stylesheet" href="/appearance.css"><script src="/appearance.js"></script><script src="/next-service.js" defer></script><script src="/location-tabs.js" defer></script>
   <title>Visítanos | Faith Assembly International</title>
 </head><body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -71,34 +71,61 @@
       <p>La gente viene vestida de todo, desde traje hasta jeans. El culto del domingo en Five Rivers dura unas dos horas, de 8:30 a 10:30 de la mañana, y después muchos se quedan conversando. Trae a los niños: las familias vienen juntas.</p>
       <div class="actions"><a href="/photos.html">Mira cómo es un domingo</a></div>
     </section>
-    <section class="guide-card" id="five-rivers" aria-labelledby="heading-five-rivers">
-      <h2 id="heading-five-rivers">Five Rivers</h2>
-      <address>Corner of Range Road and Eastern Main Road<br>Five Rivers Junction, Arouca, Trinidad and Tobago</address>
-      <dl class="guide-schedule">
-        <div data-weekday="0"><dt>Domingo</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
-        <div data-weekday="3"><dt>Miércoles</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
-      </dl>
-      <p class="guide-next" data-next-service hidden></p>
-      <p class="guide-note">Horario habitual de Trinidad y Tobago (UTC−4). Consulta <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> o <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a> por si hay cambios antes de viajar.</p>
-      <div class="actions">
-        <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Ver la ruta en Google Maps</a>
-        <a href="/five-rivers-weekly.ics" download>Añadir los cultos al calendario</a>
-      </div>
-    </section>
-    <section class="guide-card" id="brazil" aria-labelledby="heading-brazil">
-      <h2 id="heading-brazil">Brazil</h2>
-      <address>Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
-      <div class="actions">
-        <a class="primary" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451">Ver la ruta en Waze</a>
-        <a href="#contacto">Consulta los horarios</a>
-      </div>
-    </section>
-    <section class="guide-card" id="arena" aria-labelledby="heading-arena">
-      <h2 id="heading-arena">Arena</h2>
-      <address>283 Arena Road<br>Freeport, Trinidad and Tobago</address>
-      <div class="actions">
-        <a class="primary" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0">Ver la ruta en Google Maps</a>
-        <a href="#contacto">Consulta los horarios</a>
+    <!-- TO FILL IN: these panels hold the same details as the homepage's
+         contact tabs, so a confirmed phone number or gathering time goes in
+         BOTH places: here and in index.html. Replace the office-number link
+         with the direct line and delete that panel's data-pending="phone"
+         line; replace a data-pending="times" line with the shape Five Rivers
+         uses. Grep for data-pending across the repository. -->
+    <section class="guide-card" id="sedes" aria-labelledby="sedes-title">
+      <h2 id="sedes-title">Nuestras sedes</h2>
+      <div class="contact-locations" data-location-tabs>
+        <p class="loc-lead" id="loc-lead">Elige la sede a la que vas a venir:</p>
+        <div class="loc-tabs" role="tablist" aria-labelledby="loc-lead">
+          <button class="loc-tab" type="button" role="tab" id="loc-tab-five-rivers" aria-controls="five-rivers" aria-selected="true" tabindex="0" data-location="Five Rivers" data-location-key="five-rivers"><strong>Five Rivers</strong><span>Arouca</span></button>
+          <button class="loc-tab" type="button" role="tab" id="loc-tab-brazil" aria-controls="brazil" aria-selected="false" tabindex="-1" data-location="Brazil" data-location-key="brazil"><strong>Brazil</strong><span>Talparo Main Road</span></button>
+          <button class="loc-tab" type="button" role="tab" id="loc-tab-arena" aria-controls="arena" aria-selected="false" tabindex="-1" data-location="Arena" data-location-key="arena"><strong>Arena</strong><span>Freeport</span></button>
+        </div>
+        <div class="loc-panels">
+          <div class="loc-panel" role="tabpanel" id="five-rivers" aria-labelledby="loc-tab-five-rivers" tabindex="0">
+            <h3>Five Rivers</h3>
+            <address>Corner of Range Road and Eastern Main Road<br>Five Rivers Junction, Arouca, Trinidad and Tobago</address>
+            <dl class="guide-schedule">
+              <div data-weekday="0"><dt>Domingo</dt><dd><time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time></dd></div>
+              <div data-weekday="3"><dt>Miércoles</dt><dd><time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></dd></div>
+            </dl>
+            <p class="guide-next" data-next-service hidden></p>
+            <p class="guide-note">Horario habitual de Trinidad y Tobago (UTC−4). Consulta <a href="https://www.facebook.com/faithassemblyintl/">Facebook</a> o <a href="https://www.instagram.com/faithassemblyintl/">Instagram</a> por si hay cambios antes de viajar.</p>
+            <div class="actions">
+              <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Ver la ruta en Google Maps</a>
+              <a href="/five-rivers-weekly.ics" download>Añadir los cultos al calendario</a>
+              <a href="tel:+18687032484">Llamar a la oficina de la iglesia: (868) 703-2484</a>
+            </div>
+            <p class="loc-pending" data-pending="phone">Línea directa de Five Rivers: <b>por confirmar</b></p>
+          </div>
+          <div class="loc-panel" role="tabpanel" id="brazil" aria-labelledby="loc-tab-brazil" aria-hidden="true" tabindex="0">
+            <h3>Brazil</h3>
+            <address>Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
+            <p class="loc-when loc-pending" data-pending="times">Horarios de reunión: <b>por confirmar</b> — escríbenos y te decimos cuándo venir.</p>
+            <div class="actions">
+              <a class="primary" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451">Ver la ruta en Waze</a>
+              <a href="#contacto">Consulta los horarios</a>
+              <a href="tel:+18687032484">Llamar a la oficina de la iglesia: (868) 703-2484</a>
+            </div>
+            <p class="loc-pending" data-pending="phone">Línea directa de Brazil: <b>por confirmar</b></p>
+          </div>
+          <div class="loc-panel" role="tabpanel" id="arena" aria-labelledby="loc-tab-arena" aria-hidden="true" tabindex="0">
+            <h3>Arena</h3>
+            <address>283 Arena Road<br>Freeport, Trinidad and Tobago</address>
+            <p class="loc-when loc-pending" data-pending="times">Horarios de reunión: <b>por confirmar</b> — escríbenos y te decimos cuándo venir.</p>
+            <div class="actions">
+              <a class="primary" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0">Ver la ruta en Google Maps</a>
+              <a href="#contacto">Consulta los horarios</a>
+              <a href="tel:+18687032484">Llamar a la oficina de la iglesia: (868) 703-2484</a>
+            </div>
+            <p class="loc-pending" data-pending="phone">Línea directa de Arena: <b>por confirmar</b></p>
+          </div>
+        </div>
       </div>
     </section>
     <section class="guide-card" aria-labelledby="familias-title">
