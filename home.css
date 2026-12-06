@@ -371,7 +371,7 @@ footer .wrap { flex-wrap: wrap; }
 /* Locations: one featured card, the rest compact */
 @media screen and (min-width: 68rem) {
   .visit .wrap { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; }
-  .details-featured { grid-row: span 2; }
+  .details-featured { grid-row: span 2; align-self: stretch; }
 }
 .details-featured { border-top-width: 6px; box-shadow: 0 18px 44px #12356d1f; }
 .details-featured h3 { font-size: 2.1rem; }
@@ -466,11 +466,14 @@ footer .wrap { flex-wrap: wrap; }
 .contact-photo { position: absolute; inset: 0; z-index: -2; display: block; }
 .contact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .visit-contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, #06142cfa 0%, #06142ced 46%, #06142cbf 100%); }
-.contact-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 2rem 3.5rem; }
+.contact-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: stretch; gap: 2rem 3.5rem; }
+.contact-intro { grid-column: 1; grid-row: 1; }
+.contact-wrap > .contact-actions { grid-column: 1; grid-row: 2; }
+.contact-wrap > .enquiry { grid-column: 2; grid-row: 1; align-content: start; }
 .visit-contact .kicker { color: #c6e3ff; }
 .visit-contact p { color: #e3eefc; }
 .contact-intro > p:not(.kicker) { max-width: 44ch; font-size: 1.08rem; }
-.visit-contact .contact-actions { margin-block-start: 1.4rem; gap: .5rem 1.1rem; }
+.visit-contact .contact-actions { margin-block-start: 0; gap: .5rem 1.1rem; }
 .visit-contact .text-button, .visit-contact a { color: #f4f7ff; }
 .visit-contact a:focus-visible, .visit-contact button:focus-visible { outline-color: #c6e3ff; }
 .visit-contact .button { color: #10294f; }
@@ -485,7 +488,10 @@ footer .wrap { flex-wrap: wrap; }
 .visit-contact .enquiry select { background: #112a4e; color: #f4f7ff; border-color: #ffffff4d; }
 .visit-contact .enquiry button[type="submit"] { grid-column: 1 / -1; justify-self: start; }
 .visit-contact #enquiry-hint { grid-column: 1 / -1; color: #c3d8f3 !important; }
-@media (max-width: 62rem) { .contact-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 62rem) {
+  .contact-wrap { grid-template-columns: minmax(0, 1fr); }
+  .contact-intro, .contact-wrap > .contact-actions, .contact-wrap > .enquiry { grid-column: auto; grid-row: auto; }
+}
 @media (max-width: 34rem) { .visit-contact .enquiry:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
 @media (forced-colors: active) { .contact-photo, .visit-contact::after { display: none; } }
 @media print {
@@ -867,6 +873,24 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .atlas-pin:focus-visible { outline: 3px solid var(--brand-bright); outline-offset: 4px; border-radius: .3rem; }
 .atlas-list a[data-atlas-active] { background: #ffffff2b; box-shadow: inset 0 0 0 1px var(--brand-bright); }
 @media (min-width: 62rem) { .atlas-wrap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+/* The island stands as tall as the words beside it. Trinidad is wider than
+   it is tall, so growing it that far slides its western tip under the text;
+   the band's own colour takes that tip, which carries no pin and no label.
+   Below this width the columns are still narrowing and the tip would eat
+   into the sentences, so the map keeps its own height there. */
+@media (min-width: 76rem) {
+  .atlas-wrap { align-items: stretch; }
+  .atlas-copy { position: relative; z-index: 1; background: #06142c; }
+  .atlas-copy::after {
+    content: ""; position: absolute; inset-block: 0; inset-inline-start: 100%; width: 3.5rem;
+    background: linear-gradient(to right, #06142c, #06142c00); pointer-events: none;
+  }
+  .atlas-figure { position: relative; }
+  .atlas-map {
+    position: absolute; inset-block: 0; inset-inline-end: 0;
+    height: 100%; width: auto; max-width: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) { .atlas-halo, .atlas-list a { transition: none; } }
 @media print { .atlas { display: none !important; } }
 
@@ -881,7 +905,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 
 /* Look who is already here */
 .household { padding-block: clamp(2.5rem, 6vw, 4rem) 0; background: var(--card, #fff); }
-.household-intro { max-width: 52rem; }
+.household-intro > * { max-width: 52rem; }
 .household-intro h2 { margin: 0 0 .7rem; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; }
 .household-intro p:last-child { margin-bottom: 0; max-width: 56ch; }
 .household-wall {
