@@ -1138,3 +1138,9 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
   .js .loc-panel, .js .loc-panel[aria-hidden="true"] { visibility: visible; opacity: 1; animation: none; }
   .loc-panel + .loc-panel { margin-block-start: .5rem; }
 }
+
+/* Details nobody has confirmed yet; never a made-up number */
+.loc-pending { margin: .55rem 0 0; font-size: .88rem; color: #b9cfea; }
+.loc-pending b { font-weight: 700; color: #e6f1ff; }
+.loc-when.loc-pending { margin: .45rem 0 .7rem; font-size: 1rem; }
+@media print { .loc-pending { color: #171717; } }
