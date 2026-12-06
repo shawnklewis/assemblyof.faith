@@ -55,7 +55,6 @@ main { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 6vw, 4rem); }
 .guide-schedule dt { font-weight: 700; }
 .guide-schedule dd { margin: 0; }
 .guide-note { margin: .4rem 0 1rem; font-size: .9rem; }
-.lead-es { max-width: 46ch; font-size: 1.1rem; }
 
 /* The church's own blue */
 :root { --brand: #018fd7; --brand-ink: #0a6190; --brand-bright: #6ecbfa; }
@@ -72,16 +71,6 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .lang-switch { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: inherit; }
 .lang-switch:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media print { .lang-switch { display: none; } }
-
-/* The Spanish page shows the church, it does not only describe it */
-.es-faces { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 1.25rem 0 0; padding: 0; }
-.es-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; }
-.es-wall { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 1.1rem 0 1rem; padding: 0; }
-.es-wall img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-@media (min-width: 40rem) { .es-wall { grid-template-columns: repeat(6, 1fr); } }
-.es-invite { margin: 1rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--brand, #018fd7); }
-.es-invite p { margin: 0; font-size: 1.08rem; }
-@media print { .es-faces, .es-wall { display: none; } }
 
 /* Where this is: the island, with this location marked */
 .guide-map { display: block; width: 100%; height: auto; margin-block: 1rem; overflow: visible; }
@@ -106,7 +95,6 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .guide-pin.is-here .guide-pin-label { font-size: 44px; }
   .guide-pin-sub, .guide-town { font-size: 30px; }
   .guide-faces { grid-template-columns: repeat(2, 1fr); }
-  .es-faces { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* Light on dark, dark on light: let the brand colour carry the weight */
@@ -125,41 +113,6 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .guide-halo { display: none; }
 }
 
-/* Escrituras: Reina-Valera 1909 */
-.escritura { margin: 1.2rem 0; padding-inline-start: 1rem; border-inline-start: 3px solid var(--brand, #018fd7); max-width: 56ch; }
-.escritura p { margin: 0 0 .35rem; font-size: 1.05rem; line-height: 1.55; font-style: italic; }
-.escritura cite { font-style: normal; font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink, #0a6190); }
-.escritura-grande { border-inline-start-width: 4px; max-width: 44ch; }
-.escritura-grande p { font-size: clamp(1.15rem, 2.6vw, 1.5rem); line-height: 1.38; font-style: normal; }
-.escritura-mas { list-style: none; display: grid; gap: .9rem; margin: 0 0 1.2rem; padding: 0; }
-.escritura-mas li { margin: 0; }
-.escritura-mas .escritura { margin: 0; max-width: none; }
-.escritura-mas .escritura p { font-size: .98rem; }
-.escritura-nota { margin: .7rem 0 0; font-size: .85rem; color: var(--muted, #5a6676); }
-@media (min-width: 48rem) { .escritura-mas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-color-scheme: dark) { .escritura cite { color: var(--brand-bright, #6ecbfa); } }
-:root[data-appearance="dark"] .escritura cite { color: var(--brand-bright, #6ecbfa); }
-:root[data-appearance="light"] .escritura cite { color: var(--brand-ink, #0a6190); }
-@media (forced-colors: active) { .escritura { border-inline-start-color: CanvasText; } }
-@media print {
-  .escritura { border-inline-start: 0; padding-inline-start: 0; margin-block: .3rem; }
-  .escritura p { font-size: .95rem; }
-  .escritura cite { color: #171717; }
-}
-
-/* Nuestra historia, Pide oracion */
-.es-historia { list-style: none; display: grid; gap: .7rem; margin: 1.1rem 0; padding: 0; }
-.es-historia li { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; align-items: baseline; }
-.es-historia strong { font-size: .95rem; font-weight: 800; color: var(--brand-ink, #0a6190); font-variant-numeric: tabular-nums; }
-.es-lema { margin: 1.1rem 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 700; }
-.es-oracion-figura { margin: 1.2rem 0; }
-.es-oracion-figura img { width: 100%; max-width: 26rem; height: auto; border-radius: 10px; display: block; }
-.es-oracion-figura figcaption { margin-top: .5rem; font-size: .88rem; color: var(--muted, #5a6676); max-width: 26rem; }
-@media (prefers-color-scheme: dark) { .es-historia strong { color: var(--brand-bright, #6ecbfa); } }
-:root[data-appearance="dark"] .es-historia strong { color: var(--brand-bright, #6ecbfa); }
-:root[data-appearance="light"] .es-historia strong { color: var(--brand-ink, #0a6190); }
-@media print { .es-oracion-figura { display: none; } }
-
 /* Skip link and appearance control, shared by every page but the homepage */
 .skip { position: absolute; top: .5rem; left: .5rem; z-index: 5; padding: .65rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: .3rem; transform: translateY(-200%); }
 .skip:focus { transform: none; }
@@ -176,48 +129,3 @@ main:focus { outline: none; }
 :root[data-appearance="dark"] .guide-next { color: var(--brand-bright, #6ecbfa); }
 :root[data-appearance="light"] .guide-next { color: var(--brand-ink, #0a6190); }
 @media print { .guide-next { color: #171717; } }
-
-/* The locations, as tabs inside one card. Without scripting all three panels
-   are simply stacked on the page, each still a full set of directions. */
-.loc-lead { margin: .9rem 0 .55rem; font-weight: 750; }
-.loc-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
-.loc-tab {
-  display: grid; gap: .1rem; flex: 1 1 8rem; min-height: 2.75rem;
-  padding: .5rem .85rem; text-align: start; cursor: pointer;
-  color: inherit; font: inherit; background: var(--paper);
-  border: 1px solid var(--line); border-radius: .45rem;
-}
-.loc-tab strong { font-family: Georgia, serif; font-weight: 400; font-size: 1.1rem; }
-.loc-tab span { font-size: .82rem; }
-.loc-tab:hover { border-color: var(--brand); }
-.loc-tab[aria-selected="true"] { color: #fff; background: var(--brand-ink); border-color: var(--brand-ink); }
-.loc-panels { margin-block-start: 1rem; }
-.loc-panel { min-width: 0; }
-.loc-panel h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.3rem, 3.5vw, 1.75rem); }
-.loc-panel address { margin-block: .5rem .9rem; }
-.loc-when { margin: .45rem 0 .9rem; }
-.loc-pending { margin: .7rem 0 0; font-size: .9rem; }
-.loc-pending b { font-weight: 700; }
-.loc-when.loc-pending { font-size: 1rem; }
-
-/* With scripting the panels share one cell, so the card keeps its height */
-.js .loc-panels { display: grid; align-items: start; overflow: clip; transition: height .3s cubic-bezier(.2, .7, .3, 1); }
-.js .loc-panel { grid-area: 1 / 1; }
-.js .loc-panel[aria-hidden="true"] { visibility: hidden; opacity: 0; pointer-events: none; }
-.js .loc-panel[data-enter] { animation: loc-slide .3s cubic-bezier(.2, .7, .3, 1) both; }
-@keyframes loc-slide { from { opacity: 0; transform: translateX(var(--from, 1.25rem)); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .js .loc-panel[data-enter] { animation: none; } .js .loc-panels { transition: none; } }
-@media (max-width: 30rem) { .loc-tab { flex-basis: 100%; } }
-@media (prefers-color-scheme: dark) { .loc-tab[aria-selected="true"] { color: #06142c; background: var(--brand-bright); border-color: var(--brand-bright); } }
-:root[data-appearance="dark"] .loc-tab[aria-selected="true"] { color: #06142c; background: var(--brand-bright); border-color: var(--brand-bright); }
-:root[data-appearance="light"] .loc-tab[aria-selected="true"] { color: #fff; background: var(--brand-ink); border-color: var(--brand-ink); }
-@media (forced-colors: active) {
-  .loc-tab { border: 1px solid ButtonText; }
-  .loc-tab[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
-}
-@media print {
-  .loc-tabs, .loc-lead { display: none !important; }
-  .js .loc-panels { display: block; height: auto !important; overflow: visible; }
-  .js .loc-panel, .js .loc-panel[aria-hidden="true"] { visibility: visible; opacity: 1; animation: none; }
-  .loc-panel + .loc-panel { margin-block-start: 1rem; padding-block-start: .8rem; border-block-start: 1px solid var(--line); break-inside: avoid; }
-}

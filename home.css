@@ -1144,3 +1144,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .loc-pending b { font-weight: 700; color: #e6f1ff; }
 .loc-when.loc-pending { margin: .45rem 0 .7rem; font-size: 1rem; }
 @media print { .loc-pending { color: #171717; } }
+
+/* Which translation the quotations come from */
+.scripture-note { margin: 1rem 0 0; font-size: .85rem; color: #a9bcd9; }
+@media print { .scripture-note { color: #171717; } }
