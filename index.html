@@ -179,14 +179,13 @@
     <a href="./" class="brand"><img class="brand-logo" src="assets/faith-assembly-logo.jpg" width="200" height="200" alt="" style="background-color:#19323f"><span>Faith Assembly<small>International</small></span></a>
     <button class="nav-toggle" type="button" hidden data-nav-toggle aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle-bars" aria-hidden="true"></span>Menu</button>
     <nav id="main-nav" aria-label="Main navigation">
-      <a href="#visit">Locations</a>
       <a href="#why">Why we gather</a>
       <a href="#first-visit">First visit</a>
       <a href="#story">Our story</a>
       <a href="#watch">Watch online</a>
       <a href="/photos.html">Photos</a>
       <a class="nav-lang" href="/es/visita.html" lang="es" hreflang="es">Español</a>
-      <a class="nav-cta" href="#five-rivers">Come visit</a>
+      <a class="nav-cta" href="#visit">Locations</a>
     </nav>
   </div>
 <aside class="livenow" hidden data-live-now aria-live="polite">
@@ -536,13 +535,12 @@
           </div>
         </article>
       </div>
-      <div class="story-invitation"><p>We’d love to fellowship with you.</p><a class="button" href="#visit">Find a location</a></div>
     </div>
   </section>
   <section class="section watch" id="watch" aria-labelledby="watch-title">
     <div class="wrap">
       <p class="kicker">Watch online</p>
-      <h2 id="watch-title">Hear a message before you come</h2>
+      <h2 id="watch-title">Messages from recent Sundays</h2>
       <p>Full services and recent messages from Pastor Paul Bachew, on the church’s YouTube channel.</p>
       <div class="message-grid" id="featured-sermon" tabindex="-1">
       <article class="message message-featured">
@@ -605,7 +603,7 @@
     <div class="wrap prayer-wrap">
       <div class="prayer-copy">
         <p class="kicker">Ask for prayer</p>
-        <h2 id="prayer-title">You can ask before you ever come</h2>
+        <h2 id="prayer-title">Send us something to pray for</h2>
         <p>You do not have to attend anything, join anything or explain yourself. If something is weighing on you — an illness, a job, a child, a decision — send it, and this church will pray for it.</p>
         <blockquote class="scripture">
           <p>“Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.”</p>
@@ -670,7 +668,7 @@
     <div class="wrap contact-wrap">
       <div class="contact-intro">
         <p class="kicker">Get in touch</p>
-        <h2 id="contact-title">Tell us you’re coming</h2>
+        <h2 id="contact-title">Ask us anything</h2>
         <p>You don’t have to — you’re welcome to walk in unannounced. But send a note and someone will be watching for you, and can answer anything you’d rather know first.</p>
         <!-- TO FILL IN: each location's own details live in its panel below and
      nowhere else. For a location that gets a direct phone line, replace
@@ -749,9 +747,10 @@
       </ul>
       <h2 id="closing-title">So — we’ll see you Sunday?</h2>
       <p class="closing-when" data-closing-when>Five Rivers, Arouca · Sunday 8:30–10:30&nbsp;a.m.</p>
-      <p class="closing-line">Nothing to bring, nothing to sign, nobody to impress. Walk in, and someone will be glad you did.</p>
+      <p class="closing-also">Brazil and Arena gather too — ask us for their times.</p>
+        <p class="closing-line">Nothing to bring, nothing to sign, nobody to impress. Walk in, and someone will be glad you did.</p>
       <div class="closing-actions">
-        <a class="button" href="#five-rivers">Show the route to Five Rivers</a>
+        <a class="button" href="#visit">See all three locations</a>
         <a class="closing-second" href="#visitor-contact">Or tell us you’re coming first</a>
       </div>
     </div>
@@ -761,7 +760,7 @@
 <div class="service-bar" id="service-bar" hidden data-service-bar>
   <div class="service-bar-inner">
     <p class="service-bar-text"><strong data-service-bar-when>Next service</strong><span data-service-bar-where>Five Rivers, Arouca</span></p>
-    <a class="button service-bar-go" href="#five-rivers">Come visit</a>
+    <a class="button service-bar-go" href="#five-rivers">Directions</a>
   </div>
 </div>
 <footer>
@@ -796,10 +795,7 @@
         <a href="https://www.youtube.com/@faithassemblyinternationaltt">YouTube</a>
       </nav>
       <div class="share-tools" hidden><button class="text-button" type="button" id="share-site">Share this website</button><span id="share-status" role="status"></span></div>
-      <div class="appearance-control" hidden>
-        <label for="appearance">Appearance</label>
-        <select id="appearance" data-appearance-select><option value="system">Device setting</option><option value="light">Light</option><option value="dark">Dark</option></select>
-      </div>
+      <div class="appearance-control" role="group" aria-labelledby="appearance-label" hidden><span class="appearance-title" id="appearance-label">Appearance</span><label><input type="radio" name="appearance" value="system" data-appearance-choice>Device setting</label><label><input type="radio" name="appearance" value="light" data-appearance-choice>Light</label><label><input type="radio" name="appearance" value="dark" data-appearance-choice>Dark</label></div>
       <p class="footer-help"><a href="/website-help.html">Website help</a> · <a href="#top">Back to top</a></p>
     </div>
   </div>

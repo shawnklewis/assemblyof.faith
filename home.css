@@ -157,9 +157,6 @@ footer { background: var(--card); }
 footer .wrap { padding-block: 1.7rem; }
 footer strong { display: inline-block; margin-bottom: .25rem; }
 footer a:focus-visible, footer button:focus-visible { outline-color: currentColor; }
-.story-invitation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-block-start: 1.25rem; border-top: 1px solid var(--line); }
-.story-invitation p { margin: 0; font: 1.5rem/1.25 Georgia, serif; color: inherit; }
-@media print { .story-invitation { display: none; } }
 .service-schedule { margin: 1rem 0 0; padding-block: .5rem; border-block: 1px solid var(--line); }
 .service-schedule > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; }
 .service-schedule dt { font-weight: 700; }
@@ -235,8 +232,9 @@ footer .wrap { flex-wrap: wrap; }
 }
 .contact-phone { display: inline-flex; align-items: center; }
 @media print { .contact-phone { min-height: 0; } }
-.appearance-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-.appearance-control select { min-height: 2.75rem; color: inherit; background: var(--card); font: inherit; border: 1px solid var(--line); border-radius: .4rem; }
+.appearance-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .95rem; }
+.appearance-control label { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; cursor: pointer; }
+.appearance-control input { inline-size: 1.1rem; block-size: 1.1rem; margin: 0; accent-color: var(--brand-ink); }
 :root[data-appearance="dark"] { color-scheme: dark; --paper: #111f36; --ink: #edf4ff; --muted: #ceddf4; --line: #4b6183; --card: #1b2e4a; }
 :root[data-appearance="dark"] .story { background: #152641; }
 :root[data-appearance="dark"] .section .kicker { color: #b7daff; }
@@ -631,7 +629,11 @@ footer .wrap {
 .footer-social { display: flex; flex-direction: column; }
 .footer-help { margin-block-start: .6rem; font-size: .9rem; }
 .appearance-control { margin-block-start: .75rem; }
-.appearance-control label { font-size: .9rem; }
+/* The footer column is narrow, and always dark whatever the theme */
+footer .appearance-control:not([hidden]) { flex-direction: column; align-items: flex-start; gap: 0; color-scheme: dark; }
+footer .appearance-control label { min-height: 2.4rem; }
+.appearance-control .appearance-title, .appearance-control label { font-size: .9rem; }
+.appearance-control .appearance-title { flex-basis: 100%; color: #9fc2ee; }
 footer .share-tools { margin-block-start: .5rem; }
 @media (max-width: 62rem) { footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 34rem) { footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } }
@@ -649,8 +651,8 @@ footer strong { color: #fff; }
 .footer-col h2 { margin: 0 0 .35rem; color: #9fc2ee; }
 .footer-col a, .footer-social a, footer .text-button { color: #e3eefc; }
 .footer-col a:hover, .footer-social a:hover { color: #fff; }
-footer a:focus-visible, footer button:focus-visible, footer select:focus-visible { outline: 3px solid #c6e3ff; outline-offset: 4px; }
-.appearance-control select { color: #e3eefc; background: #112a4e; border-color: #ffffff40; }
+footer a:focus-visible, footer button:focus-visible, footer input:focus-visible { outline: 3px solid #c6e3ff; outline-offset: 4px; }
+.appearance-control input { accent-color: var(--brand-bright); }
 .footer-brand img { box-shadow: 0 0 0 2px #ffffff2e; }
 .footer-help { color: #c3d8f3; }
 footer .share-tools [role="status"] { color: #c3d8f3; }
@@ -673,6 +675,8 @@ section[id], #visitor-contact, .details, #five-rivers-schedule, #featured-sermon
   --brand: #018fd7;
   --brand-ink: #0a6190;
   --brand-bright: #6ecbfa;
+  /* Light enough to sit on the dark bands, dark enough to carry white words */
+  --brand-deep: #0d7bb8;
 }
 .button { background: var(--brand-ink); color: #fff; }
 .button:hover { background: #0b537a; color: #fff; }
@@ -684,11 +688,11 @@ section[id], #visitor-contact, .details, #five-rivers-schedule, #featured-sermon
 .values li { border: 0; }
 a:focus-visible { outline-color: var(--brand-ink); }
 .gallery-cta .button, .guide-hero + main .primary { background: var(--brand-ink); color: #fff; }
-/* On the dark bands the bright logo blue reads best */
+/* On the dark bands the blue lifts a shade; the words stay white, as everywhere else */
 .hero .button, .visit-contact .button, .service-bar .button, .nav-cta {
-  background: var(--brand-bright); color: #06142c !important;
+  background: var(--brand-deep); color: #fff !important;
 }
-.hero .button:hover, .visit-contact .button:hover, .service-bar .button:hover, .nav-cta:hover { background: #9adcfd; color: #06142c; }
+.hero .button:hover, .visit-contact .button:hover, .service-bar .button:hover, .nav-cta:hover { background: #0b6ea4; color: #fff; }
 .hero .kicker, .milestones a, .guide-hero .eyebrow { color: var(--brand-bright); }
 .footer-col h2 { color: var(--brand-bright); }
 .hero a:focus-visible, .visit-contact a:focus-visible, .visit-contact button:focus-visible,
@@ -698,11 +702,13 @@ a:focus-visible { outline-color: var(--brand-ink); }
 }
 :root[data-appearance="dark"] .section .kicker, :root[data-appearance="dark"] .step-number { color: var(--brand-bright); }
 :root[data-appearance="dark"] a:focus-visible { outline-color: var(--brand-bright); }
+:root[data-appearance="dark"] .button { background: var(--brand-deep); color: #fff; }
+:root[data-appearance="dark"] .button:hover { background: #0b6ea4; color: #fff; }
 @media (prefers-color-scheme: dark) {
   .section .kicker, .step-number { color: var(--brand-bright); }
   a:focus-visible { outline-color: var(--brand-bright); }
-  .button { background: var(--brand-bright); color: #06142c; }
-  .button:hover { background: #9adcfd; color: #06142c; }
+  .button { background: var(--brand-deep); color: #fff; }
+  .button:hover { background: #0b6ea4; color: #fff; }
 }
 @media (prefers-color-scheme: dark) {
   :root[data-appearance="light"] .section .kicker, :root[data-appearance="light"] .step-number { color: var(--brand-ink); }
@@ -815,7 +821,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .invite-words { margin: 1.6rem 0; padding: 1rem 0 1rem 1.1rem; border-left: 3px solid var(--brand-bright); }
 .invite-words p { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.45; color: #fff; }
 .invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: 1.4rem; }
-.invite .button { background: var(--brand-bright); color: #05223a; }
+.invite .button { background: var(--brand-deep); color: #fff; }
 .invite .button:hover { background: #a6ddfb; color: #05223a; }
 .invite .invite-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #ffffff6b; }
 .invite .invite-ghost:hover { background: #ffffff1f; color: #fff; }
@@ -1038,7 +1044,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .centre-more p { margin: 0 0 .45rem; font-size: 1rem; line-height: 1.5; color: #eaf2ff; }
 .centre-more cite { font-style: normal; font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-bright); }
 .centre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0; }
-.centre .button { background: var(--brand-bright); color: #05223a; }
+.centre .button { background: var(--brand-deep); color: #fff; }
 .centre .button:hover { background: #a6ddfb; color: #05223a; }
 .centre-ask { color: #cfe3f8; font-weight: 700; }
 .centre-note { margin: 1.1rem 0 0; font-size: .85rem; color: #9fb4d2; }
@@ -1144,6 +1150,9 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .loc-pending b { font-weight: 700; color: #e6f1ff; }
 .loc-when.loc-pending { margin: .45rem 0 .7rem; font-size: 1rem; }
 @media print { .loc-pending { color: #171717; } }
+
+.closing-also { margin: .35rem 0 0; font-size: .95rem; color: #a9bcd9; }
+@media print { .closing-also { color: #171717; } }
 
 /* Which translation the quotations come from */
 .scripture-note { margin: 1rem 0 0; font-size: .85rem; color: #a9bcd9; }

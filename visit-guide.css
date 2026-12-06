@@ -57,13 +57,16 @@ main { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 6vw, 4rem); }
 .guide-note { margin: .4rem 0 1rem; font-size: .9rem; }
 
 /* The church's own blue */
-:root { --brand: #018fd7; --brand-ink: #0a6190; --brand-bright: #6ecbfa; }
+:root { --brand: #018fd7; --brand-ink: #0a6190; --brand-bright: #6ecbfa;
+  --brand-deep: #0d7bb8; }
 header { background: #06142c; }
 .primary { background: var(--brand-ink); color: #fff; }
 .primary:hover { background: #0b537a; }
 .guide-hero .eyebrow { color: var(--brand-bright); }
 .guide-card { border-top: 3px solid var(--brand); }
-@media (prefers-color-scheme: dark) { .primary { background: var(--brand-bright); color: #06142c; } }
+@media (prefers-color-scheme: dark) { .primary { background: var(--brand-deep); color: #fff; } }
+@media (prefers-color-scheme: dark) { :root[data-appearance="light"] .primary { background: var(--brand-ink); color: #fff; } }
+:root[data-appearance="dark"] .primary { background: var(--brand-deep); color: #fff; }
 @media print { .primary { background: none; color: #171717; } .guide-card { border-top-width: 1px; } }
 
 /* Language door in the page header */
@@ -118,9 +121,14 @@ header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
 .skip:focus { transform: none; }
 main:focus { outline: none; }
 .appearance-control { margin-block-start: .35rem; }
-.appearance-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-.appearance-control label { font-size: .9rem; }
-.appearance-control select { min-height: 2.75rem; color: inherit; background: var(--card); font: inherit; border: 1px solid var(--line); border-radius: .4rem; }
+.appearance-control:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .95rem; }
+.appearance-control .appearance-title, .appearance-control label { font-size: .9rem; }
+.appearance-control .appearance-title { flex-basis: 100%; color: var(--muted); }
+.appearance-control label { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; cursor: pointer; }
+.appearance-control input { inline-size: 1.1rem; block-size: 1.1rem; margin: 0; accent-color: var(--brand-ink); }
+@media (prefers-color-scheme: dark) { .appearance-control input { accent-color: var(--brand-bright); } }
+@media (prefers-color-scheme: dark) { :root[data-appearance="light"] .appearance-control input { accent-color: var(--brand-ink); } }
+:root[data-appearance="dark"] .appearance-control input { accent-color: var(--brand-bright); }
 @media print { .skip, .appearance-control { display: none !important; } }
 
 /* The next service, filled in by next-service.js */

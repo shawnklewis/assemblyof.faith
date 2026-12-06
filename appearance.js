@@ -5,16 +5,20 @@ try {
 
 // The control itself, on whichever pages carry one
 function wireAppearance() {
-  const control = document.querySelector('[data-appearance-select]');
-  if (!control) return;
-  control.value = document.documentElement.dataset.appearance || 'system';
-  control.parentElement.hidden = false;
-  control.addEventListener('change', () => {
-    const appearance = control.value;
-    if (appearance === 'system') delete document.documentElement.dataset.appearance;
-    else document.documentElement.dataset.appearance = appearance;
-    try { localStorage.setItem('faith-assembly-appearance', appearance); } catch {}
-  });
+  const choices = [...document.querySelectorAll('[data-appearance-choice]')];
+  if (!choices.length) return;
+  const chosen = document.documentElement.dataset.appearance || 'system';
+  for (const choice of choices) {
+    choice.checked = choice.value === chosen;
+    choice.addEventListener('change', () => {
+      if (!choice.checked) return;
+      const appearance = choice.value;
+      if (appearance === 'system') delete document.documentElement.dataset.appearance;
+      else document.documentElement.dataset.appearance = appearance;
+      try { localStorage.setItem('faith-assembly-appearance', appearance); } catch {}
+    });
+  }
+  choices[0].closest('.appearance-control').hidden = false;
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireAppearance);
 else wireAppearance();
