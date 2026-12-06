@@ -35,9 +35,6 @@ const WORDS = {
     siteCopied: 'Website link copied.',
     siteManual: 'Copy the website link from your address bar.',
     copyWebsite: 'Copy website link',
-    play: 'Play',
-    close: 'Close',
-    videoTitle: title => title + ' with Pastor Paul Bachew',
     atlasGo: name => 'Go to ' + name + ' on this page',
     inviteCopied: 'Copied. Paste it anywhere you like.',
     inviteShareFailed: 'That didn’t open — try WhatsApp, or copy the words.',
@@ -95,9 +92,6 @@ const WORDS = {
     siteCopied: 'Enlace del sitio copiado.',
     siteManual: 'Copia el enlace desde la barra de direcciones.',
     copyWebsite: 'Copiar el enlace del sitio',
-    play: 'Reproducir',
-    close: 'Cerrar',
-    videoTitle: title => title + ', con el pastor Paul Bachew',
     atlasGo: name => 'Ir a ' + name + ' en esta página',
     inviteCopied: 'Copiado. Pégalo donde quieras.',
     inviteShareFailed: 'No se abrió — prueba con WhatsApp, o copia el texto.',
@@ -359,27 +353,6 @@ if (copyEmail && navigator.clipboard?.writeText) {
   });
 }
 
-// -------------------------------------------------------------- the messages
-for (const toggle of all('[data-watch-toggle]')) {
-  const player = toggle.closest('.message').querySelector('[data-watch-player]');
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    const opening = player.hidden;
-    if (opening) {
-      const frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + toggle.dataset.video + '?autoplay=1';
-      frame.title = S.videoTitle(toggle.dataset.videoTitle);
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      player.append(frame);
-    } else {
-      player.replaceChildren();
-    }
-    player.hidden = !opening;
-    toggle.setAttribute('aria-expanded', String(opening));
-    toggle.querySelector('span').textContent = opening ? S.close : S.play;
-  });
-}
 const copySermon = one('[data-copy-sermon]');
 if (copySermon && navigator.clipboard?.writeText) {
   copySermon.hidden = false;

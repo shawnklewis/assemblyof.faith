@@ -400,6 +400,7 @@ footer .wrap { flex-wrap: wrap; }
 .message-play {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   width: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 800;
+  text-decoration: none;
   background: linear-gradient(to top, #06142c99, #06142c1a 60%);
 }
 .message-play span { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.1rem; border-radius: 2rem; background: #06142cd9; border: 1px solid #ffffff59; }
@@ -411,7 +412,6 @@ footer .wrap { flex-wrap: wrap; }
 .message-featured .message-body h3 { font-size: 1.9rem; }
 .message-meta { margin: .35rem 0 .6rem; color: var(--muted); font-size: .9rem; }
 .message-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
-.message-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin-block: .5rem; background: #06142c; }
 .watch-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-block-start: 1.75rem; }
 .watch-archive { margin-block-start: .9rem; }
 @media (max-width: 62rem) {
