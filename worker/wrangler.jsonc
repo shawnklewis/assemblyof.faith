@@ -1,0 +1,43 @@
+{
+  // Deploy with:  cd worker && npx wrangler deploy
+  // The two secrets are set separately; see README.md in this folder.
+  "name": "assemblyof-faith-campaign",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-06",
+  "observability": { "enabled": true },
+
+  "vars": {
+    // Meta's current version, introduced 4 November 2026. Bump it when a
+    // newer one lands; nothing else in the worker depends on the number.
+    "GRAPH_VERSION": "v27.0",
+
+    // The church's page. FB_PAGE_ID is faster and surer if you know the
+    // number; leave it out and the worker looks the name up each run.
+    "FB_PAGE": "faithassemblyintl",
+    // "FB_PAGE_ID": "",
+
+    // Empty: the website follows the newest post with a caption.
+    // Set it to something like "#onsite" and only the posts carrying that
+    // tag reach the website. The tag is stripped before the words are shown.
+    "CAMPAIGN_TAG": "",
+
+    "ALLOWED_ORIGINS": "https://assemblyof.faith,http://localhost:4173"
+  },
+
+  // Create it once with:  npx wrangler kv namespace create CAMPAIGN
+  // then paste the id wrangler prints over the placeholder below.
+  "kv_namespaces": [
+    { "binding": "CAMPAIGN", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
+  ],
+
+  // Every half hour. The church does not post that often, and KV holds the
+  // last good answer between runs, so this is unhurried on purpose.
+  "triggers": { "crons": ["*/30 * * * *"] }
+
+  // The apex is served straight from GitHub Pages and its DNS record is not
+  // proxied, so a route on assemblyof.faith/* would never fire. Give the
+  // worker its own hostname instead, in the dashboard under
+  // Workers > this worker > Settings > Domains & Routes > Custom Domain,
+  // e.g. api.assemblyof.faith. That creates a proxied record for the
+  // subdomain alone and leaves the website's own record untouched.
+}

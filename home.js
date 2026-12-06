@@ -403,6 +403,57 @@ if (mapPreference) {
   });
 }
 
+// ------------------------------------------- the band under the hero follows
+// the church's Facebook page, through the worker in worker/ that watches it.
+// The words the band ships with are already right, so this only moves them on
+// when the page moves on. Switch it on by adding the worker's address to the
+// page's html element:  <html lang="en" data-campaign-endpoint="https://api.assemblyof.faith/campaign">
+// With no address there, nothing is fetched and nothing can go wrong.
+const campaignBand = one('[data-campaign]');
+const campaignEndpoint = document.documentElement.dataset.campaignEndpoint;
+if (campaignBand && campaignEndpoint) {
+  (async () => {
+    let data;
+    try {
+      const res = await fetch(campaignEndpoint, { signal: AbortSignal.timeout(6000) });
+      if (!res.ok) return;
+      data = await res.json();
+    } catch {
+      return;                       // the committed wording stands
+    }
+    if (!data || typeof data.text !== 'string') return;
+    const text = data.text.trim();
+    // A caption long enough to wreck the band is left on Facebook. Better the
+    // month-old line that fits than a wall of words across the top of the page.
+    if (!text || text.length > 300) return;
+
+    const textEl = campaignBand.querySelector('[data-campaign-text]');
+    if (text !== textEl.textContent.trim()) {
+      textEl.textContent = text;
+      // The line under the quotation on the Spanish page translates the words
+      // this page was built with. Once the quotation moves on it is about
+      // something else, so it goes rather than say the wrong thing.
+      campaignBand.querySelector('.campaign-gloss')?.remove();
+    }
+
+    const byEl = campaignBand.querySelector('[data-campaign-by]');
+    if (byEl && data.by) byEl.textContent = data.by;
+
+    const timeEl = campaignBand.querySelector('[data-campaign-date]');
+    const when = data.date ? new Date(data.date) : null;
+    if (timeEl && when && !isNaN(when)) {
+      timeEl.dateTime = when.toISOString().slice(0, 10);
+      timeEl.textContent = new Intl.DateTimeFormat(document.documentElement.lang || 'en',
+        { day: 'numeric', month: 'long', year: 'numeric' }).format(when);
+    }
+
+    // The button goes to Facebook or it does not move. Whatever reaches this
+    // page from somewhere else does not get to choose where a visitor lands.
+    const linkEl = campaignBand.querySelector('[data-campaign-link]');
+    if (linkEl && /^https:\/\/(www\.)?facebook\.com\//.test(data.link || '')) linkEl.href = data.link;
+  })();
+}
+
 // ----------------------------------------------------------- share the site
 const shareSite = document.getElementById('share-site');
 if (shareSite && (navigator.share || navigator.clipboard?.writeText)) {
