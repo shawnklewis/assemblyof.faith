@@ -1036,16 +1036,29 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .centre h2 { margin: 0 0 .9rem; font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.08; color: #fff; }
 .centre-lead { margin: 0; max-width: 56ch; color: #dde8f8; }
 .centre-verse { margin: clamp(1.6rem, 4vw, 2.4rem) 0; padding-inline-start: 1.2rem; border-inline-start: 4px solid var(--brand-bright); max-width: 42ch; }
-.centre-verse p { margin: 0 0 .45rem; font-size: clamp(1.2rem, 2.8vw, 1.7rem); line-height: 1.34; color: #fff; }
-.centre-verse cite { font-style: normal; font-weight: 800; font-size: .84rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-bright); }
+.centre-verse p { margin: 0; font-size: clamp(1.2rem, 2.8vw, 1.7rem); line-height: 1.34; color: #fff; }
+/* The reference reads first, dark on white, so the three of them line up */
+.centre-verse cite {
+  font-style: normal; font-weight: 800; font-size: .84rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  display: inline-block; margin-block-end: .55rem; padding: .22rem .6rem;
+  border-radius: .3rem; color: #0a4f78;
+  background: linear-gradient(100deg, #fff, #cfe7fa);
+}
 .centre-more { list-style: none; display: grid; gap: 1rem; margin: 0 0 1.6rem; padding: 0; }
 .centre-more li { margin: 0; }
 .centre-more blockquote { height: 100%; margin: 0; padding: .95rem 1.1rem; background: #ffffff0f; border-radius: .5rem; box-shadow: inset 0 0 0 1px #ffffff1c; }
-.centre-more p { margin: 0 0 .45rem; font-size: 1rem; line-height: 1.5; color: #eaf2ff; }
-.centre-more cite { font-style: normal; font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-bright); }
+.centre-more p { margin: 0; font-size: 1rem; line-height: 1.5; color: #eaf2ff; }
+.centre-more cite {
+  font-style: normal; font-weight: 800; font-size: .78rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  display: inline-block; margin-block-end: .55rem; padding: .22rem .6rem;
+  border-radius: .3rem; color: #0a4f78;
+  background: linear-gradient(100deg, #fff, #cfe7fa);
+}
 .centre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0; }
 .centre .button { background: var(--brand-deep); color: #fff; }
-.centre .button:hover { background: #a6ddfb; color: #05223a; }
+.centre .button:hover { background: #0b6ea4; color: #fff; }
 .centre-ask { color: #cfe3f8; font-weight: 700; }
 .centre-note { margin: 1.1rem 0 0; font-size: .85rem; color: #9fb4d2; }
 .centre-figure { margin: 0; }
@@ -1057,6 +1070,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 @media (forced-colors: active) {
   .centre-verse { border-inline-start-color: CanvasText; }
   .centre-more blockquote { box-shadow: 0 0 0 1px CanvasText; }
+  .centre-verse cite, .centre-more cite { background: none; box-shadow: 0 0 0 1px CanvasText; }
 }
 @media print {
   .centre { background: none; color: #171717; padding-block: .5rem; }
@@ -1064,7 +1078,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
   .centre-figure, .centre-more, .centre-actions, .centre-lead { display: none; }
   .centre-verse { border-inline-start: 0; padding-inline-start: 0; margin-block: .3rem; max-width: none; }
   .centre-verse p { color: #171717; font-size: 1rem; }
-  .centre-verse cite, .centre-note { color: #171717; }
+  .centre-verse cite, .centre-note { color: #171717; background: none; padding: 0; }
 }
 
 /* A verse set beside the thing it speaks to */
