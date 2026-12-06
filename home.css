@@ -427,9 +427,8 @@ footer .wrap { flex-wrap: wrap; }
 .step > div { padding: 1.1rem 1.2rem 1.35rem; }
 .step h3 { font-size: 1.45rem; line-height: 1.2; margin-block: .15rem .45rem; }
 .step p { margin: 0 0 .6rem; }
+.step p:last-child { margin-bottom: 0; }
 .step-number { color: #245893; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
-.step-do a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
-.step-do { margin-bottom: 0; }
 :root[data-appearance="dark"] .step-number { color: #b7daff; }
 @media (prefers-color-scheme: dark) { .step-number { color: #b7daff; } }
 @media (max-width: 52rem) { .steps { grid-template-columns: minmax(0, 1fr); } .step img { height: 11rem; } }
@@ -1008,7 +1007,6 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .closing-when { margin: 0 0 1rem; font-weight: 800; color: var(--brand-ink); }
 .closing-line { margin: 0 auto 1.8rem; max-width: 42ch; font-size: 1.08rem; }
 .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem 1.5rem; }
-.closing-second { font-weight: 700; }
 @media print { .closing-faces { display: none; } .closing { padding-block: .5rem; text-align: start; border: 0; } }
 :root[data-appearance="dark"] .closing-when { color: var(--brand-bright); }
 @media (prefers-color-scheme: dark) {
@@ -1165,8 +1163,7 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 .loc-when.loc-pending { margin: .45rem 0 .7rem; font-size: 1rem; }
 @media print { .loc-pending { color: #171717; } }
 
-.closing-also { margin: .35rem 0 0; font-size: .95rem; color: #a9bcd9; }
-@media print { .closing-also { color: #171717; } }
+.closing-also { margin: .35rem 0 0; font-size: .95rem; color: var(--muted); }
 
 /* Which translation the quotations come from */
 .scripture-note { margin: 1rem 0 0; font-size: .85rem; color: #a9bcd9; }
