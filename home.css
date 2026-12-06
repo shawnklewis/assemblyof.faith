@@ -931,16 +931,17 @@ body:has(.service-bar[data-visible]) .to-top { bottom: calc(4.9rem + env(safe-ar
 @media print { .household { display: none !important; } }
 
 /* Happening right now */
-.livenow { background: #b3261e; color: #fff; }
+/* Green, not red: a service in progress is good news, not a warning */
+.livenow { background: #0e6b34; color: #fff; }
 .livenow-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.4rem; padding-block: .8rem; }
 .livenow-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; margin: 0; }
 .livenow-text strong { font-size: 1.05rem; }
-.livenow-text span:not(.livenow-pip) { color: #ffdedb; }
+.livenow-text span:not(.livenow-pip) { color: #d7f2e0; }
 .livenow-pip { width: .62rem; height: .62rem; border-radius: 50%; background: #fff; align-self: center; box-shadow: 0 0 0 0 #ffffffb3; animation: livepulse 2.2s ease-out infinite; }
 @keyframes livepulse { 70% { box-shadow: 0 0 0 .55rem #ffffff00; } 100% { box-shadow: 0 0 0 0 #ffffff00; } }
 .livenow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
-.livenow .button { background: #fff; color: #8c1d18; padding: .55rem .95rem; }
-.livenow .button:hover { background: #ffe9e7; color: #8c1d18; }
+.livenow .button { background: #fff; color: #0b5228; padding: .55rem .95rem; }
+.livenow .button:hover { background: #e4f6ea; color: #0b5228; }
 .livenow-go { color: #fff; font-weight: 700; text-underline-offset: .24em; }
 .livenow-soon { background: #0a6190; }
 .livenow-soon .button { color: #06456b; }
