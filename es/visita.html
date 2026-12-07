@@ -510,10 +510,10 @@
           <p class="prayer-count" id="prayer-count" data-prayer-count hidden>Caben 1200 caracteres.</p>
           <button class="button" type="submit">Abrir el borrador del correo</button>
           <p id="prayer-hint">Se abre tu propio correo con el texto ya escrito. Nada sale de esta página hasta que tú lo envíes. El equipo de oración verá la dirección de correo desde la que lo envías, hayas puesto tu nombre o no.</p>
-          <p class="prayer-escape" data-prayer-escape hidden role="status">¿No se abrió ningún correo? No se envió nada — <a href="tel:+18687032484">llama al <span class="nobreak">(868) 703-2484</span></a> o <a href="https://www.facebook.com/messages/t/faithassemblyintl/">escríbenos por Facebook</a>.</p>
+          <p class="prayer-escape" data-prayer-escape hidden role="status">¿No se abrió ningún correo? No se envió nada — <a href="https://www.facebook.com/messages/t/faithassemblyintl/">escríbenos por Facebook</a> o escribe a <a href="mailto:care@assemblyof.faith">care@assemblyof.faith</a>.</p>
         </form>
         <p class="prayer-fallback"><a class="button" href="mailto:care@assemblyof.faith?subject=Petici%C3%B3n%20de%20oraci%C3%B3n">Enviar una petición de oración por correo</a></p>
-        <p class="prayer-other">¿Prefieres hablar con alguien? <a href="tel:+18687032484">Llama al <span class="nobreak">(868) 703-2484</span></a> o <a href="https://www.facebook.com/messages/t/faithassemblyintl/">escríbenos por Facebook</a>.</p>
+        <p class="prayer-other">¿Prefieres no usar el correo? <a href="https://www.facebook.com/messages/t/faithassemblyintl/">Escríbenos por la página de Facebook de la iglesia</a>.</p>
       </div>
       <figure class="prayer-figure">
         <img src="/assets/people/prayer-room.webp" srcset="/assets/people/prayer-room-small.webp 550w, /assets/people/prayer-room.webp 1100w" sizes="(max-width: 60rem) 92vw, 26rem" width="1100" height="1375" loading="lazy" decoding="async" alt="La sala llena de personas en una reunión de Faith Assembly" style="background-color:#2e2d28">
@@ -561,10 +561,10 @@
         <h2 id="contact-title">Pregunta lo que quieras</h2>
         <p>No hace falta — eres bienvenido a entrar sin avisar. Pero si nos escribes, alguien estará pendiente de ti y puede responderte lo que prefieras saber antes.</p>
         <!-- TO FILL IN: estos paneles llevan los mismos datos que las pestañas de
-             contacto de la página en inglés, así que un teléfono o un horario
-             confirmado va en LOS DOS archivos: aquí y en index.html. Sustituye el
-             enlace del teléfono de la oficina por la línea directa y borra la línea
-             data-pending="phone" de ese panel; sustituye una línea data-pending="times"
+             contacto de la página en inglés, así que un horario
+             confirmado va en LOS DOS archivos: aquí y en index.html. A la iglesia
+             se le escribe por correo y por Facebook, no por teléfono, así que
+             ningún panel lleva un número; sustituye una línea data-pending="times"
              por la forma que usa Five Rivers. Busca data-pending en el repositorio. -->
         <div class="contact-locations" data-location-tabs>
           <p class="loc-lead" id="loc-lead">¿Sobre qué sede es tu pregunta?</p>
@@ -578,31 +578,25 @@
           <address class="loc-address">Corner of Range Road and Eastern Main Road<br>Five Rivers Junction, Arouca</address>
           <p class="loc-when">Domingo <time datetime="08:30">8:30</time>–<time datetime="10:30">10:30 a.m.</time> · Miércoles <time datetime="19:00">7:00</time>–<time datetime="20:30">8:30 p.m.</time></p>
           <div class="loc-actions">
-            <a class="button loc-call" href="tel:+18687032484">Llama a la oficina de la iglesia: <span class="nobreak">(868) 703-2484</span></a>
+            <a class="button" href="#visitor-contact" data-enquire-location="five-rivers" data-focus-enquiry>Pregunta por Five Rivers</a>
             <a class="text-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Faith+Assembly+International%2C+Arouca%2C+Trinidad+and+Tobago">Ver la ruta en Google&nbsp;Maps</a>
-            <a class="text-button" href="#visitor-contact" data-enquire-location="five-rivers" data-focus-enquiry>Pregunta por Five Rivers</a>
           </div>
-          <p class="loc-pending" data-pending="phone">Línea directa de Five Rivers: <b>por confirmar</b></p>
         </div>
         <div class="loc-panel" role="tabpanel" id="loc-panel-brazil" aria-labelledby="loc-tab-brazil" aria-hidden="true" tabindex="0">
           <address class="loc-address">Talparo Main Road<br>Brazil, Trinidad and Tobago</address>
           <p class="loc-when loc-pending" data-pending="times">Horarios de reunión: <b>por confirmar</b> — escríbenos y te decimos cuándo venir.</p>
           <div class="loc-actions">
-            <a class="button loc-call" href="tel:+18687032484">Llama a la oficina de la iglesia: <span class="nobreak">(868) 703-2484</span></a>
+            <a class="button" href="#visitor-contact" data-enquire-location="brazil" data-focus-enquiry>Pregunta por Brazil</a>
             <a class="text-button" href="https://www.waze.com/live-map/directions/faith-assembly-international-talparo-rd-brazil?to=place.w.195756137.1957757982.10472451">Ver la ruta en Waze</a>
-            <a class="text-button" href="#visitor-contact" data-enquire-location="brazil" data-focus-enquiry>Pregunta por Brazil</a>
           </div>
-          <p class="loc-pending" data-pending="phone">Línea directa de Brazil: <b>por confirmar</b></p>
         </div>
         <div class="loc-panel" role="tabpanel" id="loc-panel-arena" aria-labelledby="loc-tab-arena" aria-hidden="true" tabindex="0">
           <address class="loc-address">283 Arena Road<br>Freeport, Trinidad and Tobago</address>
           <p class="loc-when loc-pending" data-pending="times">Horarios de reunión: <b>por confirmar</b> — escríbenos y te decimos cuándo venir.</p>
           <div class="loc-actions">
-            <a class="button loc-call" href="tel:+18687032484">Llama a la oficina de la iglesia: <span class="nobreak">(868) 703-2484</span></a>
+            <a class="button" href="#visitor-contact" data-enquire-location="arena" data-focus-enquiry>Pregunta por Arena</a>
             <a class="text-button" href="https://www.google.com/maps/dir//Faith+Assemblies+International+Arena,+283+Arena+Rd,+Freeport/@10.4577612,-61.3806561,845m/data=!3m1!1e3!4m17!1m7!3m6!1s0x8c35f77122347119:0xf0bdbef97645346b!2sFaith+Assemblies+International+Arena!8m2!3d10.4577612!4d-61.3806561!16s%2Fg%2F11bzzyrlfc!4m8!1m0!1m5!1m1!1s0x8c35f77122347119:0xf0bdbef97645346b!2m2!1d-61.3806561!2d10.4577612!3e0">Ver la ruta en Google&nbsp;Maps</a>
-            <a class="text-button" href="#visitor-contact" data-enquire-location="arena" data-focus-enquiry>Pregunta por Arena</a>
           </div>
-          <p class="loc-pending" data-pending="phone">Línea directa de Arena: <b>por confirmar</b></p>
         </div>
           </div>
         </div>
@@ -655,7 +649,7 @@
       <img src="/assets/faith-assembly-logo.jpg" width="200" height="200" loading="lazy" decoding="async" alt="" style="background-color:#19323f">
       <p><strong>Faith Assembly International</strong><br>Una sola familia de fe en Five Rivers, Brazil y Arena</p>
       <p class="footer-times">Five Rivers · domingo de 8:30 a 10:30 a.m. · miércoles de 7:00 a 8:30 p.m.</p>
-      <p class="footer-reach"><a href="mailto:care@assemblyof.faith"><span class="nobreak">care@assemblyof.faith</span></a><br><a href="tel:+18687032484"><span class="nobreak">(868) 703-2484</span></a></p>
+      <p class="footer-reach"><a href="mailto:care@assemblyof.faith"><span class="nobreak">care@assemblyof.faith</span></a></p>
     </div>
     <nav class="footer-col" aria-label="Navegación del pie de página">
       <h2>Visita</h2>
